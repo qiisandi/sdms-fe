@@ -1,0 +1,35 @@
+<div class="flexDown dialogContainer successDialogContainer">
+    <div class="iconContainerCrossIcon" title="{{'MISC.CLOSE' | translate}}">
+        <svg width="2em" height="2em" class="icon icon-cross" ng-click="close()">
+	        <use xlink:href="{{::iconPath('icon-cross', false)}}"></use>
+	    </svg>
+    </div>
+
+    <section class="flexDown innerContainer">
+        <div class="alighCenter iconContainer">
+            <svg class="icon big red icon-circle-with-crossline">
+    	        <use xlink:href="{{::iconPath('icon-circle-with-crossline', false)}}"></use>
+    	    </svg>
+        </div>
+
+        <div class="dialogMsgContainer">
+            <div ng-repeat="msg in obj.msgList" ng-class="{'autoscheduleDialogErrorMessage':obj.type=='modalWithErrorMsg'}">
+                <p ng-if="msg.type != 'errorList'">{{msg}}</p>
+                <div ng-if="msg.type == 'errorList'" class="flexDown errorMessageList">
+                    <span ng-repeat="err in msg.errorMsgList track by $index" class="errorMessageListItem">{{err}}</span>
+                </div>
+            </div>
+        </div>
+
+        <hr class="shortHorizontalLine">
+
+        <section class="alighCenter modalBtnGroup">
+            <div class="flexAcross btn btnPrimary dialogBtn yesBtn" ng-click="obj.okBtn.fn()" tabindex="40" focus-on="1" tabindex-action>
+                <svg width="2em" height="2em" class="icon {{'icon-'+obj.okBtn.icon}}">
+    	           <use xlink:href="" ng-attr-xlink:href="{{::iconPath(obj.okBtn.icon, true)}}"></use>
+    	    	</svg>
+                 {{obj.okBtn.label}}
+            </div>
+        </section>
+    </section>
+</div>

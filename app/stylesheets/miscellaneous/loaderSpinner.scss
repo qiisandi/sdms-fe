@@ -1,0 +1,100 @@
+@use "../globals/animations";
+@use "../globals/colours";
+@use "../globals/icons";
+@use "../globals/niceScroll";
+@use "../globals/typography";
+
+#loadingContainer {
+    background-color: rgba(0, 0, 0, 0.6);
+    bottom: 0;
+    left: 0;
+    position: absolute;
+    right: 0;
+    top: 0;
+    z-index: 9999;
+}
+
+.overlaySpinner {
+	align-items: center;
+	display: flex;
+	cursor: none;
+	flex-flow: row nowrap;
+    height: 3rem;
+    justify-content: space-between;
+    left: calc(50% - 2.25rem);
+    position: absolute;
+    top: calc(50% - 1.5rem);
+    width: 4.5rem;
+}
+
+.psinnerBar {
+	background-color: colours.$lightBlue;
+	border-radius: 0.1rem;
+	height: 100%;
+	transition: all 0.5s ease;
+	width: 20%;
+}
+
+@keyframes spin1 {
+	0%	{
+		opacity: 0;
+	}
+	
+	25% {
+		opacity: 1;
+	}
+}
+
+@keyframes spin2 {
+	25% {
+		opacity: 0;
+	}
+	
+	50% {
+		opacity: 1;
+	}
+}
+
+@keyframes spin3 {
+	50% {
+		opacity: 0;
+	}
+	
+	75% {
+		opacity: 1;
+	}
+}
+
+@keyframes spin4 {
+	75% {
+		opacity: 0;
+	}
+	
+	100% {
+		opacity: 1;
+	}
+}
+
+.bar1 {
+	-webkit-animation: spin1 0.75s infinite ease;
+	-moz-animation: spin1 0.75s infinite ease;
+	animation: spin1 0.75s infinite ease;
+}
+
+.bar2 {
+	-webkit-animation: spin2 0.75s infinite ease;
+	-moz-animation: spin2 0.75s infinite ease;
+	animation: spin2 0.75s infinite ease;
+}
+
+.bar3 {
+	-webkit-animation: spin3 0.75s infinite ease;
+	-moz-animation: spin3 0.75s infinite ease;
+	animation: spin3 0.75s infinite ease;
+}
+
+.bar4 {
+	-webkit-animation: spin4 0.75s infinite ease;
+	-moz-animation: spin4 0.75s infinite ease;
+	animation: spin4 0.75s infinite ease;
+}

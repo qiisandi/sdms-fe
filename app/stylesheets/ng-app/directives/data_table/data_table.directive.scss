@@ -1,0 +1,347 @@
+@use "../../../globals/animations";
+@use "../../../globals/colours";
+@use "../../../globals/icons";
+@use "../../../globals/niceScroll";
+@use "../../../globals/typography";
+
+
+.topContainer {
+    align-items: center;
+	margin-bottom: 1rem;
+
+	.contentHeader {
+        margin: 0 2rem 0 0;
+    }
+    
+	.btn-positive {
+        border: none;
+		border-radius: 0.3rem;
+		margin-right: 1.5rem;
+		
+		span.plusSymbol {
+			font-size: 1.5rem;
+			vertical-align: middle;
+		}
+
+		span.btnText {
+			vertical-align: middle;
+		}
+	}
+}
+
+.tableHeader {
+    align-items: center;
+    background-color: colours.$powder;
+    font-weight: bold;
+    height: 2.5rem;
+    padding: 0 1rem;
+
+    .headerContainer {
+        &.searchOpen {
+            margin-top: -0.5rem;
+            margin-bottom: -0.5rem;
+        }
+        svg.icon-magnifying-glass {
+            fill: colours.$midnight;
+            width: 1.2rem;
+            height: 1.2rem;
+            vertical-align: middle;
+        }
+        .lbl {
+            text-transform: capitalize;
+            &.uppercase {
+                text-transform: uppercase;
+            }
+        }
+        svg.icon-fill-arrow {
+            fill: colours.$white;
+            height: 1.2rem;
+            margin-left: 0.3rem;
+            width: 1.2rem;
+            @extend .easeInOut;
+
+            &.currentSortCol {
+                fill: colours.$blue;
+
+                &.sortDesc {
+                    @extend .rotate180;;
+                }
+            }
+        }
+        input {
+            padding: 0.5rem;
+            width: 10rem;
+            border: none;
+            &:focus {
+                outline: none;
+            }
+        }
+    }
+}
+
+.tableView {
+    .tblRow {
+        align-items: center;
+        display: flex;
+        flex-flow: row nowrap;
+        height: 3rem;
+        padding: 0 1rem;
+
+        @extend .easeInOut;
+        
+        .tblColumn {
+            box-sizing: border-box;
+            line-height: 1.6rem;
+            overflow: hidden;
+            padding-right: 1rem;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+    }
+}
+
+.tableContents {
+    align-items: center;
+    overflow-y: auto;
+
+    .tblRow {
+        background-color: colours.$white;
+    }
+
+    .tableHighlight {
+        background-color: colours.$dim;
+    }
+
+    .tblRow:hover{
+       background-color: colours.$pale;
+
+       .clickable{
+           color: colours.$blue;
+           text-decoration: underline;
+       }
+    }
+}
+
+@media only screen and (max-width: 115rem) {
+    .tableContents .action-sheet {
+        width: 13rem;
+    }
+}
+
+/* ==================== Assets ====================*/
+.assets {
+    .assetStatusLbl {
+        width: 6rem;
+    }
+
+    .assetStatus{
+        border-radius: 50%;
+        height: 1rem;
+        margin-left: 0.7rem;
+        width: 1rem;
+
+        &.red {
+            background-color:colours.$red;
+        }
+
+        &.green {
+            background-color:colours.$green;
+        }
+
+        &.yellow {
+            background-color:colours.$yellow;
+        }
+
+        &.grey {
+            background-color:colours.$silver;
+        }
+    }
+}
+
+/* ==================== MEV ====================*/
+.mev {
+    .assetNameLbl {
+        width: 12rem;
+    }
+
+    .assetPlateNumberLbl {
+        width: 11.5rem;
+    }
+
+    .assetBaseLbl, .assetZoneLbl, .assetPairLbl {
+        width: calc(33.33% - 21.5rem);
+    }
+
+    .assetEhtLbl {
+        width: 7.5rem;
+    }
+
+    .assetMileageLbl {
+        text-align: right;
+        width: 10.5rem;
+    } 
+}
+/*==================== End: MEV ====================*/
+
+/*======================= FO =====================*/
+.field_operator {
+    .assetNameLbl, .assetPhoneNumberLbl, .assetPairLbl {
+        width: calc(33.33% - 2rem);
+    }
+
+    .rowContainer {
+        .assetNameLbl, .assetPhoneNumberLbl {
+            padding-left: 2rem;
+        }
+    }
+}
+/*======================= End: FO =====================*/
+
+/*======================= EHT =====================*/
+.eht {
+    .assetNameLbl, .assetBaseLbl, .assetMevLbl {
+        width: calc(33.33% - 2rem);
+    }
+}
+/*======================= End: EHT =====================*/
+
+/*======================= Pair =====================*/
+.pair {
+    .assetMevLbl, .assetFieldOperatorLbl, .assetEhtLbl, .assetZoneLbl {
+        width: calc(25% - 9rem);
+    }
+
+    .assetStartDateLbl, .assetEndDateLbl {
+        width: 8rem;
+    }
+
+    .assetActionsLbl {
+        width: 6rem;
+
+        .icon-trash {
+            fill: colours.$midnight;
+            margin-left: 0.5rem;
+            width: 1.5rem;
+        }
+    }
+
+    .rowContainer {
+        .assetMevLbl, .assetFieldOperatorLbl, .assetEhtLbl {
+            padding-left: 2rem;
+        }
+    }
+}
+/*======================= End: Pair =====================*/
+
+.tableView {
+	.icon-fill-arrow {
+		fill: colours.$white;
+	}
+    
+	.tagContainer {
+		overflow-y: visible;
+		.tagListContainer {
+			height: auto;
+			svg.icon-cross {
+				height: 0.7rem;
+				margin-top: 0.17rem;
+				stroke: colours.$white;
+				stroke-width: 0.25rem;
+				width: 0.7rem;
+			}
+		}
+	}
+
+    .icon {
+        @extend .easeInOut;
+        &.clickable {
+            &:hover {
+                fill: colours.$blue;
+            }
+
+            &.icon-cross, &.icon-trash {
+                &:hover {
+                    fill: colours.$red;
+                }
+            }
+        }
+    }
+    
+	/* ==================== Users ====================*/
+	.nameLbl {
+		width: 20%;
+	}
+	.userTypeLbl {
+		width: 12%;
+	}
+	.emailLbl {
+		width: 30%;
+	}
+	.userGroupLbl {
+		width: 25%;
+	}
+	.lastActiveAtLbl {
+		width: 13%;
+	}
+	/* ==================== End: Users ====================*/
+
+	/* ==================== Completed Jobs ====================*/
+	.jobNumberLbl {
+		padding: 1em;
+		width: 20%;
+	}
+	.dateLbl {
+		width: 13%;
+	}
+	.customerNameLbl {
+		width: 22%;
+	}
+	.fieldOperatorNameLbl {
+		width: 20%;
+	}
+	.jobTagsLbl {
+		// background-color: orange;
+		width: 25%;
+	}
+	/* ==================== End: Completed Jobs ====================*/
+
+    /* ==================== Special Events ====================*/
+    .specialEventIdLbl {
+        width: 10rem;
+    }
+
+    .specialEventNameLbl, .specialEventTypeLbl {
+        width: calc((100% - 54rem) / 2);
+    }
+     
+    .specialEventActivePeriodLbl {
+        width: 18rem;
+    }
+
+    .specialEventActionsLbl {
+        width: 8rem;
+
+        .icon-edit, .icon-trash {
+            fill: colours.$midnight;
+            margin: 0 0.25rem;
+            height: 1.5rem;
+            width: 1.5rem;
+        }
+    }
+    /* ==================== End: Special Events ==================== */
+
+    /* ==================== Enforcement Locations ==================== */
+    .enforcementLocationIdLbl {
+        width: 10rem;
+    }
+    .enforcementLocationNameLbl, .enforcementLocationTypeLbl {
+        width: 20rem;
+    }
+    .enforcementLocationLatitudeLbl {
+        width: 10rem;
+    }
+    .enforcementLocationLongitudeLbl {
+        width: 10rem;
+    }
+    /* ==================== End: Enforcement Locations ==================== */
+}

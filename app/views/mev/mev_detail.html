@@ -1,0 +1,183 @@
+<div class="flexAcross assetDetailContainer mevDetail">
+    <div class="assetsDetailLeftPanel detailLeftSide scrollbar-inner" ng-nicescroll>
+        <div class="flexAcross flexStretch assetsDetailLeftPanelHeader">
+            <h1 class="pageHeader">{{'ASSETS.MEV.MEV_LABEL' | translate}}</h1>
+
+            <span class="flexAcross linkText clickable" ng-show="vm.isActionAllowed" ng-click="vm.editMev()">
+                <svg class="icon icon-edit"> 
+                    <use xlink:href="{{::$root.iconPath('icon-edit', false)}}"></use>
+                </svg>
+
+                {{'MISC.EDIT' | translate}}
+            </span>
+        </div>
+
+        <div class="flexAcross detailProfileContainer">
+            <div class="picContainer" ng-class="vm.mevDetail.status==1 ? 'ok' : (vm.mevDetail.status==2 ? 'idle' : (vm.mevDetail.status==3 ? 'nok' : 'unavailable'))">
+                <img ngf-thumbnail="vm.mevDetail.imageUrl || vm.defaultImageUrl" ng-class="{'potrait':vm.isPotrait,'landscape':!vm.isPotrait}">
+            </div>
+
+            <div class="detailProfileInfoContainer flexDown">
+                <div class="detailProfileInfoAttrContainer">
+                    <h2 class="detailProfileInfoPrimaryAttr sectionHeader">{{vm.mevDetail.name}}</h2>
+                    <span class="detailProfileInfoSecondaryAttr">{{vm.mevDetail.plateNumber}}</span>
+                </div>
+
+                <div class="detailProfileInfoStatusContainer">
+                    <span class="detailProfileInfoStatusText">{{vm.mevDetail.statusString | translate}}</span>
+                </div>
+            </div>
+        </div>
+
+        <hr class="dottedHorizontalLine">
+
+        <div class="detailInfoContainer">
+            <div class="flexAcross detailInfoRowContainer">
+                <span class="detailInfoRowLbl">{{::'ASSETS.MISC.BASE_LOCATION_LABEL' | translate}}</span>
+                <span class="detailInfoRowVal">{{vm.mevDetail.baseLocation.name | uppercase}}</span>
+            </div>
+
+            <div class="flexAcross detailInfoRowContainer">
+                <span class="detailInfoRowLbl">{{::'ASSETS.MEV.MILEAGE_LABEL' | translate}}</span>
+                <span class="detailInfoRowVal">{{vm.mevDetail.mileage}}</span>
+            </div>
+
+            <div class="flexAcross detailInfoRowContainer">
+                <span class="detailInfoRowLbl">{{::'ASSETS.MEV.BEARING_LABEL' | translate}}</span>
+                <span class="detailInfoRowVal">{{vm.mevDetail.bearing}}</span>
+            </div>
+
+            <div class="flexAcross detailInfoRowContainer">
+                <span class="detailInfoRowLbl">{{::'ASSETS.MEV.ENGINE_STATUS_LABEL' | translate}}</span>
+                <span class="detailInfoRowVal">{{vm.mevDetail.engineStatus == 1 ? 'ON' : 'OFF'}}</span>
+            </div>
+
+            <div class="flexAcross detailInfoRowContainer">
+                <span class="detailInfoRowLbl">{{::'ASSETS.MISC.HEALTH_STATUS_LABEL' | translate}}</span>
+                <span class="detailInfoRowVal">{{vm.mevDetail.healthStatus == 1 ? 'OK' : 'NOT OKAY'}}</span>
+            </div>
+
+            <div class="flexAcross detailInfoRowContainer">
+                <span class="detailInfoRowLbl">{{::'ASSETS.MISC.CURRENT_POSITION_LABEL' | translate}}</span>
+                <span class="detailInfoRowVal">{{vm.mevDetail.currentPosition}}</span>
+            </div>
+
+            <div class="flexAcross detailInfoRowContainer">
+                <span class="detailInfoRowLbl">{{::'ASSETS.MISC.LAST_ONLINE_LABEL' | translate}}</span>
+                <span class="detailInfoRowVal">{{vm.mevDetail.lastOnline | date:'dd MMM yyyy HH:mm:ss'}}</span>
+            </div>
+
+            <div class="flexAcross detailInfoRowContainer">
+                <span class="detailInfoRowLbl">{{::'ASSETS.EHT.EHT_LABEL' | translate | uppercase}}</span>
+                <span class="detailInfoRowVal">{{vm.mevDetail.eht.name}}</span>
+            </div>
+
+            <div class="flexAcross detailInfoRowContainer">
+                <span class="detailInfoRowLbl">{{::'ASSETS.MISC.UNAVAILABILITY_START_DATE_LABEL' | translate}}</span>
+                <span class="detailInfoRowVal">{{vm.mevDetail.unavailabilityStart | date:'dd MMM yyyy HH:mm:ss'}}</span>
+            </div>
+
+            <div class="flexAcross detailInfoRowContainer">
+                <span class="detailInfoRowLbl">{{::'ASSETS.MISC.UNAVAILABILITY_END_DATE_LABEL' | translate}}</span>
+                <span class="detailInfoRowVal">{{vm.mevDetail.unavailabilityEnd | date:'dd MMM yyyy HH:mm:ss'}}</span>
+            </div>
+
+            <div class="flexAcross detailInfoRowContainer">
+                <span class="detailInfoRowLbl">{{::'ASSETS.ZONES.ZONE_LABEL' | translate}}</span>
+                <span class="detailInfoRowVal">{{vm.mevDetail.zone.name | uppercase}}</span>
+            </div>
+
+            <div class="viewMoreContainer viewMoreActionSheetBtn">
+                <span class="linkText" title="{{::'ASSETS.MISC.VIEW_MORE' | translate | uppercase}}" ng-click="vm.showViewMore($event)">{{::'ASSETS.MISC.VIEW_MORE' | translate | uppercase}}</span>
+            </div>
+        </div>
+
+        <hr class="dottedHorizontalLine">
+
+        <div class="detailTagContainer">
+            <div class="flexAcross">
+                <div class="inputLbl detailTagContainerTitle">{{::'ASSETS.TAGS.MEV_GROUPS_LABEL' | translate}}</div>
+            </div>
+            <div class="tagContainer flowAcross">
+                <div ng-repeat="group in vm.mevDetail.mevGroups" class="mevGroupTag tagItem">
+                    <div class="tagLbl" title="{{group.name}}">{{group.name}}</div>
+                </div>
+            </div>
+        </div>
+
+        <hr class="dottedHorizontalLine">
+
+        <div class="detailNotesContainer">
+            <div class="flexAcross">
+                <div class="inputLbl flexExpand">{{::'ASSETS.MISC.NOTES_LABEL' | translate}}</div>
+            </div>
+
+            <div class="noteListContainer flexDown">
+                <div ng-repeat="itemObj in vm.mevDetail.notes | orderBy: '-createdAt'" class="flexAcross noteContainer">
+                    <div class="noteDetail flexDown">
+                        <span>{{itemObj.message}}</span>
+                        <span class="disabled">{{itemObj.createdBy}} - {{itemObj.createdAt | date: 'dd MMM yyyy HH:mm'}}</span>
+                        <div id="noteObj{{itemObj.id}}" class="loadingSpinnerContainer"></div>
+                        <div class="clickable hasError" ng-show="itemObj.hasError" ng-click="vm.reloadNotes(itemObj, $index)">Error</div>
+                    </div>
+
+                    <div class="removeNote" ng-if="false">
+                        <svg class="icon icon-cross closeLbl clickable">
+                            <use xlink:href="{{::iconPath('icon-cross', false)}}"></use>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="viewMoreActionSheetContent" id="viewMoreActionSheet" ng-show="vm.showViewMoreBlock">
+        <div class="flexAcross detailInfoRowContainer">
+            <span class="detailInfoRowLbl">{{::'ASSETS.MEV.BRAND_LABEL' | translate}}</span>
+            <span class="detailInfoRowVal">{{vm.mevDetail.brand}}</span>
+        </div>
+
+        <div class="flexAcross detailInfoRowContainer">
+            <span class="detailInfoRowLbl">{{::'ASSETS.MEV.MODEL_LABEL' | translate}}</span>
+            <span class="detailInfoRowVal">{{vm.mevDetail.model}}</span>
+        </div>
+
+        <div class="flexAcross detailInfoRowContainer">
+            <span class="detailInfoRowLbl">{{::'ASSETS.MISC.CONTRACTOR_LABEL' | translate}}</span>
+            <span class="detailInfoRowVal">{{vm.mevDetail.contractor}}</span>
+        </div>
+
+        <div class="flexAcross detailInfoRowContainer">
+            <span class="detailInfoRowLbl">{{::'ASSETS.MISC.CONTRACTOR_NUMBER_LABEL' | translate}}</span>
+            <span class="detailInfoRowVal">{{vm.mevDetail.contractorPhoneNumber}}</span>
+        </div>
+
+        <div class="flexAcross detailInfoRowContainer">
+            <span class="detailInfoRowLbl">{{::'ASSETS.MISC.CONTRACT_PERIOD_LABEL' | translate}}</span>
+            <span class="detailInfoRowVal">{{vm.mevDetail.contractPeriod}}</span>
+        </div>
+
+        <div class="flexAcross detailInfoRowContainer">
+            <span class="detailInfoRowLbl">{{::'ASSETS.MISC.CONTRACT_SUPERVISOR_LABEL' | translate}}</span>
+            <span class="detailInfoRowVal">{{vm.mevDetail.contractSupervisor}}</span>
+        </div>
+
+        <div class="flexAcross detailInfoRowContainer">
+            <span class="detailInfoRowLbl">{{::'ASSETS.MISC.CONTRACT_SUPERVISOR_PHONE_NUMBER_LABEL' | translate}}</span>
+            <span class="detailInfoRowVal">{{vm.mevDetail.contractSupervisorPhoneNumber}}</span>
+        </div>
+    </div>
+
+    <div class="assetsDetailMainPanel mevDetailRightSide">
+        <div class="assetsMapViewContainer">
+            <div class="maplViewTopBar">
+                <h2 class="contentHeader">Map View</h2>
+            </div>
+            <ts-map mode="assetDetails" map-data="vm.mapData"></ts-map>
+        </div>
+
+        <div class="assetsJobListContainer mevDetailJoblist">
+            <ts-asset-job-list data="vm.assetJobListDataObj"></ts-asset-job-list>
+        </div>
+    </div>
+</div>

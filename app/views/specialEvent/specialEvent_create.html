@@ -1,0 +1,153 @@
+<form class="specialEventCreationContainer">
+    <h1 class="pageHeader">{{::vm.specialEventFormObj.misc.header | translate}}</h1>
+
+    <section class="flexAcross flexStretch specialEventCreationFormContainer">
+        <div class="specialEventCreationFormColumn">
+            <div class="eventNameFieldContainer txtFieldContainer" ng-class="{'required':vm.specialEventFormObj.eventName.isRequired}">
+                <div class="inputLbl">{{vm.specialEventFormObj.eventName.lbl | translate}}</div>
+                <input type="text" value="" ng-model="vm.specialEventFormObj.eventName.value" ng-class="{'requiredField':!vm.isNotEmptyValidation(vm.specialEventFormObj.eventName.value)}" tabindex="1" />
+                <svg class="icon icon-alert requiredAlert">
+                    <use xlink:href="{{::iconPath('icon-alert', false)}}"/>
+                </svg>
+                <p class="formErrorMessage">{{'NOTIFICATIONS.INFORMATION_REQUIRED' | translate}}</p>
+            </div>
+            <div class="flexAcross flexStretch startDateEndTimeFieldsContainer">
+                <div class="dateTimeFieldContainer" ng-class="{'required':vm.specialEventFormObj.startDate.isRequired}">
+                    <div class="inputLbl">{{vm.specialEventFormObj.startDate.lbl | translate}}</div>
+                    <div class="flexAcross" ng-class="{'requiredField':!vm.isNotEmptyValidation(vm.specialEventFormObj.startDate.value)}">
+                        <datepicker date-min-limit="{{vm.fromDateLimit}}" date-set="{{vm.fromDateDatepicker}}" date-set-hidden="true" date-format="yyyy-MM-dd">
+                            <input type="text" placeholder="YYYY-MM-DD" ng-model="vm.specialEventFormObj.startDate.value" ng-class="{'dateTimeError':!vm.specialEventFormObj.startDate.isFormatValid || vm.specialEventFormObj.startDate.isPastDate}" tabindex="3"/>
+                        </datepicker>
+                    </div>
+                    <svg class="icon icon-alert requiredAlert">
+                        <use xlink:href="{{::iconPath('icon-alert', false)}}"/>
+                    </svg>
+                    <p class="formErrorMessage">{{'NOTIFICATIONS.INFORMATION_REQUIRED' | translate}}</p>
+                    <p class="errorMessage" ng-if="!vm.specialEventFormObj.startDate.isFormatValid">{{'NOTIFICATIONS.INVALID_DATE_FORMAT' | translate}}</p>
+                    <p class="errorMessage" ng-if="vm.specialEventFormObj.startDate.isPastDate">{{'NOTIFICATIONS.PAST_DATE_SELECTION_SHORT_MSG' | translate}}</p>
+                </div>
+                <div class="dateTimeFieldContainer" ng-class="{'required':vm.specialEventFormObj.endDate.isRequired}">
+                    <div class="inputLbl">{{vm.specialEventFormObj.endDate.lbl | translate}}</div>
+                    <div class="flexAcross" ng-class="{'requiredField':!vm.isNotEmptyValidation(vm.specialEventFormObj.endDate.value)}">
+                        <datepicker date-min-limit="{{vm.fromDateLimit}}" date-set="{{vm.toDateDatepicker}}" date-set-hidden="true" date-format="yyyy-MM-dd">
+                            <input type="text" placeholder="YYYY-MM-DD" ng-model="vm.specialEventFormObj.endDate.value" ng-class="{'dateTimeError':!vm.specialEventFormObj.endDate.isFormatValid || !vm.specialEventFormObj.endDate.isRangeValid || vm.specialEventFormObj.endDate.isPastDate}" tabindex="4"/>
+                        </datepicker>
+                    </div>
+                    <svg class="icon icon-alert requiredAlert">
+                        <use xlink:href="{{::iconPath('icon-alert', false)}}"/>
+                    </svg>
+                    <p class="formErrorMessage">{{'NOTIFICATIONS.INFORMATION_REQUIRED' | translate}}</p>
+                    <p class="errorMessage" ng-if="!vm.specialEventFormObj.endDate.isFormatValid">{{'NOTIFICATIONS.INVALID_DATE_FORMAT' | translate}}</p>
+                    <p class="errorMessage" ng-if="vm.specialEventFormObj.endDate.isPastDate">{{'NOTIFICATIONS.PAST_DATE_SELECTION_SHORT_MSG' | translate}}</p>
+                    <p class="errorMessage" ng-if="!vm.specialEventFormObj.endDate.isRangeValid">{{'NOTIFICATIONS.INVALID_DATE_RANGE' | translate}}</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="specialEventCreationFormColumn">
+            <div class="eventTypeFieldContainer" ng-class="{'required':vm.specialEventFormObj.eventType.isRequired}">
+                <div class="inputLbl">{{vm.specialEventFormObj.eventType.lbl | translate}}</div>
+                <input type="text" value="" ng-model="vm.specialEventFormObj.eventType.value" ng-class="{'requiredField':!vm.isNotEmptyValidation(vm.specialEventFormObj.eventType.value)}" tabindex="2"/>
+                <svg class="icon icon-alert requiredAlert">
+                    <use xlink:href="{{::iconPath('icon-alert', false)}}"/>
+                </svg>
+                <p class="formErrorMessage">{{'NOTIFICATIONS.INFORMATION_REQUIRED' | translate}}</p>
+            </div>
+            <div class="flexAcross flexStretch startDateEndTimeFieldsContainer">
+                <div class="dateTimeFieldContainer">
+                    <div class="inputLbl">{{vm.specialEventFormObj.startTime.lbl | translate}}</div>
+                    <div class="flexAcross specialEventTimeRange" ng-class="{'dateTimeError': vm.specialEventFormObj.startTime.isRequired || !vm.specialEventFormObj.startTime.isFormatValid || vm.specialEventFormObj.startTime.isPastTime}">
+                        <input type="text" placeholder="HH" ng-model="vm.specialEventFormObj.startTime.timeHr" restrict-input="^[0-9]*$" maxlength="2" tabindex="5" auto-next/>
+                        <strong class="timeSpliter">:</strong>
+                        <input type="text" placeholder="MM" ng-model="vm.specialEventFormObj.startTime.timeMin" restrict-input="^[0-9]*$" maxlength="2" tabindex="6" />
+                    </div>
+                    <p class="formErrorMessage" ng-class="{'dateTimeError':vm.specialEventFormObj.startTime.isRequired}">{{'NOTIFICATIONS.INFORMATION_REQUIRED' | translate}}</p>
+                    <p class="formErrorMessage" ng-class="{'dateTimeError':!vm.specialEventFormObj.startTime.isFormatValid}">{{'NOTIFICATIONS.INVALID_TIME_FORMAT' | translate}}</p>
+                    <p class="formErrorMessage" ng-class="{'dateTimeError':vm.specialEventFormObj.startTime.isFormatValid && vm.specialEventFormObj.startTime.isPastTime}">{{'NOTIFICATIONS.PAST_TIME_NOT_ALLOWED' | translate}}</p>
+                </div>
+                <div class="dateTimeFieldContainer">
+                    <div class="inputLbl">{{vm.specialEventFormObj.endTime.lbl | translate}}</div>
+                    <div class="flexAcross specialEventTimeRange" ng-class="{'dateTimeError': vm.specialEventFormObj.endTime.isRequired || !vm.specialEventFormObj.endTime.isFormatValid || !vm.specialEventFormObj.endTime.isRangeValid || vm.specialEventFormObj.endTime.isPastTime}">
+                        <input type="text" placeholder="HH" ng-model="vm.specialEventFormObj.endTime.timeHr" restrict-input="^[0-9]*$" maxlength="2" tabindex="7" auto-next/>
+                        <strong class="timeSpliter">:</strong>
+                        <input type="text" placeholder="MM" ng-model="vm.specialEventFormObj.endTime.timeMin" restrict-input="^[0-9]*$" maxlength="2" tabindex="8"/>
+                    </div>
+                    <p class="formErrorMessage" ng-class="{'dateTimeError':vm.specialEventFormObj.endTime.isRequired}">{{'NOTIFICATIONS.INFORMATION_REQUIRED' | translate}}</p>
+                    <p class="formErrorMessage" ng-class="{'dateTimeError':!vm.specialEventFormObj.endTime.isFormatValid}">{{'NOTIFICATIONS.INVALID_TIME_FORMAT' | translate}}</p>
+                    <p class="formErrorMessage" ng-class="{'dateTimeError':vm.specialEventFormObj.endTime.isFormatValid && !vm.specialEventFormObj.endTime.isRangeValid}">{{'NOTIFICATIONS.INVALID_TIME_RANGE' | translate}}</p>
+                    <p class="formErrorMessage" ng-class="{'dateTimeError':vm.specialEventFormObj.endTime.isFormatValid && vm.specialEventFormObj.endTime.isPastTime}">{{'NOTIFICATIONS.PAST_TIME_NOT_ALLOWED' | translate}}</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="specialEventCreationFormColumn">
+            <div class="activeDaysFieldContainer dropdownFieldContainer" ng-class="{'required':vm.specialEventFormObj.activeDays.isRequired}">
+                <div class="inputLbl flexAcross flexStretch">
+                    <div>{{vm.specialEventFormObj.activeDays.lbl | translate}} <span ng-show="vm.specialEventFormObj.activeDays.value.length > 0">({{vm.specialEventFormObj.activeDays.value.length}})</span></div>
+                    <div ng-show="vm.specialEventFormObj.activeDays.value.length > 0">                        
+                        <span class="linkText" ng-click="vm.clearActiveDaysSelection()">{{'SPECIAL_EVENTS.CLEAR' | translate}}</span>
+                    </div>
+                </div>
+                <select type="multi-dropdown" on-press-ctrl-a ng-model="vm.specialEventFormObj.activeDays.value" ng-options="option.id as option.name | translate for option in vm.specialEventFormObj.activeDays.options" ng-class="{'requiredField':!vm.isNotEmptyValidation(vm.specialEventFormObj.activeDays.value)}" multiple tabindex="9"></select>
+                <svg class="icon icon-alert requiredAlert">
+                    <use xlink:href="{{::iconPath('icon-alert', false)}}"/>
+                </svg>
+                <p class="formErrorMessage">{{'NOTIFICATIONS.INFORMATION_REQUIRED' | translate}}</p>
+            </div>
+        </div>
+
+        <div class="specialEventCreationFormColumn">
+            <div class="addressFieldContainer txtFieldContainer" ng-class="{'required':vm.specialEventFormObj.address.isRequired}">
+                <div class="inputLbl">{{vm.specialEventFormObj.address.lbl | translate}}</div>
+                <input type="text" value="" ng-model="vm.specialEventFormObj.address.value" ng-class="{'requiredField':!vm.isNotEmptyValidation(vm.specialEventFormObj.address.value)}" tabindex="10">
+                <svg class="icon icon-alert requiredAlert">
+                    <use xlink:href="{{::iconPath('icon-alert', false)}}"/>
+                </svg>
+                <p class="formErrorMessage">{{'NOTIFICATIONS.INFORMATION_REQUIRED' | translate}}</p>
+            </div>
+            <div class="remarksFieldContainer txtAreaFieldContainer" ng-class="{'required':vm.specialEventFormObj.remarks.isRequired}">
+                <div class="inputLbl">{{vm.specialEventFormObj.remarks.lbl | translate}}</div>
+                <textarea type="text" value="" ng-model="vm.specialEventFormObj.remarks.value" ng-class="{'requiredField':!vm.isNotEmptyValidation(vm.specialEventFormObj.remarks.value)}" tabindex="11"></textarea>
+                <svg class="icon icon-alert requiredAlert">
+                    <use xlink:href="{{::iconPath('icon-alert', false)}}"/>
+                </svg>
+                <p class="formErrorMessage">{{'NOTIFICATIONS.INFORMATION_REQUIRED' | translate}}</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="specialEventMapContainer">
+        <div id="specialEventMap" class="map" ts-map-polygon zoom-in="true" draw-feature-enabled="true" geometry-obj="vm.specialEventFormObj.geometry.value" edit-mode="{{vm.specialEventFormObj.misc.isEdit}}"></div>
+        <button ng-click="vm.resetPolygon()" class="btn btnPrimary specialEventMapBtn">
+            <svg class="icon icon-revert">
+                <use xlink:href="{{::iconPath('icon-revert', false)}}"/>
+            </svg>
+             {{:: 'COMMON.ACTIONS.RESET' | translate}}
+        </button>
+    </section>
+
+    <div class="flexAcross flexStretch specialEventCreationBottom">
+        <div class="flexAcross geometryRequiredContainer required" ng-class="{'requiredField': !vm.isNotEmptyValidation(vm.specialEventFormObj.geometry.value)}">
+            <span>* {{::'SPECIAL_EVENTS.GEOMETRY_REQUIRED_NOTIFICATION' | translate}}</span>
+            <svg class="icon icon-alert requiredAlert">
+                <use xlink:href="{{::iconPath('icon-alert', false)}}"/>
+            </svg>
+        </div>
+
+        <div class="flexAcross specialEventCreationFormActionBtnsContainer">
+            <button class="flexAcross btn btnSecondary clickable" ng-click="vm.cancelForm()" tabindex="13">
+                <svg class="icon icon-circle-with-cross">
+                    <use xlink:href="{{::iconPath('icon-circle-with-cross', false)}}"></use>
+                </svg>
+                <span>{{::'COMMON.ACTIONS.CANCEL' | translate | uppercase}}</span>
+            </button>
+
+            <button class="flexAcross btn btnPrimary clickable" ng-click="vm.submitForm()" tabindex="12">
+                <svg class="icon icon-circle-with-tick">
+                    <use xlink:href="{{::iconPath('icon-circle-with-tick', false)}}"></use>
+                </svg>
+                <span>{{::vm.specialEventFormObj.misc.submitFormBtnLbl | translate | uppercase}}</span>
+            </button>
+        </div>
+    </div>
+</form>

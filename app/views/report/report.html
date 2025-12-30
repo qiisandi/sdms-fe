@@ -1,0 +1,64 @@
+<article class="mainContainerWithPadding reportContainer">
+    <div class="flexAcross">
+        <h1 class="pageHeader">{{'REPORT.STORED_REPORTS.TITLE' | translate}}</h1>
+        <div class="btn btnPrimary" ng-click="vm.generateNewReport()" ng-if="vm.permission.create">
+            <svg class="icon icon-reports-with-add"> <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="{{::iconPath('icon-reports-with-add', false)}}"></use> </svg> {{'REPORT.STORED_REPORTS.BUTTONS.GENERATE_NEW_REPORT' | translate | uppercase}}
+        </div>
+    </div>
+
+    <section class="storedReportsTblContainer">
+        <div class="flexAcross flexStretch storedReportsTblHeadersContainer">
+            <div ng-repeat="header in vm.misc.headerList" ng-class="{'searchOpen':header.isSearchOpen}" class="headerContainer headerLbl {{header.class}}">
+                <div class="nonSearchColContainer" ng-hide="header.isSearchOpen">
+                    <svg class="icon icon-magnifying-glass clickable" ng-if="header.hasSearch" ng-click="vm.openSearchCol(header)">
+                        <use xlink:href="{{::iconPath('icon-magnifying-glass', false)}}"></use>
+                    </svg>
+                    <span class="lbl {{header.lblClass}}" title="{{header.lbl | translate}}">{{::header.lbl | translate}}</span>
+                    <svg class="icon icon-fill-arrow clickable" ng-if="header.hasAscendingDescending" ng-class="{'currentSortCol':vm.misc.sortCol.colName==header.attrName, 'sortDesc':vm.misc.sortCol.order}" ng-click="vm.sortRecordsByCol(header.attrName)">
+                        <use xlink:href="{{::iconPath('icon-fill-arrow', false)}}"></use>
+                    </svg>
+                </div>
+                <input ng-model="header.searchTerm" ng-model-options="{ debounce: 300 }" ng-if="header.hasSearch" ng-show="header.isSearchOpen" ng-blur="vm.closeSearchCol(header)" focus-on="header.isSearchOpen">
+            </div>
+        </div>
+
+        <div class="storedReportsTblBodyContainer scrollbar-inner" ng-nicescroll>
+            <div ng-repeat="report in vm.storedReports | filter:vm.misc.searchFilterQuery | orderBy:vm.misc.sortCol.colName:vm.misc.sortCol.order" class="flexAcross flexStretch storedReportTblRowContainer" ng-class="{'highlight': $odd}">
+                <div class="storedReportsTblCell nameColContainer" title="{{report.name}}">{{report.name}}</div>
+                <div class="storedReportsTblCell dateGenereatedColContainer" title="{{report.generatedOn | date: 'dd MMM yyyy'}}">{{report.generatedOn | date: 'dd MMM yyyy'}}</div>
+                <div class="storedReportsTblCell dateRangeColContainer" title="{{(report.fromDate | date: 'dd MMM yyyy') + (report.toDate?(' - ' + (report.toDate | date: 'dd MMM yyyy')):'')}}">{{(report.fromDate | date: 'dd MMM yyyy') + (report.toDate?(' - ' + (report.toDate | date: 'dd MMM yyyy')):'')}}</div>
+                <div class="storedReportsTblCell generatedByColContainer" title="{{report.reportType}}">{{report.reportType}}</div>
+                <div class="storedReportsTblCell fileSizeColContainer" title="{{ (report.fileSize/1000) | number: 2}} KB">{{ (report.fileSize/1000) | number: 2}} KB</div>
+                <div class="storedReportsTblCell reportScope" title="{{report.reportFor}}">{{report.reportFor}}</div>
+                <div class="flexAcross storedReportsTblCell reportActionColContainer">
+                    <a ng-if="!!report.viewInPDFUrl && !!report.isDeletable" class="viewReportLink" ng-href={{report.viewInPDFUrl}} target="_blank" title="{{::'REPORT.STORED_REPORTS.VIEW_PDF_LABEL' | translate}}">
+                        <svg class="icon icon-download-pdf downloadReport">
+                            <use xlink:href="{{::iconPath('icon-download-pdf', false)}}"></use>
+                        </svg>
+                    </a>
+
+                    <a ng-if="!!report.downloadUrl && !!report.isDeletable" class="downloadReportLink" target="_self" href={{report.downloadUrl}} download title="{{::'REPORT.STORED_REPORTS.DOWNLOAD_CSV_LABEL' | translate}}">
+                        <svg class="icon icon-download-csv downloadReport">
+                            <use xlink:href="{{::iconPath('icon-download-csv', false)}}"></use>
+                        </svg>
+                    </a>
+
+                    <div title="{{::'REPORT.STORED_REPORTS.DELETE_REPORT_LABEL' | translate}}" ng-click="vm.deleteReport(report)"  ng-if="vm.permission.delete">
+                        <svg class="deleteReport icon icon-trash">
+                            <use xlink:href="{{::iconPath('icon-trash', false)}}"></use>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="flexAcross loadMoreContainer" ng-click="vm.loadMoreReports()">
+            <div class="flexAcross loadMoreSubContainer">
+                <svg class="icon icon-refresh-two-arrows loadingIcon" ng-class="{'isLoading': vm.misc.loadMoreReports.isLoadingMoreJobs}">
+                    <use xlink:href="{{::iconPath('icon-refresh-two-arrows', false)}}"></use>
+                </svg>
+                <div class="loadMoreLbl">{{vm.misc.loadMoreReports.loadMoreReportsLbl | translate | uppercase}}</div>
+            </div>
+        </div>
+    </section>
+</article>

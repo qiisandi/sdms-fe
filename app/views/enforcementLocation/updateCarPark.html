@@ -1,0 +1,93 @@
+<article class="mainContainerWithPadding jobCarParking">
+    <div class="flexAcross jobCarParkingTitlebar">
+        <h2 class="contentHeader">{{vm.misc.title | translate}}</h2>
+
+        <div class="buttonContainer">
+            <span class="clickable linkText" ng-click="vm.editForm()" ng-if="!vm.isEditAllowed && vm.misc.permissions.create">
+                <svg class="icon icon-edit">
+                    <use xlink:href="{{::iconPath('icon-edit', false)}}"></use>
+                </svg>
+                <span class="linkTextLbl">{{ 'COMMON.ACTIONS.EDIT' | translate}}</span>
+            </span>
+
+            <div ng-if="vm.isEditAllowed" class="flexAcross flexAlignCenter jobConfigListSelected">
+                <p ng-if="vm.showAllLocationSelectionConfirmation" class="flexAcross flexAlignCenter jobConfigListSelectedOption">
+                    {{vm.allConfirmedChecked ? vm.totalCount : vm.misc.list.length}} out of {{vm.totalCount}} are {{vm.allLocationsChecked ? 'selected' : 'unselected'}}. 
+                    <label><input type="checkbox" ng-model="vm.allConfirmedChecked" /> {{vm.allLocationsChecked ? 'select' : 'unselect'}} all records</label>
+                </p>
+
+                <span class="clickable linkText" ng-click="vm.cancelEdit()">
+                    <svg class="icon icon-circle-with-cross">
+                        <use xlink:href="{{::iconPath('icon-circle-with-cross', false)}}"></use>
+                    </svg>
+                    <span class="linkTextLbl">{{'COMMON.ACTIONS.CANCEL' | translate}}</span>
+                </span>
+
+                <span class="clickable linkText" ng-click="vm.submitListOfEnfLocations()" ng-class="{'btnDisabled':vm.misc.list.length == 0}" ng-if="vm.misc.permissions.create">
+                    <svg class="icon icon-circle-with-tick">
+                        <use xlink:href="{{::iconPath('icon-circle-with-tick', false)}}"></use>
+                    </svg>
+                    <span class="linkTextLbl">{{ 'COMMON.ACTIONS.SAVE' | translate}}</span>
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <section class="jobCarParkingTable">
+        <div class="flexAcross jobCarParkingTableRow dateRangeFilterResultHeader">
+            <div class="inputCheckbox">
+                <input type="checkbox" ng-model="vm.allLocationsChecked" ng-change="vm.selectAllLocations()" ng-disabled="!vm.misc.permissions.create || !vm.isEditAllowed" />
+            </div>
+            <div ng-repeat="header in vm.misc.headerList" ng-class="{'searchOpen':header.isSearchOpen}" class="headerContainer headerLbl {{header.class}}">
+                <div class="flexAcross nonSearchColContainer" title="{{header.lbl | translate}}" ng-hide="header.isSearchOpen">
+                    <svg class="icon icon-magnifying-glass clickable" ng-if="header.hasSearch" ng-click="vm.openSearchCol(header)">
+                        <use xlink:href="{{::iconPath('icon-magnifying-glass', false)}}"></use>
+                    </svg>
+                    <span class="lbl {{header.lblClass}}">{{::header.lbl | translate}}</span>
+                    <svg class="icon icon-fill-arrow clickable" ng-if="header.hasAscendingDescending" ng-class="{'currentSortCol':vm.misc.sortCol.colName==header.attrName, 'sortDesc':vm.misc.sortCol.order}" ng-click="vm.sortRecordsByCol(header.attrName)">
+                        <use xlink:href="{{::iconPath('icon-fill-arrow', false)}}"></use>
+                    </svg>
+                </div>
+                <input ng-model="header.searchTerm" ng-model-options="{ debounce: 300 }" ng-if="header.hasSearch" ng-show="header.isSearchOpen" ng-blur="vm.closeSearchCol(header)" focus-on="header.isSearchOpen">
+            </div>
+        </div>
+
+        <div class="jobCarParkingTableData scrollbar-inner" ng-nicescroll>
+            <div class="flexAcross jobCarParkingTableRow" ng-repeat="resource in vm.misc.list| orderBy:vm.misc.sortCol.colName:vm.misc.sortCol.order | filter:{name:vm.misc.searchCol.name.searchTerm,carparkCode:vm.misc.searchCol.carparkCode.searchTerm} track by resource.id">
+                <div class="inputCheckbox">
+                    <input type="checkbox" ng-checked="resource.isChecked" ng-click="vm.toggleSelection(resource)" ng-disabled="!vm.misc.permissions.create || !vm.isEditAllowed" />
+                </div>
+                <div class="tblRow enforcementLocationNameLbl nameLabel" title="{{::resource.name}}">{{::resource.name}}</div>
+                <div class="tblRow enforcementLocationTypeLbl locationTypeLabel" title="{{::resource.locationType}}">{{::resource.locationType}}</div>
+                <div class="tblRow enforcementCodeLbl carparkCodeLabel" title="{{::resource.carparkCode}}">{{::resource.carparkCode}}</div>
+                <div class="flexAcross tblRow enforcementVisitSlot1Lbl visitSlot1Label" title="{{::resource.startEnfWindow_1}} - {{::resource.endEnfWindow_1}}, {{::resource.visitCount_1}}">
+                    <span>{{::resource.startEnfWindow_1}} - {{::resource.endEnfWindow_1}}</span>
+                    <span ng-if="resource.startEnfWindow_1">&nbsp;({{::resource.visitCount_1}})</span>
+                </div>
+                <div class="flexAcross tblRow enforcementVisitSlot2Lbl visitSlot2Label" title="{{::resource.startEnfWindow_2}} - {{::resource.endEnfWindow_2}}, {{::resource.visitCount_2}}">
+                    <span>{{::resource.startEnfWindow_2}} - {{::resource.endEnfWindow_2}}</span>
+                    <span ng-if="resource.startEnfWindow_2">&nbsp;({{::resource.visitCount_2}})</span>
+                </div>
+                <div class="flexAcross tblRow enforcementVisitSlot3Lbl visitSlot3Label" title="{{::resource.startEnfWindow_3}} - {{::resource.endEnfWindow_3}}, {{::resource.visitCount_3}}">
+                    <span>{{::resource.startEnfWindow_3}} - {{::resource.endEnfWindow_3}}</span>
+                    <span ng-if="resource.startEnfWindow_3">&nbsp;({{::resource.visitCount_3}})</span>
+                </div>
+                <div class="tblRow enforcementDaysLbl enforcementDaysLabel" title="{{::resource.enforcementDays}}">{{::resource.enforcementDays}}</div>
+                <div class="tblRow enforcementWorkingWindowsLbl carparkEnfWindowsLabel" title="{{::resource.carparkEnfBegin_1}} - {{::resource.carparkEnfEnd_1}}, {{::resource.carparkEnfBegin_2}} - {{::resource.carparkEnfEnd_2}}, {{::resource.carparkEnfBegin_3}} - {{::resource.carparkEnfEnd_3}}">
+                    <span ng-if="resource.carparkEnfBegin_1 && resource.carparkEnfEnd_1">{{::resource.carparkEnfBegin_1}} - {{::resource.carparkEnfEnd_1}}</span>
+                    <span ng-if="resource.carparkEnfBegin_2 && resource.carparkEnfEnd_2">, {{::resource.carparkEnfBegin_2}} - {{::resource.carparkEnfEnd_2}}</span>
+                    <span ng-if="resource.carparkEnfBegin_3 && resource.carparkEnfEnd_3">, {{::resource.carparkEnfBegin_3}} - {{::resource.carparkEnfEnd_3}}</span>
+                </div>
+            </div>
+        </div>
+    </section>
+    <div class="loadMoreContainer flexAcross" ng-click="vm.loadMoreLocations()" ng-if="vm.misc.loadMoreLocations.showLoadMore">
+        <div class="loadMoreSubContainer flexAcross">
+            <svg class="icon icon-refresh-two-arrows loadingIcon" ng-class="{'isLoading': vm.misc.loadMoreLocations.isLoadingMoreLocations}">
+                <use xlink:href="{{::iconPath('icon-refresh-two-arrows', false)}}"></use>
+            </svg>
+
+            <div class="loadMoreLbl">{{vm.misc.loadMoreLocations.loadMoreLocationsLbl | translate | uppercase}}</div>
+        </div>
+    </div>
+</article>

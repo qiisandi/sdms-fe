@@ -1,0 +1,1242 @@
+@use "../../globals/animations";
+@use "../../globals/colours";
+@use "../../globals/icons";
+@use "../../globals/niceScroll";
+@use "../../globals/typography";
+
+
+.calendarViewOnly {
+    overflow: hidden;
+}
+
+.tsScheduleCalendarHeader {
+    border-bottom: 0.1rem dashed colours.$grey;
+    justify-content: space-between;
+    padding: 1rem;
+
+    .tsScheduleCalendarModes {
+        align-items: center;
+        margin-right: 2rem;
+        text-transform: capitalize;
+    }
+    .tsScheduleCalendarModeSwitch {
+        background-color: colours.$silver;
+        border-radius: 0.3rem;
+        margin-left: 0.8rem;
+        padding: 0.2rem;
+
+        @extend .easeInOut;
+
+        .tsScheduleCalendarModeSwitchBtn {
+            background-color: transparent;
+            border-color: transparent;
+            border-radius: 0.3rem;
+            border-style: solid;
+            border-width: 0.1rem;
+            color: colours.$white;
+            height: 2.1rem;
+            padding: 0 1rem;
+            text-transform: uppercase;
+
+            @extend .easeInOut;
+
+            &.active {
+                background-color: colours.$white;
+                border-color: colours.$slate;
+                box-shadow: 0 0 0.2rem inset colours.$slate;
+                color: colours.$blue;
+                font-weight: bold;
+                cursor: default;
+            }
+        }
+
+        &:hover {
+            background-color: colours.$blue;
+
+            .tsScheduleCalendarModeSwitchBtn {
+                color: colours.$white;
+
+                &.active {
+                    color: colours.$blue;
+                }
+            }
+        }
+    }
+}
+
+.tsScheduleCalendarToolsUnsaved {
+    color: colours.$orange;
+}
+
+.unsaveEditsLink {
+    align-self: center;
+    position: relative;
+    .unsaveEditsTooltip {
+        background-color: colours.$lightSteelBlue;
+        border-radius: 0.2rem;
+        display: none;
+        left: 50%;
+        margin-left: -18rem;
+        padding: 1rem;
+        position: absolute;
+        text-align: left;
+        top: 2rem;
+        width: 36rem;
+        z-index: 3;
+        &::before {
+            border-color: transparent transparent colours.$lightSteelBlue;
+            border-style: solid;
+            border-width: 0.8rem;
+            content: " ";
+            display: inline-block;
+            height: 0;
+            left: calc(50% - 1rem);
+            position: absolute;
+            top: -1.4rem;
+            width: 0;
+        }
+    }
+    &:hover {
+        .unsaveEditsTooltip {
+            display: block;
+        }
+    }
+    .undoAll {
+        margin-left: 1rem;
+        text-transform: capitalize;
+    }
+}
+
+.calendarViewMapContainer {
+    height: calc((100vh - 17rem) / 2);
+    overflow: hidden;
+    padding: 0 1rem;
+    width: 100%;
+    @extend .easeInOut;
+
+    &.hide {
+        height: 0;
+        margin-bottom: 1rem;
+    }
+
+    .mapViewModeContainer {
+        margin-top: 0;
+        position: relative;
+    }
+
+    .calendarViewMap {
+        height: calc((100vh - 17rem) / 2);
+    }
+}
+
+.tsScheduleCalendarSecondaryHeader {
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.5rem 0 0.5rem 1rem;
+
+    .contentHeader {
+        margin-bottom: 0;
+    }
+
+    .calendarViewPlanActionBtnGroup {
+        .icon {
+            fill: colours.$darkGray;
+            margin-right: 0.3rem;
+            width: 1.5rem;
+            &.icon-cross {
+                height: 1.2rem;
+                width: 1.2rem;
+            }
+        }
+
+        span {
+            display: inline-block;
+            vertical-align: middle;
+        }
+
+        .btn-transparent {
+            padding: 0 1rem;
+        }
+    }
+
+    .calendarToggleBtn {
+        .icon {
+            fill: colours.$darkGray;
+            width: 1.5rem;
+            @extend .easeInOut;
+            &.down {
+                @extend .rotate180;
+            }
+        }
+    }
+
+    .newUpdates {
+        align-items: center;
+        background-color: colours.$green;
+        border-radius: 0.2rem;
+        color: colours.$white;
+        display: flex;
+        margin-right: 3rem;
+        padding: 0.25rem 1rem;
+
+        .icon.icon-circle-with-i {
+            fill: colours.$white;
+            margin-right: 0.5rem;
+            width: 2rem;
+        }
+    }
+}
+
+.calendarViewMapToggle {
+    margin-right: 2rem;
+
+    strong {
+        margin: 0.2rem 0.5rem 0 0;
+    }
+}
+
+.tsScheduleCalendarDateNavigator {
+    align-items: center;
+    font-size: 1.3rem;
+    margin-left: 2.3rem;
+    text-align: center;
+    & > span {
+        display: inline-block;
+        line-height: 2.4rem;
+        vertical-align: middle;
+    }
+    .tsScheduleCalendarDateNavigatorDate {
+        border-radius: 0.3rem;
+        cursor: pointer;
+        margin-bottom: 0;
+        text-align: center;
+
+        &:focus {
+            cursor: pointer;
+        }
+    }
+    .tsScheduleCalendarDateNavigatorPrev,
+    .tsScheduleCalendarDateNavigatorNext {
+        cursor: pointer;
+        font-size: 2rem;
+        font-weight: bold;
+        height: 2.5rem;
+        width: 3rem;
+    }
+}
+
+.calendar-hint-text {
+    position: relative;
+
+    .calendar-hint-icon {
+        cursor: pointer;
+    }
+
+    .icon {
+        fill: colours.$peacock;
+    }
+
+    p {
+        background-color: colours.$white;
+        box-shadow: 0 0 0.15rem colours.$silver;
+        display: none;
+        left: 3rem;
+        padding: 0.5rem 1rem;
+        position: absolute;
+        top: -2rem;
+        width: 23rem;
+
+        &::before {
+            border-color: transparent colours.$white transparent transparent;
+            border-style: solid;
+            border-width: 0.5rem 1rem;
+            content: " ";
+            display: inline-block;
+            left: -2rem;
+            position: absolute;
+            top: 2.5rem;
+            height: 0;
+        }
+    }
+
+    &:hover p, p.active {
+        display: inline-block;
+    }
+}
+
+.calendarViewContainer {
+    height: calc(100vh - 18rem);
+    &.summaryHide {
+        height: calc(100vh - 12.6rem);
+    }
+    @extend .easeInOut;
+    .tsScheduleCalendar {
+        .fc-view-resourceDay {
+            .fc-border-separate {
+                background-color: colours.$white;
+            }
+        }
+        .fc-view-container {
+            background-color: colours.$white;
+        }
+        .resourceHeaderContainer {
+            position: relative;
+            text-transform: capitalize;
+        }
+        .fc-resource-area {
+            width: 18rem;
+            .headerLabelResource {
+                box-sizing: border-box;
+                padding: 0 0.5rem 0 1rem;
+                width: calc(50% - 8px);
+            }
+            .headerLabelUsage, .headerLabelTotalJobs {
+                text-align: center;
+            }
+            .headerLabelUsage {
+                width: calc(32% - 2px);
+            }
+            .headerLabelTotalJobs {
+                width: 33%;
+            }
+            .headerLabelLock {
+                text-align: center;
+                width: 16%;
+            }
+            .fc-widget-header {
+                background-color: colours.$white;
+            }
+            .fc-scroller-canvas {
+                background-color: colours.$dim;
+            }
+            .fc-content {
+                border-bottom: none;
+            }
+            tr:first-child .fc-widget-content {
+                display: block;
+                width: 100%;
+                & > div {
+                    background-color: colours.$dim;
+                }
+                border-width: 1px 0 0;
+                .fc-cell-content {
+                    background-color: colours.$dim;
+                    padding: 0 1rem;
+                }
+                & > div::before, & > div::after, & > div .fc-cell-content::before {
+                    display: none;
+                }
+            }
+            .unassignedJobs {
+                white-space: normal;
+                .unassignedJobsTitle {
+                    color: colours.$black;
+                    font-weight: bold;
+                    margin-bottom: 0.7rem;
+                    text-transform: uppercase;
+                }
+                .noPairAvailableTitle,  .unassignedJobsMessage {
+                    align-items: center;
+                    color: colours.$nimbusGray;
+                    font-style: italic;
+                    line-height: 1.5rem;
+                    margin: 0 0 1rem 2rem;
+                    text-transform: capitalize;
+                }
+                .icon {
+                    fill: colours.$nimbusGray;
+                    margin-right: 0.5rem;
+                }
+            }
+            .fc-widget-content > div,   .fc-widget-header > div {
+                position: relative;
+                &::before {
+                    border-left: 1px solid colours.$nimbusGray;
+                    content: " ";
+                    display: inline-block;
+                    height: 100%;
+                    position: absolute;
+                    top: -1px;
+                    width: 1px;
+                }
+                &::before {
+                    left: calc(50% - 8px);
+                }
+            }
+
+            .calendarIconContainer {
+                background-color: #fff;
+                border: 0.1rem solid #ccc;
+                border-radius: 50%;
+                height: 1.5rem;
+                width: 1.5rem;
+            }
+
+        }
+        .fc-widget-content {
+            .fc-cell-content {
+                padding-bottom: 0;
+                padding-top: 0;
+            }
+            & > div {
+                background-color: colours.$white;
+                margin-bottom: 0.03rem;
+            }
+        }
+        .fc-time-area {
+            .fc-rows tr:hover td {
+                position: relative;
+                z-index: 999;
+            }
+            .fc-slats {
+                .fc-minor,
+                td {
+                    background-color: colours.$dim;
+                    border: none;
+                }
+            }
+            .jobUndo {
+                background-color: #fffefe;
+                display: none;
+                color: colours.$red;
+                font-size: 1.2rem;
+                line-height: 0.5rem;
+                background-color: #fffefe;
+                padding: 0.2rem 0.3rem 0;
+                vertical-align: middle;
+                &:hover {
+                    cursor: pointer;
+                }
+            }
+            .eventEdited .jobUndo {
+                display: inline-block;
+            }
+            th.fc-widget-header {
+                background-color: colours.$white;
+                border-left: none;
+                position: relative;
+                &::before {
+                    background-color: colours.$white;
+                    content: " ";
+                    display: inline-block;
+                    height: 100%;
+                    left: -1px;
+                    position: absolute;
+                    width: 1px;
+                }
+                .fc-widget-header {
+                    background-color: colours.$white;
+                }
+                .fc-cell-content {
+                    align-items: center;
+                    display: flex;
+                    height: 100%;
+                    overflow: visible;
+                }
+                .fc-cell-text {
+                    display: inline-block;
+                    text-indent: -1.51rem;
+                }
+            }
+            .fc-timeline-event {
+                &.activeTimeline .clDelayAlert {
+                    display: block;
+                }
+                .clDelayAlert {
+                    
+                    height: 0;
+                    line-height: 0;
+                    padding: 0;
+                    margin-top: 1rem;
+                    cursor: default;
+                    position: absolute;
+                    text-align: left;
+                    top: 0;
+                    &.firstJob {
+                        text-align: right;
+                        .waitingTime, .breakTime {
+                            display: none;
+                        }
+                    }
+                    .icon-alert {
+                        fill: colours.$red;
+                        height: 1.8em;
+                        opacity: 0.85;
+                        position: relative;
+                        stroke: colours.$white;
+                        top: -0.2em;
+                        width: 1.8em;
+                        z-index: 1;
+                    }
+                    .delayTooltipInfo {
+                        background-color: colours.$midnight;
+                        border-radius: 0.3em;
+                        display: none;
+                        left: 50%;
+                        margin-left: -6.8em;
+                        padding: 0.9em 0.8em;
+                        position: absolute;
+                        text-align: left;
+                        top: -3em;
+                        white-space: normal;
+                        width: 12em;
+                        strong {
+                            color: colours.$red;
+                        }
+                        &::after {
+                            border-color: colours.$midnight transparent transparent;
+                            border-style: solid;
+                            border-width: 0.6em 0.4em;
+                            content: " ";
+                            display: inline-block;
+                            height: 0;
+                            left: calc(50% - 0.5em);
+                            position: absolute;
+                            top: 100%;
+                            width: 0;
+                        }
+                    }
+                    .travelTime {
+                        cursor: default;
+                        padding: 0.4em 0;
+                        position: relative;
+                        display: inline-block;
+                        text-align: center;
+                        top: 0;
+                        &::before,
+                        &::after {
+                            content: " ";
+                            display: inline-block;
+                            position: absolute;
+                        }
+                        &::before {
+                            background-color: colours.$darkGray;
+                            height: 0.2em;
+                            left: 0em;
+                            top: 1.025em;
+                            width: calc(100% - 1em);
+                        }
+                        &.withArrowHead::after {
+                            border-color: transparent transparent transparent colours.$darkGray;
+                            border-style: solid;
+                            border-width: 0.4em .7em;
+                            height: 0;
+                            right: -0.3em;
+                            top: 0.7em;
+                            width: 0;
+                        }
+                        &:hover .delayTooltipInfo {
+                            display: flex;
+                        }
+                    }
+                    .breakTime {
+                        cursor: default;
+                        padding: 0.4em 0;
+                        position: relative;
+                        display: inline-block;
+                        text-align: center;
+                        top: 0;
+                    }
+                    .waitingTime {
+                        cursor: default;
+                        padding: 0.4em 0;
+                        position: relative;
+                        display: inline-block;
+                        text-align: center;
+                        top: 0;
+                        &::before,
+                        &::after {
+                            content: " ";
+                            display: inline-block;
+                            position: absolute;
+                        }
+                        &::before {
+                            left: 0.2em;
+                            top: 1.025em;
+                            width: calc(100% - 1em);
+                            border-bottom: 0.2em colours.$darkGray dotted;
+                        }
+                        &.withArrowHead::after {
+                            border-color: transparent transparent transparent colours.$darkGray;
+                            border-style: solid;
+                            border-width: 0.4em .7em;
+                            height: 0;
+                            right: -0.3em;
+                            top: 0.7em;
+                            width: 0;
+                        }
+                        &:hover .delayTooltipInfo {
+                            display: flex;
+                        }
+                    }
+                }
+            }
+            tr:nth-child(2) .fc-widget-content,
+            tr:nth-child(3) .fc-widget-content {
+                .fc-timeline-event {
+                    .tsCustomTooltip {
+                        bottom: auto;
+                        right: calc(100% - 2rem);
+                        top: 4em;
+                        &::before,
+                        &::after {
+                            bottom: 100%;
+                            top: auto;
+                        }
+                        &::after {
+                            border-color: transparent transparent colours.$midnight;
+                            right: 1rem;
+                        }
+                        &.unEditable {
+                            &::after {
+                                border-color: transparent transparent colours.$LightCoral;
+                            }
+                        }
+                    }
+                    .delayTooltipInfo {
+                        bottom: -3em;
+                        top: auto;
+                        z-index: 2;
+                        &::after {
+                            border-color: transparent transparent colours.$midnight;
+                            bottom: 100%;
+                            top: auto;
+                        }
+                    }
+                    .unEditableEvent {
+                        cursor: default;
+                        .taskInQue {
+                            display: inline-block;
+                            width: 1.8em;
+                        }
+                        .finishedTaskIcon {
+                            margin-right: 0.2em;
+                        }
+                    }
+                    .unassignedJob {
+                        background-color: colours.$white;
+                        border: 0.1rem solid colours.$blue;
+                    }
+                    .dragging {
+                        border: 1px dashed colours.$blue !important;
+                    }
+                }
+            }
+            
+        }
+        .fc-now-indicator.fc-now-indicator-line {
+            border-width: 0 1px 0 0;
+            border-color: colours.$red;
+            border-style: dashed;
+        }
+        .fc-now-indicator.fc-now-indicator-arrow::after {
+            content: " ";
+            display: inline-block;
+            height: 2.8rem;
+            left: 0;
+            position: absolute;
+            top: 0;
+            @extend .fc-now-indicator,.fc-now-indicator-line;
+        }
+        .fc-toolbar {
+            h2 {
+                font-size: 1.2rem;
+                margin: 0;
+            }
+            .fc-state-default {
+                background: transparent;
+                border-color: transparent;
+                box-shadow: none;
+                color: colours.$darkGray;
+                margin: 0;
+                padding: 0;
+                text-shadow: none;
+                height: 1.6rem;
+            }
+        }
+        .calendarPair {
+            box-sizing: border-box;
+            margin: -0.5rem 0;
+            padding: 0 0.5rem;
+            position: relative;
+            width: calc(50% - 5px);
+            .pairListIndicator {
+                display: inline-block;
+                height: calc(100% + 1rem);
+                left: 0;
+                margin: -0.5rem 0;
+                position: absolute;
+                top: 0;
+                width: 0.4rem;
+                &.green {
+                    background-color: colours.$aquamarine;
+                }
+                &.red {
+                    background-color: colours.$tomato;
+                }
+                &.blue {
+                    background-color: colours.$lightSkyBlue;
+                }
+                &.yellow {
+                    background-color: colours.$lightGolden;
+                }
+                &.magenta {
+                    background-color: colours.$magenta;
+                }
+                &.sand {
+                    background-color: colours.$sandBrown;
+                }
+            }
+            .icon {
+                fill: colours.$slate;
+                width: 1.5rem;
+            }
+        }
+        .calendarPairinfo {
+            align-items: center;
+            font-weight: normal;
+            font-size: 1rem;
+            width: calc(100% + 4px);
+            margin: 0 -4px;
+        }
+        .calendarPairViewMore {
+            justify-content: flex-end;
+        }
+        .calendarPairitem {
+            cursor: pointer;
+            padding: 0.4rem 0;
+            text-overflow: ellipsis;
+            overflow: hidden;
+            white-space: nowrap;
+            width: 100%;
+            >div {
+                align-items: center;
+                margin-bottom: 0.6rem;
+            }
+            .pairLbl {
+                margin-left: 0.5rem;
+                max-width: calc(100% - 1.8rem);
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+            }
+        }
+        .calendarPairUsage,
+        .calendarPairUsageBarProgress,
+        .calendarPairlLock,
+        .calendarPairTotalJobs {
+            text-align: center;
+            text-transform: capitalize;
+        }
+        .calendarPairUsage {
+            justify-content: space-around;
+            width: calc(66% - 6px);
+        }
+        .calendarPairDistance {
+            padding: 0.5rem 0;
+        }
+        .calendarTotalPairUsageAndJobs {
+            padding-left: 0.5rem;
+            width: calc(50% - 3px);
+        }
+        .calendarPairUsageBar {
+            background-color: colours.$mystic;
+            border-radius: 1rem;
+            height: 1.3rem;
+            margin: 0 1% 0.75rem;
+            overflow: hidden;
+            padding-top: 0.35rem;
+            position: relative;
+        }
+        .calendarPairUsageBarProgress {
+            position: relative;
+            z-index: 1;
+        }
+        .calendarPairUsageBarProgressBg {
+            background-color: colours.$lightBlue;
+            height: 100%;
+            left: 0;
+            position: absolute;
+            top: 0;
+        }
+        .calendarPairlLock {
+            width: 16%;
+        }
+        .icon-lock {
+            fill: colours.$red;
+        }
+        .icon-unlock {
+            fill: colours.$slate;
+        }
+        &.viewMode {
+            .fc-resource-area .fc-widget-content>div .fc-cell-content::before {
+                display: none;
+            }
+            .fc-resource-area .fc-widget-header>div .fc-cell-content::before {
+                display: none;
+            }
+        }
+    }
+    .planMode .fc-timeline-event .fc-content {
+        cursor: move;
+    }
+    .fc-timeline-event {
+        border: medium none;
+        padding: 0;
+        .fc-content {
+            background-color: colours.$SkyBlue;
+            color: colours.$mineShaft;
+            cursor: default;
+            height: 3.2rem;
+            overflow: visible;
+            padding: 0.4rem 0;
+            position: relative;
+            text-align: center;
+
+            &.green {
+                background-color: colours.$aquamarine;
+            }
+
+            &.red {
+                background-color: colours.$tomato;
+            }
+
+            &.yellow {
+                background-color: colours.$lightGolden;
+            }
+
+            &.magenta {
+                background-color: colours.$magenta;
+            }
+
+            &.sand {
+                background-color: colours.$sandBrown;
+            }
+
+            &.blue {
+                background-color: colours.$lightBlue;
+            }
+
+            .jobTitle {
+                cursor: pointer;
+                display: inline-block;
+                overflow: hidden;
+                max-width: calc(100% - 1.2rem);
+                position: relative;
+                text-overflow: ellipsis;
+                text-shadow: 0 0 0.3rem colours.$nimbusGray;
+                white-space: nowrap;
+                z-index: 9;
+                &:hover {
+                    cursor: pointer;
+                    text-decoration: underline;
+                }
+            }
+            .taskTimeBar {
+                border-width: 0 1px;
+                border-style: solid;
+                border-color: colours.$white;
+                display: none;
+                position: absolute;
+                height: 100%;
+                top: 0;
+                width: 0.3rem;
+                &.schduleTime {
+                    background-color: colours.$orange;
+                    z-index: 1;
+                }
+                &.actualTime {
+                    background-color: colours.$green;
+                    z-index: 1;
+                }
+                &.taskDelay {
+                    background-color: colours.$sky;
+                    border: none;
+                }
+            }
+            &.unEditableEvent {
+                cursor: default;
+            }
+            .tsCustomTooltip {
+                background-color: colours.$midnight;
+                bottom: 3rem;
+                box-sizing: border-box;
+                color: colours.$white;
+                cursor: default;
+                display: none;
+                font-size: 1rem;
+                left: 50%;
+                margin-left: -7.5rem;
+                padding: 0.5rem 0.8rem;
+                position: absolute;
+                text-align: left;
+                width: 15rem;
+                white-space: normal;
+                z-index: 999;
+
+                &::after {
+                    border-color: transparent;
+                    border-style: solid;
+                    border-width: 0.6rem 0.4rem;
+                    content: " ";
+                    display: inline-block;
+                    height: 0;
+                    left: 0;
+                    position: absolute;
+                    top: 100%;
+                    width: 0;
+                }
+                &::after {
+                    border-color: colours.$midnight transparent transparent;
+                    left: calc(50% - 0.4rem);
+                    width: 0;
+                }
+                &.eventDetails {
+                    margin-left: -7.5rem;
+                    width: 15rem;
+                    .editedInfo {
+                        background-color: colours.$lightSteelBlue;
+                        color: colours.$darkGray;
+                        margin: 0.5rem -0.8rem -0.5rem;
+                        padding: 0.5rem 0.8rem;
+                    }
+                    .editUndoConfirmation {
+                        justify-content: space-between;
+                        margin-top: 0.5rem;
+                        .btn {
+                            margin-left: 0.5rem;
+                        }
+                    }
+                    .editedInfoMsg {
+                        justify-content: space-between;
+                    }
+                    .icon-circle-with-minus {
+                        fill: colours.$red;
+                        height: 1.5rem;
+                        width: 1.5rem;
+                    }
+                }
+                &.unEditable {
+                    background-color: colours.$LightCoral;
+                    margin-left: -8rem;
+                    width: 16rem;
+                    white-space: normal;
+                    &::after {
+                        border-color: colours.$LightCoral transparent transparent;
+                    }
+                }
+                .finishedTaskIcon {
+                    height: 1.4rem;
+                    margin-right: 0.2rem;
+                    stroke: colours.$green;
+                    stroke-width: 0.19rem;
+                    vertical-align: middle;
+                    width: 1.4rem;
+                }
+
+                .linkText {
+                    background-color: colours.$dim;
+                    border-radius: 0.1rem;
+                    padding: 0 0.2rem;
+                }
+
+                .unassignThisJob {
+                    border-top: 0.1rem dashed colours.$powder;
+                    margin-top: 0.5rem;
+                    padding-top: 0.5rem;
+
+                    .unassignThisJobBtn {
+                        background-color: colours.$white;
+                        color: colours.$orange;
+                        opacity: 1;
+                        text-transform: uppercase;
+
+                        @extend .easeInOut;
+
+                        .icon {
+                            fill: colours.$orange;
+
+                            @extend .easeInOut;
+                        }
+
+                        &:hover {
+                            background-color: colours.$mango;
+
+                            color: colours.$white;
+
+                            .icon {
+                                fill: colours.$white;
+                            }
+                        }
+                    }
+                }
+
+                .editUndoTrigger {
+                    cursor: pointer;
+                }
+            }
+            &:hover .tsCustomTooltip {
+                display: block;
+            }
+            &.tsCustomTooltipLeft {
+                .tsCustomTooltip {
+                    bottom: auto;
+                    left: auto;
+                    margin-left: 0;
+                    right: calc(100% + 0.5rem);
+                    top: 0;
+                    &::after {
+                        border-color: transparent transparent transparent colours.$midnight;
+                        left: auto;
+                        right: -0.77rem;
+                        top: 0.7rem;
+                    }
+                    &.unEditable::after {
+                        border-color: transparent transparent transparent colours.$LightCoral;
+                    }
+                }
+            }
+            &.tsCustomTooltipRight {
+                .tsCustomTooltip {
+                    bottom: auto;
+                    right: auto;
+                    margin-left: 0;
+                    left: calc(100% + 0.5rem);
+                    top: 0;
+                    &::after {
+                        border-color: transparent colours.$midnight transparent transparent;
+                        right: auto;
+                        left: -0.75rem;
+                        top: 0.7rem;
+                    }
+                    &.unEditable::after {
+                        border-color: transparent colours.$LightCoral transparent transparent;
+                    }
+                }
+            }
+            .baselocation,
+            .breakduration {
+                display: block;
+                height: 4rem;
+                margin: -0.4rem;
+                position: relative;
+                z-index: 1;
+            }
+
+            .baselocation {
+                background-color: colours.$white;
+                border-top: 0.1rem solid colours.$rockyGray;
+                &::after {
+                    background-color: colours.$powder;
+                    content: " ";
+                    display: inline-block;
+                    height: 100%;
+                    position: absolute;
+                    top: 0;
+                    width: 0.25rem;
+                    z-index: -1;
+                }
+                &.start {
+                    &::after {
+                        right: 0;
+                    }
+
+                    .calendarIconContainer {
+                        left: calc(50% + 0.25rem);
+                    }
+                }
+                &.end {
+                    &::after {
+                        left: 0;
+                    }
+
+                    .calendarIconContainer {
+                        left: calc(50% - 0.75rem);
+                    }
+                }
+            }
+            .breakduration {
+                background-color: colours.$grey;
+            }
+        }
+        &:hover {
+            z-index: 999;
+            .taskTimeBar {
+                display: block;
+            }
+        }
+
+        .calendarIconContainer {
+            background-color: colours.$white;
+            border: 0.1rem solid colours.$slate;
+            border-radius: 50%;
+            height: 1.6rem;
+            left: calc(50% - 0.25rem);
+            margin: -0.75rem 0 0 -0.75rem;
+            padding: 0.15rem;
+            position: absolute;
+            top: 50%;
+            width: 1.6rem;
+
+            .icon {
+                fill: colours.$slate;
+                height: 1.5rem;
+                width: 1.5rem;
+            }
+        }
+    }
+    tr[data-resource-id="0"] {
+        display: none;
+        height: 0;
+        overflow: hidden;
+    }
+    tr[data-resource-id="0"] {
+        display: none;
+        height: 0;
+        overflow:  hidden;
+        td>div:first-child {
+            height: 0;
+        }
+    }
+}
+
+.calendarViewContainer.shrink {
+    height: calc((100vh - 20rem) / 2);
+    &.summaryHide {
+        height: calc((100vh - 8.3rem) / 2);
+    }
+}
+
+.msgContent {
+    font-size: 1.1rem;
+    justify-content: space-between;
+}
+
+.msgLabel {
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+    text-transform: capitalize;
+}
+
+.calendarViewSummary {
+    background-color: colours.$white;
+    box-shadow: -0.1rem -0.1rem 0.1rem colours.$grey;
+    padding: 0 1rem;
+    position: relative;
+    z-index: 1;
+    .summaryToggleBtn {
+        background-color: colours.$white;
+        border-color: colours.$rockyGray;
+        border-style: solid;
+        border-width: 0.1rem 0.1rem 0 0;
+        cursor: pointer;
+        left: 0;
+        padding: 0 0.3rem;
+        position: absolute;
+        top: -2rem;
+        .icon {
+            fill: colours.$slate;
+        }
+    }
+    &.summaryHide .calendarViewSummaryContainer {
+        height: 0;
+        overflow: hidden;
+    }
+    .calendarViewSummaryTitleContainer {
+        padding: 1rem 1.5rem 1rem 0;
+
+        .calendarViewSummaryTitle {
+            font-size: 2rem;
+            margin: 0;
+        }
+
+        .noPairAvailable {
+            text-transform: capitalize;
+        }
+
+        .icon {
+            fill: colours.$mango;
+            height: 1.5rem;
+            width: 1.5rem;
+        }
+    }
+    .calendarViewSummaryGroup {
+        border-left: 0.03rem solid colours.$rockyGray;
+        padding: 1.5rem 1.5rem 0.5em;
+        white-space: nowrap;
+    }
+    .calendarViewSummaryGroupItem {
+        margin-right: 1em;
+    }
+    .calendarViewSummaryGroupItem strong {
+        display: inline-block;
+        margin-bottom: 1em;
+        text-transform: capitalize;
+        width: 8.5em;
+    }
+}
+
+.fc-view-container span.nonDroppableArea {
+    background-color: rgba(216, 216, 216, 0.26);
+    border: .15rem dashed rgba(6, 6, 6, 0.26);
+    box-sizing: border-box;
+    display: none;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    z-index: 2;
+    
+}
+
+.fc-ltr .fc-h-event.fc-not-start, .fc-rtl .fc-h-event.fc-not-end {
+    background-color: colours.$white;
+}
+
+.unassignedJobsList {
+    .assignJob {
+        width: 2.2rem;
+    }
+
+    .jobNumber {
+        width: 6rem;
+    }
+
+    .jobName, .jobLocation {
+        width: calc((100% - 37.2rem) / 2);
+    }
+
+    .jobType {
+        width: 8rem;
+    }
+
+    .jobPriority {
+        width: 6rem;
+    }
+
+    .enforcementPeriod {
+        width: 10rem;
+    }
+
+    .jobDuration {
+        width: 5rem;
+    }
+}
+
+.unassignedJobsAddNew {
+    margin-left: 2rem;
+}
+
+.activeJobsListViewHeader {
+    margin-top: 1rem;
+}
+
+/*****************Hiding fullCalendar Licensing url********************/
+
+.fc-license-message {
+    display: none;
+    height: 0;
+    overflow: hidden;
+    position: absolute;
+    width: 0;
+    z-index: -9999;
+}

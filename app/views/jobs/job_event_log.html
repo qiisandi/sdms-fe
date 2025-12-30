@@ -1,0 +1,26 @@
+<div class="eventLogsDialogContainer flexDown">
+    <div class="eventLogsDialogHeaderContainer flexAcross">
+        <h2 class="modalHeader">{{::'MISC.EVENT_LOG' | translate | uppercase}}</h2>
+        <svg class="icon icon-cross" ng-click="close()">
+            <use xlink:href="{{::iconPath('icon-cross', false)}}"></use>
+        </svg>
+    </div>
+    <div class="eventLogsDialogBodyContainer flexDown">
+        <div class="eventLogsTblContainer flexDown">
+            <div class="eventLogsTblHeaderContainer flexAcross">
+                <span class="eventLogsTblHeader createdAtColContainer">{{::'MISC.DATE' | translate}} & {{::'MISC.TIME' | translate}}</span>
+                <span class="eventLogsTblHeader userNameColContainer">{{::'MISC.TRIGGERED_BY' | translate}}</span>
+                <span class="eventLogsTblHeader eventColContainer">{{::'MISC.EVENT' | translate}}</span>
+            </div>
+            <div class="eventLogsTblBodyContainer flexDown">
+                <div class="eventLogsTblRowContainer flexDown" ng-repeat="log in events  | orderBy:'createdAt'" ng-class="{'highlight': $odd}">
+                    <div class="flexAcross">
+                        <div class="eventTimeStamp createdAtColContainer">{{log.createdAt | date:'yyyy-MM-dd HH:mm:ss'}}</div>
+                        <div class="eventTriggeredBy userNameColContainer">{{log.user}}</div>
+                        <div class="eventName eventColContainer">{{log.description | date:'yyyy-MM-dd HH:mm:ss'}}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

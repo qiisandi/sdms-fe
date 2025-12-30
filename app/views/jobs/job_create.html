@@ -1,0 +1,56 @@
+<div class="flexAcross jobCreateContainer">
+    <aside class="flexDown jobCreateLeftContainer">
+        <h1 class="pageHeader">{{::'JOB_FORM.NEW_JOB' | translate}}</h1>
+        <div class="jobTitleContainer" ng-if="vm.permissions.jobUpload">
+            <h3 class="sectionHeader">{{::'JOB_FORM.MULTIPLE_JOB_TITLE' | translate}}</h3>
+        </div>
+        <div class="flexAcross newJobContainer" ng-if="vm.permissions.jobUpload" ng-click="vm.selectJobType('uploadJob')" ng-class="{'isActive': vm.misc.formData.type === 'uploadJob'}">
+            <div class="iconContainer">
+                <svg class="icon icon-cloud">
+                    <use xlink:href="{{::iconPath('icon-cloud', false)}}"></use>
+                </svg>
+            </div>
+            <div class="iconLbl">{{::'JOB_FORM.UPLOAD_JOB' | translate}}</div>
+        </div>
+        <div class="emptySpace"></div>
+        <div class="jobTitleContainer" ng-if="vm.permissions.jobCreate">
+            <h3 class="sectionHeader">{{::'JOB_FORM.INDIVIDUAL_JOB_TITLE' | translate}}</h3>
+        </div>
+        <div class="flexDown individualJobsListContainer" id="jobTemplateListContainer" ng-if="vm.permissions.jobCreate">
+            <div class="flexAcross newJobContainer" ng-click="vm.selectJobType('manual')" ng-class="{'isActive': (vm.misc.formData.type === 'manual')}">
+                <div class="iconContainer">
+                    <svg class="icon icon-manualJob">
+                        <use xlink:href="{{::iconPath('icon-manualJob', false)}}"></use>
+                    </svg>
+                </div>
+                <div class="iconLbl" title="{{::'JOB_FORM.MANUAL_JOB' | translate}}">{{::'JOB_FORM.MANUAL_JOB' | translate}}</div>
+            </div>
+        </div>
+    </aside>
+
+    <div class="jobCreateRightContainer" ng-if="vm.misc.formData.type == 'manual' && vm.permissions.jobCreate">
+        <h2 class="contentHeader">{{vm.formObj.header | translate}}</h2>
+
+        <div class="newAssetFormContainerWrapper">
+            <section class="jobFormContainer">
+                <ts-new-job-form form-obj="vm.formObj" submit-form="vm.createNewJob"></ts-new-job-form>
+            </section>
+
+            <div class="flexAcross flexStretch jobCreateMapTopbar">
+                <h2 class="contentHeader">Map View</h2>
+                <ts-job-notes job-id="{{vm.formObj.dataId}}" edit="true" ng-if="vm.formObj.isEdit" job-data="vm.misc.formData.jobDetails"></ts-job-notes>
+            </div>
+
+            <div class="mapViewContainerMap">
+                <ts-map mode="{{vm.mapMode}}" map-data="vm.mapData"></ts-map>
+            </div>
+        </div>
+    </div>
+
+    <div class="jobCreateRightContainer" ng-show="vm.misc.formData.type == 'uploadJob' && vm.permissions.jobUpload">
+        <h2 class="contentHeader" ng-if='!misc.dataTableObj.list.length'>{{::'JOB_UPLOAD.JOBS_UPLOAD_TEXT' | translate}}</h2>
+        <div class="jobFormContainer">
+            <ts-jobs-upload redirect-to-list-view="vm.goToJobListView()"></ts-jobs-upload>
+        </div>
+    </div>
+</div>

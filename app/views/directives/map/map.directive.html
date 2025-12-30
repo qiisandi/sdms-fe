@@ -1,0 +1,22 @@
+<section class="map mapViewModeContainer" ng-class="{'night':baseLayerMode=='night'}">
+    <div class="mapLoader" ng-hide="readyForNextCall"></div>
+
+    <div id="map" ng-non-bindable>
+        <div id="tooltip" class="tooltip"></div>
+        <div id="mapPopup" class="mapPopupWrapper"></div>
+    </div>
+
+    <div id="contextMenuContainer" class="contextMenuContainer">
+        <ul class="contextMenuSet">
+            <li class="contextMenuSetItem" ng-show="permissions.jobCreate" ng-mousedown="newJobOnLocation()">
+                <span class="linkText"><span class="add">+</span> {{'JOB_FORM.NEW_JOB' | translate}}</span>
+            </li>
+        </ul>
+    </div>
+
+    <div class="flexDown routeProjection">
+        <!-- <span class="routeProjectionOption mapViewMode" ng-class="{'active':baseLayerMode=='night'}" ng-click="baseLayerMode=='day'?baseLayerMode='night':baseLayerMode='day'"><svg class="icon icon-night-mode"><use xlink:href="{{::$root.iconPath('icon-night-mode', false)}}"></use></svg></span> -->
+        <span ng-hide="showRoute===undefined" show-route="false" class="routeProjectionOption planRoute" ng-class="{'active':showRoute}" ng-click="showRoute=!showRoute"><svg class="icon icon-plan-route"><use xlink:href="{{::$root.iconPath('icon-plan-route', false)}}"></use></svg></span>
+        <span ng-hide="showTrack===undefined" show-track="false" class="routeProjectionOption trackRoute" ng-class="{'active':showTrack}" ng-click="showTrack=!showTrack"><svg class="icon icon-track-route"><use xlink:href="{{::$root.iconPath('icon-track-route', false)}}"></use></svg></span>
+    </div>
+</section>

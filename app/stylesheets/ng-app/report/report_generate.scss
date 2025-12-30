@@ -1,0 +1,74 @@
+@use "../../globals/animations";
+@use "../../globals/colours";
+@use "../../globals/icons";
+@use "../../globals/niceScroll";
+@use "../../globals/typography";
+
+.generateNewReportModal {
+    .modal {
+        overflow: visible; /**hack for the date picker visiblity**/
+    }
+
+    .newReportDialogHeaderContainer {
+        justify-content: space-between;
+
+        .newReportDialogHeader {
+            font-size: 2em;
+        }
+        .newReportDialogCloseIcon {
+            width: 1.2em;
+            height: 1.2em;
+            fill: colours.$darkGray;
+            cursor: pointer;
+        }
+    }
+
+    .fieldOperatorProductivityForm {
+        align-items: flex-start;
+
+        .inputLbl {
+            width: 14rem;
+        }
+
+        .sortingCritionSelection {
+            margin-right: 1rem;
+        }
+
+        .reportTypeSelection, .selectionCriterionSelection, .sortingCritionSelection, .sortingSelection {
+            margin: 0 1rem 1rem;
+            width: calc((100% - 18rem) / 2);
+
+            select {
+                text-transform: capitalize;
+            }
+        }
+        
+        .sortOptions {
+            margin-top: .5rem;
+        }
+
+        .daterangeTo {
+            margin: 0 -1rem;
+            padding-top: 0.5rem;
+            text-align: center;
+            width: 2rem;
+        }
+
+        svg.requiredAlert {
+            bottom: 1.4rem;
+        }
+
+        .formErrorMessage {
+            margin-bottom: 0.5rem;
+        }
+    }
+
+    .newReportActionBtnsContainer {
+        justify-content: flex-end;
+        padding: 1rem;
+
+        .btn {
+            margin-left: 1rem;
+        }
+    }
+}

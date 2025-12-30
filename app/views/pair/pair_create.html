@@ -1,0 +1,188 @@
+<div class="createPairDialogContainer">
+    <div class="flexAcross title createPairDialogHeaderContainer">
+        <h2 class="modalHeader">{{::'ASSETS.PAIR.SELECT_MEV_FIELD_OPERATOR_TO_PAIR' | translate | uppercase}}</h2>
+        <svg class="createPairDialogCloseIcon clickable icon icon-cross" ng-click="obj.cancel()">
+            <use xlink:href="{{::iconPath('icon-cross', false)}}"></use>
+        </svg>
+    </div>
+
+    <div class="createPairDialogBodyContainer">
+        <section class="createPairDialogMiscAttrContainer">
+            <h3 class="sectionHeader">{{::'ASSETS.MISC.AVAILABILITY_LABEL' | translate}}</h3>
+
+            <div class="flexAcross">
+                <div class="flexAcross availabilityAttrInputContainer required">
+                    <strong class="availabilityAttrName">{{::'ASSETS.MISC.START_DATE_LABEL' |  translate}}</strong>
+                    <datepicker date-format="yyyy-MM-dd" ng-class="{'requiredField':isEmptyValidation(obj.startDateSelected) || obj.isStartDateInPast || !obj.isStartFormatValid}" date-min-limit="{{obj.minDateTimeLimit}}">
+                        <input type="text" ng-model="obj.pairStartDateSelected" ng-disabled="" placeholder="YYYY-MM-DD" />
+                        <svg class="icon icon-alert requiredAlert"> 
+                            <use xlink:href="{{::iconPath('icon-alert', false)}}">
+                            </use> 
+                        </svg>
+                        <p class="formErrorMessage" ng-if="!obj.isStartFormatValid">{{'NOTIFICATIONS.INVALID_DATE_FORMAT' | translate}}</p>
+                        <p class="formErrorMessage" ng-if="obj.isStartDateInPast">{{'NOTIFICATIONS.PAST_DATE_SELECTION_NOT_ALLOWED' | translate}}</p>
+                    </datepicker>
+                </div>
+                
+                <div class="flexAcross availabilityAttrInputContainer required">
+                    <strong class="availabilityAttrName">{{::'ASSETS.MISC.END_DATE_LABEL' |  translate}}</strong>
+                    <datepicker date-format="yyyy-MM-dd" ng-class="{'requiredField':isEmptyValidation(obj.endDateSelected) || !obj.isDateRangeValid || obj.isEndDateInPast || !obj.isEndFormatValid}" date-min-limit="{{obj.minDateTimeLimit}}">
+                        <input type="text" ng-model="obj.pairEndDateSelected" ng-disabled="" placeholder="YYYY-MM-DD" />
+                        <svg class="icon icon-alert requiredAlert"> 
+                            <use xlink:href="{{::iconPath('icon-alert', false)}}">
+                            </use> 
+                        </svg>
+                        <p class="formErrorMessage" ng-if="!obj.isEndFormatValid">{{'NOTIFICATIONS.INVALID_DATE_FORMAT' | translate}}</p>
+                        <p class="formErrorMessage" ng-if="!obj.isDateRangeValid">{{'NOTIFICATIONS.END_DATE_CANT_BE_EARLIER_THAN_START_DATE' | translate}}</p>
+                        <p class="formErrorMessage" ng-if="obj.isEndDateInPast">{{'NOTIFICATIONS.PAST_DATE_SELECTION_NOT_ALLOWED' | translate}}</p>
+                    </datepicker>
+                </div>
+            </div>
+        </section>
+
+        <div class="conflictingPairsValidationContainer" ng-show="obj.conflictingPairs">
+            <div class="flexAcross alignMiddle conflictingPairsValidationHeaderContainer">
+                <svg class="conflictingPairsValidationIcon icon icon-warning">
+                    <use xlink:href="{{::iconPath('icon-warning', false)}}"></use>
+                </svg>
+                <span class="conflictingPairsValidationHeader">{{::'ASSETS.PAIR.CONFLICTING_PAIRS_LABEL' | translate}}</span>
+            </div>
+
+            <ul class="flexAcross conflictingPairsContainer tagContainer" ng-if="obj.conflictingPairs!=null && obj.conflictingPairs!=undefined">
+                <li ng-repeat="pair in obj.conflictingPairs" class="flexAcross conflictingPairsContainerItem">{{pair.mev.name}} - {{pair.fieldOperator.name}}</li>
+            </ul>
+        </div>
+
+        <div class="flexAcross createPairDialogComponentsContainer">
+            <section class="componentContainer mevSection">
+                <div class="flexDown componentTopContainer">
+                    <ts-dropdown obj-type="mev" selected-obj="obj.mevSelected" list="obj.mevList" sort-col-name="displayName" ng-click="" class="mevDropdownContainer"></ts-dropdown>
+                    <div class="flexAcross profileContainer">
+                        <div class="profilePicContainer" ng-if="!obj.mevSelected.imageUrl">
+                            <svg class="profilePicPlaceholder icon icon-truck">
+                                <use xlink:href="{{::iconPath('icon-truck', false)}}"></use>
+                            </svg>
+                        </div>
+                        <div class="profilePicContainer" ng-if="obj.mevSelected!=null && obj.mevSelected!=undefined && !!obj.mevSelected.imageUrl">
+                            <img ng-src="{{obj.mevSelected.imageUrl}}" ng-class="{'potrait':mevIsPotrait,'landscape':!mevIsPotrait,'watch':mevImageOrientation(obj.mevSelected.imageUrl)}">
+                        </div>
+                        <div class="flexDown profileAttributesPlaceholderContainer" ng-show="obj.mevSelected==null || obj.mevSelected==undefined">
+                            <span class="profilePrimaryAttrPlaceholder"></span>
+                            <span class="profileSecondaryAttrPlaceholder"></span>
+                        </div>
+                        <div class="flexDown profileAttributesContainer" ng-show="obj.mevSelected!=null && obj.mevSelected!=undefined">
+                            <span class="profilePrimaryAttr">{{obj.mevSelected.name}}</span>
+                            <span class="profileSecondaryAttr">{{obj.mevSelected.plateNumber}}</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="componentMidContainer">
+                    <div class="attributesPlaceholderContainer" ng-show="obj.mevSelected==null || obj.mevSelected==undefined || obj.mevSelected=={}">
+                        <div class="flexAcross attrPlaceholderContainer">
+                            <div class="attrPrimaryPlaceholderContainer">
+                                <div class="attrPrimaryPlaceholder"></div>
+                            </div>
+                            <div class="attrPrimaryPlaceholderContainer">
+                                <div class="attrPrimaryPlaceholder"></div>
+                            </div>
+                        </div>
+                        <div class="flexAcross attrPlaceholderContainer">
+                            <div class="attrSecondaryPlaceholderContainer">
+                                <div class="attrSecondaryPlaceholder"></div>
+                            </div>
+                            <div class="attrSecondaryPlaceholderContainer">
+                                <div class="attrSecondaryPlaceholder"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="attributesContainer" ng-show="obj.mevSelected!=null && obj.mevSelected!=undefined && obj.mevSelected!={}">
+                        <div class="flexAcross attrContainer">
+                            <span class="attrName">{{::'ASSETS.MISC.BASE_LOCATION_LABEL' | translate | uppercase}}</span>
+                            <span class="attrVal">{{obj.mevSelected.baseLocation.name}}</span>
+                        </div>
+                        <div class="flexAcross attrContainer">
+                            <span class="attrName">{{::'ASSETS.EHT.EHT_LABEL' | translate | uppercase}}</span>
+                            <span class="attrVal">{{obj.mevSelected.eht.name}}</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="componentBottomContainer">
+                    <div class="notesHeaderContainer">
+                        <span class="notesHeader">{{::'ASSETS.MISC.NOTES_LABEL' | translate}}</span>
+                    </div>
+                    <div class="notesListPlaceholderContainer flexDown" ng-show="obj.mevSelected==null || obj.mevSelected==undefined || obj.mevSelected=={}">
+                        <span class="notePrimaryPlaceholder"></span>
+                        <span class="noteSecondaryPlaceholder"></span>
+                    </div>
+                    <div class="notesListContainer" ng-show="obj.mevSelected!=null && obj.mevSelected!=undefined && obj.mevSelected!={}">
+                        <div ng-repeat="itemObj in obj.mevSelected.notes" class="flexAcross noteContainer">
+                            <div class="flexDown noteDetail">
+                                <span>{{itemObj.message}}</span>
+                                <span class="disabled">{{itemObj.createdBy}} - {{itemObj.createdAt | date: 'dd MMM yyyy HH:mm'}}</span>
+                                <div id="noteObj{{itemObj.id}}" class="loadingSpinnerContainer"></div>
+                                <div class="clickable hasError" ng-show="itemObj.hasError">Error</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="componentContainer fieldOperatorSection">
+                <div class="flexDown componentTopContainer">
+                    <ts-dropdown obj-type="fieldOperator" selected-obj="obj.fieldOperatorSelected" sort-col-name="displayName" list="obj.fieldOperatorList" ng-click="" class="fieldOperatorDropdownContainer"></ts-dropdown>
+                    <div class="flexAcross profileContainer">
+                        <div class="profilePicContainer" ng-if="!obj.fieldOperatorSelected.imageUrl">
+                            <svg class="profilePicPlaceholder icon icon-user">
+                                <use xlink:href="{{::iconPath('icon-user', false)}}"></use>
+                            </svg>
+                        </div>
+                        <div class="profilePicContainer" ng-if="obj.fieldOperatorSelected!=null && obj.fieldOperatorSelected!=undefined && !!obj.fieldOperatorSelected.imageUrl">
+                            <img ng-src="{{obj.fieldOperatorSelected.imageUrl}}" ng-class="{'potrait':foIsPotrait,'landscape':!foIsPotrait,'watch':foImageOrientation(obj.fieldOperatorSelected.imageUrl)}">
+                        </div>
+
+                        <div class="flexDown profileAttributesPlaceholderContainer" ng-show="obj.fieldOperatorSelected==null || obj.fieldOperatorSelected==undefined">
+                            <span class="profilePrimaryAttrPlaceholder"></span>
+                            <span class="profileSecondaryAttrPlaceholder"></span>
+                        </div>
+                        <div class="flexDown profileAttributesContainer" ng-show="obj.fieldOperatorSelected!=null && obj.fieldOperatorSelected!=undefined">
+                            <span class="profilePrimaryAttr">{{obj.fieldOperatorSelected.name}}</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="flexDown componentBottomContainer">
+                    <div class="notesHeaderContainer">
+                        <span class="notesHeader">{{::'ASSETS.MISC.NOTES_LABEL' | translate}}</span>
+                    </div>
+                    <div class="flexDown notesListPlaceholderContainer" ng-show="obj.fieldOperatorSelected==null || obj.fieldOperatorSelected==undefined">
+                        <span class="notePrimaryPlaceholder"></span>
+                        <span class="noteSecondaryPlaceholder"></span>
+                    </div>
+                    <div class="notesListContainer" ng-show="obj.fieldOperatorSelected!=null && obj.fieldOperatorSelected!=undefined">
+                        <div ng-repeat="itemObj in obj.fieldOperatorSelected.notes" class="flexAcross noteContainer">
+                            <div class="flexDown noteDetail">
+                                <span>{{itemObj.message}}</span>
+                                <span class="disabled">{{itemObj.createdBy}} - {{itemObj.createdAt | date: 'dd MMM yyyy HH:mm'}}</span>
+                                <div id="noteObj{{itemObj.id}}" class="loadingSpinnerContainer"></div>
+                                <div class="clickable hasError" ng-show="itemObj.hasError">Error</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <div class="flexAcross createPairDialogActionBtnsContainer">
+        <div class="btn btnSecondary clickable createPairDialogCancelBtn" ng-click="obj.cancel()">
+            <svg class="icon icon-circle-with-cross">
+                <use xlink:href="{{::iconPath('icon-circle-with-cross', false)}}"></use>
+            </svg> {{::'COMMON.ACTIONS.CANCEL' | translate | uppercase}}
+        </div>
+        <div class="btn btnPrimary clickable" ng-class="{'btnDisabled':!obj.isPairValid}" ng-click="obj.isPairValid && obj.createPair()">
+            <svg class="icon icon-circle-with-tick">
+                <use xlink:href="{{::iconPath('icon-circle-with-tick', false)}}"></use>
+            </svg> {{::'COMMON.ACTIONS.PAIR' | translate | uppercase}}
+        </div>
+    </div>
+</div>

@@ -1,0 +1,67 @@
+@use "../../../globals/animations";
+@use "../../../globals/colours";
+@use "../../../globals/icons";
+@use "../../../globals/niceScroll";
+@use "../../../globals/typography";
+
+.tagPopupDirectiveContainer {
+    .action-sheet {
+        padding: 0;
+    }
+
+    .tagActionSheetBtn {
+        cursor: pointer;
+    }
+
+    .tagsContainer {
+        max-height: 10rem;
+        overflow-y: auto;
+    }
+
+    .tagItemContainer {
+        padding: 0.5rem 1em;
+        text-align: left;
+        text-transform: capitalize;
+
+        .iconContainer {
+            border: 0.1rem solid colours.$grayChateau;
+            height: 1.2rem;
+            width: 1.2rem;
+            @extend .easeInOut;
+
+            .icon-tick {
+                fill: transparent;
+                height: 1rem;
+                width: 1rem;
+                @extend .easeInOut;
+            }
+
+            &.isSelected {
+                border-color: colours.$azureRadiance;
+
+                .icon-tick {
+                    fill: colours.$azureRadiance;
+                }
+            }
+        }
+    }
+
+    .itemLbl {
+        margin: 0.2rem 0 0 0.5rem;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        width: calc(100% - 2.5rem);
+        white-space: nowrap;
+
+        &:hover {
+            color: colours.$blue;
+            cursor: pointer;
+        }
+    }
+
+    .btnBlock {
+        .icon {
+            height: 1.5rem;
+        }
+    }
+}

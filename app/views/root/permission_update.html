@@ -1,0 +1,22 @@
+<div class="dialogContainer successDialogContainer">
+	<section class="innerContainer">
+    	<div class="alighCenter iconContainer">
+	    	<svg class="icon big orange icon-alert">
+		        <use xlink:href="{{::iconPath('icon-alert', false)}}"></use>
+		    </svg>
+	    </div>
+
+        <p class="dialogMsgContainer specialFont">{{::'MISC.PERMISSION_UPDATED_MSG' | translate}}</p>
+
+	    <hr class="shortHorizontalLine">
+
+	    <div class="alighCenter modalBtnGroup">
+	        <div class="flexAcross btn btnPrimary dialogBtn" ng-click="close()" tabindex="40" focus-on="1" tabindex-action>
+	        	<svg class="icon icon-tick">
+			        <use xlink:href="" ng-attr-xlink:href="{{::iconPath('icon-circle-with-tick', false)}}"></use>
+			    </svg>
+                {{::'MISC.OK' | translate}}
+	        </div>
+        </div>
+    </section>
+</div>

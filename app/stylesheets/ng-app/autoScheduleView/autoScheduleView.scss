@@ -1,0 +1,568 @@
+@use "../../globals/animations";
+@use "../../globals/colours";
+@use "../../globals/icons";
+@use "../../globals/niceScroll";
+@use "../../globals/typography";
+
+
+.daterangeResourceFilterContainer {
+
+    .noPairAvailableMessage {
+        background-color: colours.$white;
+        margin-top: 1rem;
+        padding: 1.5rem;
+        text-align: center;
+        text-transform: capitalize;
+
+        .icon {
+            fill: colours.$mango;
+            margin-right: 1rem;
+        }
+    }
+
+    .dateRangeFilterResult {
+        background-color: colours.$white;
+        border: 0.1rem solid colours.$powder;
+        margin-top: 1rem;
+
+        .dateRangeFilterResultResource {
+            align-items: center;
+            border-right: 0.1rem solid colours.$powder;
+            box-sizing: border-box;
+            display: inline-flex;
+            margin-bottom: 0;
+            padding: 0.8rem 1rem;
+            width: 18rem;
+            border-bottom: 0.1rem dashed colours.$powder;
+
+            input {
+                margin: 0 1rem 0 0;
+                vertical-align: middle;
+            }
+        }
+
+        .dateRangeFilterResultSchedule {
+            border-bottom: 0.1rem dashed colours.$powder;
+            width: calc(100% - 18rem);
+            position: relative;
+        }
+
+        .dateRangeFilterResultHeader {
+            background-color: colours.$dim;
+            border-bottom: 0.1rem solid colours.$powder;
+
+            .dateRangeFilterResultResource, .dateRangeFilterResultSchedule {
+                border-bottom: none;
+            }
+
+            .dateRangeFilterResultColumn {
+                font-weight: bold;
+                position: relative;
+
+                &::before {
+                    background-color: colours.$powder;
+                    border-radius: 50%;
+                    content: " ";
+                    display: inline-block;
+                    height: 0.5rem;
+                    left: -0.2rem;
+                    position: absolute;
+                    top: 50%;
+                    width: 0.5rem;
+                }
+
+                &:first-child::before {
+                    display: none;
+                }
+
+                .dateRangeFilterResultScheduleSlot {
+                    bottom: 0;
+                    position: absolute;
+                    width: 100%;
+
+                    & > span {
+                        border-left: 0.2rem solid colours.$powder;
+                        flex-grow: 1;
+                        height: 0.2rem;
+
+                        &:first-child {
+                            border-left: none;
+                        }
+                    }
+                }
+            }
+        }
+
+        .dateRangeFilterResultListContainer {
+            height: calc(100vh - 22rem);
+            overflow: auto;
+        }
+
+        .dateRangeFilterResultColumn {
+            align-items: center;
+            display: inline-flex;
+            flex-basis: 0;
+            flex-grow: 1;
+            justify-content: center;
+        }
+
+        .dateRangeFilterResultList {
+
+            .dateRangeFilterResultColumn {
+                position: relative;
+
+                &::before {
+                    border-left: 0.1rem dashed colours.$powder;
+                    content: " ";
+                    display: inline-block;
+                    height: 100%;
+                    left: 0;
+                    position: absolute;
+                    top: 0;
+                    width: 0;
+                    z-index: 9;
+                }
+
+                &:first-child::before {
+                    display: none;
+                }
+            }
+
+            .resourceWorkingHours {
+                background-color: colours.$sky;
+                border-left: 0.3rem solid colours.$lightSkyBlue;
+                border-radius: 0.3rem;
+                border-right: 0.3rem solid colours.$blue;
+                box-sizing: border-box;
+                height: 2rem;
+                position: absolute;
+                top: 0.5rem;
+            }
+
+            .resourceWorkingTime {
+                align-self: flex-end;
+                background-color: colours.$dim;
+                border-radius: 0.2rem;
+                justify-content: space-around;
+                text-align: center;
+                margin: 0.5rem;
+                padding: 0.5rem 1rem;
+                width: 80%;
+
+                span {
+                    font-weight: bold;
+
+                    &:first-child {
+                        color: colours.$lightSkyBlue;
+                    }
+
+                    &:last-child {
+                        color: colours.$blue;
+                    }
+                }
+            }
+            
+            .icon {
+                fill: colours.$slate;
+            }
+        }
+    }
+}
+
+.dateFilterContainer {
+    align-items: center;
+    justify-content: space-between;
+
+    .daterangePicker {
+        align-items: center;
+
+        .requiredField {
+            .icon.requiredAlert {
+                bottom: 1.2em;
+            }
+        }
+    }
+    
+    .dateRangeContainerItem {
+        margin-right: 1rem;
+        input {
+            margin-bottom: 0;
+        }
+
+        .requiredField {
+            position: relative;
+
+            .icon.requiredAlert {
+                bottom: 0.4em;
+            }
+
+            .requiredErrorMessage {
+                position: absolute;
+            }
+        }
+    }
+    
+    .disableButton{
+        cursor:not-allowed;
+    }
+
+    .dateRangeLabel {
+        font-weight: bold;
+        text-transform: capitalize;
+    }
+
+    ._720kb-datepicker-calendar {
+        display: none;
+    }
+
+    ._720kb-datepicker-open {
+        display: inline-block;
+    }
+
+    &.required svg.requiredAlert {
+        bottom: 1.8em;
+    }
+
+    &.required select {
+        margin-bottom: 0;
+    }
+}
+
+.optimizeJobs {
+
+    .listViewContainer {
+        margin-top: 1rem;
+
+        .noJobsAvailableMessage {
+            background-color: colours.$white;
+            margin-top: 1rem;
+            padding: 1.5rem;
+            text-align: center;
+            text-transform: capitalize;
+
+            .icon {
+                fill: colours.$mango;
+                margin-right: 1rem;
+            }
+        }
+    }
+
+    .optimizeJobsNextPrevBtn {
+        &.disabled {
+            cursor: not-allowed;
+        }
+
+        .icon {
+            fill: colours.$blue;
+            height: 1.2rem;
+            width: 1.2rem;
+        }
+    }
+    
+    .textLink {
+        color: colours.$blue;
+        .textLbl {
+            text-transform: uppercase;
+        }
+        .helperTextLbl {
+            text-transform: capitalize;
+        }
+    }
+
+    .listViewContainerActionBar {
+        background-color: colours.$dim;
+        justify-content: flex-end;
+        padding: 0.5rem 1.56rem;
+        text-transform: uppercase;
+
+        .icon {
+            fill: colours.$slate;
+            width: 1.5rem;
+        }
+
+        .actionBarBtn {
+            margin-left: 1rem;
+            position: relative;
+
+            &:hover {
+                color: colours.$blue;
+                cursor: pointer;
+
+                @extend .easeInOut;
+
+                .icon {
+                    fill: colours.$blue;
+
+                    @extend .easeInOut;
+                }
+            }
+
+            .actionBarBtnDropdown {
+                background-color: colours.$white;
+                border: 0.1rem solid colours.$silver;
+                color: colours.$slate;
+                padding: 0.5rem 0;
+                position: absolute;
+                right: 0;
+                top: 2rem;
+                width: 100%;
+                z-index: 1;
+
+                .actionBarBtnDropdownItem {
+                    padding: 0.25rem 1rem;
+
+                    @extend .easeInOut;
+
+                    &:hover {
+                        color: colours.$blue;
+                    }
+                }
+            }
+        }
+
+        &.disabledAction {
+            .actionBarBtn {
+                color: colours.$powder;
+                cursor: not-allowed;
+
+                &:hover {
+                    color: colours.$powder;
+                }
+
+                .icon {
+                    fill: colours.$powder;
+                }
+            }
+        }
+    }
+
+    .schedulerTable {
+        .listViewJobsMainContainer {
+            height: calc(100vh - 25rem);
+        }
+
+
+        .checkList {
+            width: 3rem;
+        }
+
+        .jobId, .status, .lockState, .priority, .autoScheduledStatus {
+            width: 8rem;
+
+            @extend .easeInOut;
+
+            .icon {
+                fill: colours.$slate;
+
+                @extend .easeInOut;
+            }
+        }
+
+        .location, .zone, .pair {
+            width: calc((100% - 64rem) / 3);
+        }
+
+        .enforcementPeriod, .scheduleTime {
+            width: 12rem;
+        }
+
+        .accordionTitleWithCheckbox {
+           align-items: center;
+        }
+    }
+}
+
+.autoscheduleDialogErrorMessage {
+    font-size: 1rem;
+
+    &:nth-child(2), &:nth-child(3) {
+        display: inline-block;
+        margin-top: 2rem;
+        text-align: left;
+
+        p {
+            font-size: 1.2rem;
+        }
+    }
+
+    &:nth-child(4) p {
+        font-size: 1rem;
+        font-weight: bold;
+        text-align: left;
+    }
+
+    .errorMessageList {
+        border: 0.1rem solid colours.$powder;
+        max-height: 15vh;
+        overflow: auto;
+        text-align: left;
+        width: 35rem;
+    }
+
+    .errorMessageListItem {
+        padding: 0.5rem;
+        line-height: 1.5rem;
+        
+        &::before {
+            background-color: colours.$powder;
+            border-radius: 50%;
+            content: " ";
+            display: inline-block;
+            height: 0.5rem;
+            margin-right: 0.5rem;
+            width: 0.5rem;
+        }
+    }
+}
+
+.optimiseJobHistory {
+    position: relative;
+
+    &::after {
+        border-right: 0.1rem dashed colours.$powder;
+        content: "";
+        display: inline-block;
+        height: 100%;
+        left: 50%;
+        position: absolute;
+        width: 0;
+    }
+
+    .optimiseJobHistoryColumn {
+        width: calc(50% - 1rem);
+
+        &:first-child {
+            margin-right: 2rem;
+        }
+
+        .optimiseJobHistoryList {
+            height: calc(100vh - 22.5rem);
+            overflow: auto;
+        }
+    }
+
+    .optimiseJobHistoryColumnHeader {
+        display: block;
+        margin-bottom: 0.5rem;
+    }
+
+    .processedForOptimiseJobsDateRange {
+        align-items: center;
+        background-color: colours.$white;
+        padding: 1rem;
+
+        input {
+            margin-bottom: 0;
+        }
+    }
+
+    .processedJob {
+        height: calc(50vh - 11.6rem);
+
+        .processedJobHeader {
+            font-weight: bold;
+            margin: 1rem 0 0.5rem;
+            text-transform: capitalize;
+        }
+
+        .icon {
+            fill: colours.$mango;
+            height: 1.5rem;
+            width: 1.5rem;
+
+            &.isLoading {
+                fill: colours.$blue;
+            }
+        }
+
+        .processedJobList {
+            height: calc(100% - 5rem);
+            overflow: auto;
+        }
+    }
+
+    .requestId {
+        width: 8rem;
+    }
+
+    .jobsIdList {
+        width: calc(100% - 14rem);
+
+        .jobId {
+            background-color: colours.$lightBlue;
+            border-radius: 0.3rem;
+            display: inline-block;
+            margin: 0.25rem;
+            padding: 0.1rem 0.25rem;
+
+            @extend .easeInOut;
+
+            &:hover {
+                background-color: colours.$lightSkyBlue;
+                cursor: pointer;
+            }
+        }
+    }
+
+    .jobStatus {
+        width: 6rem;
+    }
+
+    .statusReason {
+        position: relative;
+        width: 4rem;
+    }
+
+    .listViewJobsContainer .listViewJobsMainContainer .jobRowContainer {
+        align-items: flex-start;
+
+        .requestId, .jobStatus {
+            margin-top: 0.5rem;
+        }
+    }
+}
+
+.fetchFailedReasons {
+    position: relative;
+
+    .resonListWrapper {
+        background-color: colours.$white;
+        border: 0.1rem solid colours.$powder;
+        cursor: default;
+        max-height: 15rem;
+        position: absolute;
+        right: 4.1rem;
+        top: 0;
+        width: 26rem;
+        z-index: 99;
+
+        &:after {
+            border-color: transparent transparent transparent colours.$silver;
+            border-style: solid;
+            border-width: 0.5rem;
+            content: " ";
+            display: inline-block;
+            height: 0;
+            position: absolute;
+            right: -1.05rem;
+            top: 0.4rem;
+            width: 0;
+        }
+
+        .resonList {
+            max-height: 8rem;
+            list-style: none;
+            margin: 0;
+            overflow: auto;
+        }
+
+        .resonListItem {
+            padding: 0.5rem 1rem;
+            border-bottom: 0.1rem dashed colours.$silver;
+
+            &:last-child {
+                border-bottom: none;
+            }
+        }
+    }
+}

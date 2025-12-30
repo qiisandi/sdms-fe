@@ -1,0 +1,64 @@
+@import "./foundation-apps.min.css";
+@import "./roboto-fonts.css";
+@import "./ol3.css";
+@import "./ol3-popup.css";
+@import "./ol3-override.css";
+@import "./ol3-layerswitcher.css";
+@import "./layout.css";
+@import "./base.css";
+@import "./application.css";
+
+/** Stylesheets in miscellaneous/ **/
+@import "./miscellaneous/detailProfile.css";
+@import "./miscellaneous/loaderSpinner.css";
+
+/** Stylesheets in ng-app/ **/
+@import "./ng-app/assets/asstes.css";
+@import "./ng-app/assignPair/assign_pair.css";
+@import "./ng-app/auditLog/auditLog.css";
+@import "./ng-app/autoScheduleView/autoScheduleView.css";
+@import "./ng-app/calendarView/calendarView.css";
+@import "./ng-app/core/calendarLib/fullcalendar.css";
+@import "./ng-app/core/calendarLib/scheduler.css";
+@import "./ng-app/dashboard/dashboard.css";
+@import "./ng-app/dialogs/dialogs.css";
+
+/** Stylesheets in ng-app/directives/ **/
+@import "./ng-app/directives/add_location/add_location.css";
+@import "./ng-app/directives/data_table/data_table.css";
+@import "./ng-app/directives/dropdown/dropdown.css";
+@import "./ng-app/directives/job_upload/job_upload.css";
+@import "./ng-app/directives/map/map.css";
+@import "./ng-app/directives/new_asset_form/new_asset_form.css";
+@import "./ng-app/directives/tag_modal/tag_modal.css";
+@import "./ng-app/directives/tag_popup/tag_popup.css";
+
+@import "./ng-app/eht/eht_detail.css";
+@import "./ng-app/enforcementLocation/enforcementLocation.css";
+
+@import "./ng-app/fieldOperator/fieldOperator.css";
+@import "./ng-app/fieldOperator/fieldOperator_create.css";
+@import "./ng-app/fieldOperator/fieldOperator_detail.css";
+
+@import "./ng-app/jobs/job_assign.css";
+@import "./ng-app/jobs/job_create.css";
+@import "./ng-app/jobs/job_detail.css";
+@import "./ng-app/jobs/job_event_log.css";
+@import "./ng-app/jobs/jobs.css";
+@import "./ng-app/jobs/signature_tooltip.css";
+
+@import "./ng-app/jobsHistory/jobs_history.css";
+@import "./ng-app/liveview/liveview.css";
+@import "./ng-app/login/login.css";
+@import "./ng-app/mev/mev_detail.css";
+@import "./ng-app/pair/pair_create.css";
+@import "./ng-app/pair/pair_detail.css";
+@import "./ng-app/report/report_generate.css";
+@import "./ng-app/report/report.css";
+@import "./ng-app/root/root.css";
+@import "./ng-app/settings/settings.css";
+@import "./ng-app/specialEvent/specialEvent.css";
+@import "./ng-app/specialEvent/specialEvent_create.css";
+@import "./ng-app/ssoLogin/ssoLogin.css";
+@import "./ng-app/trackingHistory/tracking_history.css";
+@import "./ng-app/user/user.css";

@@ -1,0 +1,120 @@
+<div class="flexAcross assetDetailContainer fieldOperatorDetail">
+    <div class="assetsDetailLeftPanel detailLeftSide">
+        <div class="flexAcross flexStretch assetsDetailLeftPanelHeader">
+            <h1 class="pageHeader">{{'ASSETS.FIELD_OPERATOR.FIELD_OPERATOR_LABEL' | translate}}</h1>
+
+            <span class="flexAcross linkText clickable" ng-show="vm.isActionAllowed" ng-click="vm.editFieldOperator()">
+                <svg class="icon icon-edit"> 
+                    <use xlink:href="{{::$root.iconPath('icon-edit', false)}}"></use>
+                </svg>
+
+                {{'MISC.EDIT' | translate}}
+            </span>
+        </div>
+
+        <div class="flexAcross detailProfileContainer">
+            <div class="picContainer" ng-class="vm.fieldOperatorDetail.status==1 ? 'ok' : 'nok'">
+                <img ngf-thumbnail="vm.fieldOperatorDetail.imageUrl || vm.defaultImageUrl" ng-class="{'potrait':vm.isPotrait,'landscape':!vm.isPotrait}">
+            </div>
+
+            <div class="detailProfileInfoContainer">
+                <div class="detailProfileInfoAttrContainer">
+                    <h3 class="detailProfileInfoPrimaryAttr sectionHeader">{{vm.fieldOperatorDetail.name}}</h3>
+                </div>
+
+                <div class="detailProfileInfoStatusContainer">
+                    <span class="detailProfileInfoStatusText">{{vm.fieldOperatorDetail.loginStatusString | translate}}</span>
+                </div>
+            </div>
+        </div>
+
+        <hr class="dottedHorizontalLine">
+
+        <div class="detailInfoContainer">
+            <div class="detailInfoHeaderContainer">
+                <span class="detailInfoHeader">{{'COMMON.TODAY_LABEL' | translate | uppercase}}</span>
+            </div>
+
+            <div class="flexAcross detailInfoRowContainer">
+                <span class="detailInfoRowLbl">{{::'ASSETS.FIELD_OPERATOR.START_TIME_LABEL' | translate}}</span>
+                <span class="detailInfoRowVal">{{vm.fieldOperatorDetail.workingHours[vm.fieldOperatorDetail.currentDay].startTime}}</span>
+            </div>
+
+            <div class="flexAcross detailInfoRowContainer">
+                <span class="detailInfoRowLbl">{{::'ASSETS.FIELD_OPERATOR.END_TIME_LABEL' | translate}}</span>
+                <span class="detailInfoRowVal">{{vm.fieldOperatorDetail.workingHours[vm.fieldOperatorDetail.currentDay].endTime}}</span>
+            </div>
+
+            <div class="flexAcross detailInfoRowContainer">
+                <span class="detailInfoRowLbl">{{::'ASSETS.FIELD_OPERATOR.BREAK_START_LABEL' | translate}}</span>
+                <span class="detailInfoRowVal">{{vm.fieldOperatorDetail.workingHours[vm.fieldOperatorDetail.currentDay].breakStart}}</span>
+            </div>
+
+            <div class="flexAcross detailInfoRowContainer">
+                <span class="detailInfoRowLbl">{{::'ASSETS.FIELD_OPERATOR.BREAK_END_LABEL' | translate}}</span>
+                <span class="detailInfoRowVal">{{vm.fieldOperatorDetail.workingHours[vm.fieldOperatorDetail.currentDay].breakEnd}}</span>
+            </div>
+
+            <div class="flexAcross detailInfoRowContainer">
+                <span class="detailInfoRowLbl">{{::'ASSETS.FIELD_OPERATOR.BREAK_DURATION_IN_MINS_LABEL' | translate}}</span>
+                <span class="detailInfoRowVal">{{vm.fieldOperatorDetail.workingHours[vm.fieldOperatorDetail.currentDay].breakDuration}}</span>
+            </div>
+
+            <div class="viewMoreContainer viewMoreActionSheetBtn">
+                <span class="linkText" title="{{::'ASSETS.MISC.VIEW_MORE' | translate | uppercase}}" ng-click="vm.showViewMore($event)">{{::'ASSETS.MISC.VIEW_MORE' | translate | uppercase}}</span>
+            </div>
+        </div>
+
+        <hr class="dottedHorizontalLine">
+
+        <div class="detailNotesContainer">
+            <div class="flexAcross">
+                <div class="inputLbl flexExpand">{{::'ASSETS.MISC.NOTES_LABEL' | translate}}</div>
+            </div>
+
+            <div class="flexDown noteListContainer">
+                <div ng-repeat="itemObj in vm.fieldOperatorDetail.notes | orderBy: '-createdAt'" class="flexAcross noteContainer">
+                    <div class="noteDetail flexDown">
+                        <span>{{itemObj.message}}</span>
+                        <span class="disabled">{{itemObj.createdBy}} - {{itemObj.createdAt | date: 'dd MMM yyyy HH:mm'}}</span>
+                        <div id="noteObj{{itemObj.id}}" class="loadingSpinnerContainer"></div>
+                        <div class="clickable hasError" ng-show="itemObj.hasError" ng-click="vm.reloadNotes(itemObj, $index)">Error</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="viewMoreActionSheetContent" id="viewMoreActionSheet" ng-show="vm.showViewMoreBlock">
+        <div class="flexAcross detailInfoTableHeaderContainer">
+            <span class="detailInfoTableHeader dayCol">{{::'COMMON.DAY_LABEL' | translate | uppercase}}</span>
+            <span class="detailInfoTableHeader startTimeCol">{{::'ASSETS.FIELD_OPERATOR.START_TIME_LABEL' | translate | uppercase}}</span>
+            <span class="detailInfoTableHeader endTimeCol">{{::'ASSETS.FIELD_OPERATOR.END_TIME_LABEL' | translate | uppercase}}</span>
+            <span class="detailInfoTableHeader breakStartCol">{{::'ASSETS.FIELD_OPERATOR.BREAK_START_LABEL' | translate | uppercase}}</span>
+            <span class="detailInfoTableHeader breakEndCol">{{::'ASSETS.FIELD_OPERATOR.BREAK_END_LABEL' | translate | uppercase}}</span>
+            <span class="detailInfoTableHeader breakDurationCol">{{::'ASSETS.FIELD_OPERATOR.BREAK_DURATION_IN_MINS_LABEL' | translate | uppercase}}</span>
+        </div>
+
+        <div ng-repeat="day in vm.fieldOperatorDetail.workingHours" class="flexAcross detailInfoTableRowContainer" ng-class-odd="'odd'" ng-class="'even'">
+            <span class="detailInfoTableRow dayCol">{{day.day | translate}}</span>
+            <span class="detailInfoTableRow startTimeCol">{{day.startTime}}</span>
+            <span class="detailInfoTableRow endTimeCol">{{day.endTime}}</span>
+            <span class="detailInfoTableRow breakStartCol">{{day.breakStart}}</span>
+            <span class="detailInfoTableRow breakEndCol">{{day.breakEnd}}</span>
+            <span class="detailInfoTableRow breakDurationCol">{{day.breakDuration}}</span>
+        </div>
+    </div>
+
+    <div class="assetsDetailMainPanel">
+        <div class="assetsMapViewContainer">
+            <div class="maplViewTopBar">
+                <h2 class="contentHeader">Map View</h2>
+            </div>
+            <ts-map mode="assetDetails" map-data="vm.mapData"></ts-map>
+        </div>
+
+        <div class="assetsJobListContainer">
+            <ts-asset-job-list data="vm.assetJobListDataObj"></ts-asset-job-list>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,40 @@
+@use "colours";
+
+.icon {
+    display: inline-block;
+    fill: colours.$white;
+    height: 2rem;
+    stroke: none;
+    vertical-align: middle;
+    width: 2rem;
+
+    &.dark {
+        fill: colours.$midnight;    
+    }
+
+    &.gray {
+        fill: colours.$slate;
+    }
+
+    &.green {
+        fill: colours.$green;
+    }
+
+    &.red {
+        fill: colours.$red;
+    }
+
+    &.orange {
+        fill: colours.$mango;
+    }
+
+    &.big {
+        height: 6rem;
+        width: 6rem;
+    }
+
+    &.lined {
+        fill: none;
+        stroke: colours.$blue;
+    }
+}

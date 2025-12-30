@@ -1,0 +1,364 @@
+@use "../../globals/animations";
+@use "../../globals/colours";
+@use "../../globals/icons";
+@use "../../globals/niceScroll";
+@use "../../globals/typography";
+
+
+.dialogContainer {
+    position: relative;
+    max-height: 80vh;
+
+    .iconContainerCrossIcon {
+        position: absolute;
+        right: 0;
+    }
+
+    .innerContainer {
+        padding: 2rem 4rem;
+    }
+
+    .topContainer {
+        position: relative;
+        .iconContainerCrossIcon {
+            top: 20%;
+        }
+        .title {
+            text-transform: uppercase;
+            font-size: 2rem;
+            padding: 0;
+        }
+    }
+
+    .dialogTitle {
+        border-bottom: 0.02rem solid #dedede;
+        font-size: 1.5rem;
+        font-weight: bold;
+        margin: 0 0 0.5rem;
+        padding-bottom: 0.3rem;
+        text-transform: capitalize;
+    }
+
+    .dialogMsgContainer {
+        max-width: 100%;
+        text-align: center;
+        margin: 1rem 0;
+        word-wrap: break-word;
+
+        .specialFont {
+            font-size: 2rem;
+            color: colours.$steel;
+            line-height: 2.5rem;
+        }
+
+        &::first-letter {
+            text-transform: uppercase;
+        }
+    }
+}
+
+.successDialogContainer {
+    p {
+        font-size: 1.6rem;
+        color: colours.$steel;
+        display: block;
+        line-height: 1.2;
+        margin-bottom: 1rem;
+
+        &::first-letter {
+            text-transform: uppercase;
+        }
+    }
+}
+
+.confirmationDialogContainer {
+    .iconContainerCrossIcon {
+        position: absolute;
+        right: 1rem;
+        top: 1rem;
+    }
+    .confirmationDialogIcon {
+        height: 6rem;
+        width: 6rem;
+        &.cancelJobIcon {
+            fill: colours.$red;
+        }
+        &.changeModeIcon, &.createJobIcon {
+            fill: colours.$mango;
+        }
+        &.unassignIcon {
+            fill: colours.$red;
+        }
+    }
+    .confirmationDialogMsgContainer {
+        text-align: center;
+        margin: 1rem 0;
+        .confirmationDialogMsgHeader {
+            p {
+                font-size: 1.85rem;
+            }
+        }
+        .confirmationDialogMsgBody {
+            font-size: 1.3em;
+            font-weight: 400;
+            line-height: 1.5rem;
+            
+            ::first-letter {
+                text-transform: uppercase;
+            }
+            span:first-letter {
+                text-transform: capitalize;
+            }
+        }
+        .confirmationCheckBox {
+            font-size: 1.0em;
+            padding-top: 1rem;
+            border-top: 0.1rem dashed colours.$powder;
+            margin-top: 1rem;
+            input {
+                margin-right: 0.5rem;
+            }
+            label {
+                font-size: 1.25rem;
+                display: inline-block;
+            }
+            label:first-letter {
+                text-transform: capitalize;
+            }
+        }
+        .shortHorizontalLine {
+            margin: 2rem auto;
+        }
+        .assignedPairAssetGroup {
+            justify-content: space-around;
+            margin-top: 2rem;
+            .assignedPairAssetInfo {
+                justify-content: center;
+                text-align: left;
+                text-transform: uppercase;
+                padding: 0 1rem;
+            }
+        }
+        .confirmationDialogBtnListContainer {
+            margin-top: 4rem;
+        }
+        .sessionTimeOutTimer {
+            align-items: center;
+            justify-content: center;
+            .sessionTimer {
+                font-size: 3rem;
+                padding: 1rem;
+                vertical-align: middle;
+                background-color: #eee;
+                border-radius: 0.2rem;
+                margin-right: 0.5rem;
+            }
+        }
+    }
+}
+
+#fieldOperatorReviewContainer {
+    .starListContainer {
+        width: 100%;
+        justify-content: center;
+        margin: 1rem 0;
+        .starContainer {
+            margin: 0 0.5rem;
+            .star {
+                fill: colours.$white;
+                stroke: colours.$mystic;
+                stroke-width: 3px;
+                width: 3.5rem;
+                height: 3.5rem;
+            }
+        }
+    }
+    .shortHorizontalLine {
+        margin: 2rem auto;
+    }
+    .fieldOperatorReviewList {
+        overflow-y: auto;
+        .star {
+            width: 1rem;
+            height: 1rem;
+            fill: colours.$white;
+        }
+        .reviewContainer {
+            background-color: colours.$grey;
+            flex-shrink: 0;
+            margin-bottom: 1rem;
+            .leftSide {
+                padding: 1rem;
+                border-right: 1px solid colours.$white;
+                min-width: 12.5%;
+            }
+            .rightSide {
+                max-width: 87.8%;
+                padding: 1rem;
+                word-wrap: break-word;
+                .noteLbl {
+                    margin: 0 0 0.5rem 0;
+                }
+                .createdAtAndCreatedByLbl {
+                    margin: auto 0.5rem auto 0;
+                    font-style: italic;
+                }
+            }
+        }
+    }
+    .emptyFieldOperatorReviewLbl {
+        text-transform: uppercase;
+        font-size: 1.6rem;
+        color: colours.$slate;
+        text-align: center;
+        margin-bottom: 2rem;
+        .lbl {
+            margin: auto;
+            width: 80%;
+        }
+    }
+}
+
+#custDetailListContainer {
+    .submitBtn {
+        flex-shrink: 0;
+        margin: 1rem auto;
+        padding: 0.5rem;
+    }
+    .topContainer {
+        flex-shrink: 0;
+    }
+    .tableContainer {
+        border-bottom: 1px solid colours.$silver;
+    }
+}
+
+.tableContainer {
+    input {
+        margin: -0.5rem 0;
+        height: 2rem;
+    }
+    .icon {
+        fill: colours.$black;
+        width: 1rem;
+        height: 1rem;
+    }
+    .icon-fill-arrow {
+        fill: colours.$white;
+    }
+    .isSelected {
+        fill: colours.$blue;
+    }
+
+    .headerLbl {
+        margin: 0 0.5rem;
+        text-transform: uppercase;
+    }
+    .radioBtnContainer {
+        max-width: 2.5rem;
+        width: 100%;
+        display: flex;
+        .iconContainer {
+            border-radius: 50%;
+            border: 1px solid colours.$silver;
+            width: 1.5rem;
+            height: 1.5rem;
+            margin: auto;
+            display: flex;
+            .icon {
+                display: none;
+                fill: colours.$blue;
+                margin: auto;
+                width: 1.5rem;
+                height: 1.5rem;
+            }
+        }
+    }
+    .picContainer {
+        padding: 1rem 0.5rem;
+        max-width: 5rem;
+        width: 100%;
+    }
+    .custNameContainer {
+        align-items: center;
+        display: flex;
+        padding: 1rem 0.5rem;
+        width: 100%;
+        word-wrap: break-word;
+    }
+    .phoneNoContainer {
+        align-items: center;
+        display: flex;
+        padding: 1rem 0.5rem;
+        word-wrap: break-word;
+        width: 100%;
+    }
+    .contactNameContainer {
+        align-items: center;
+        display: flex;
+        padding: 1rem 0.5rem;
+        word-wrap: break-word;
+        width: 100%;
+    }
+    .contactPhoneNoContainer {
+        align-items: center;
+        display: flex;
+        padding: 1rem 0.5rem;
+        word-wrap: break-word;
+        width: 100%;
+    }
+    .userGroupContainer {
+        align-items: center;
+        display: flex;
+        padding: 1rem 0.5rem;
+        word-wrap: break-word;
+        width: 100%;
+    }
+    .tableHeader {
+        flex-shrink: 0;
+    }
+    .tableContents {
+        .rowContainer {
+            flex-shrink: 0;
+            padding: 0;
+            .picContainer {
+                img {
+                    height: 3rem;
+                    width: 3rem;
+                }
+            }
+            &:hover {
+                background-color: colours.$sky;
+                .iconContainer {
+                    border: none;
+                    .icon {
+                        display: block;
+                        fill: colours.$blue;
+                        margin: auto;
+                        width: 1.5rem;
+                        height: 1.5rem;
+                    }
+                }
+            }
+        }
+        .isSelectedRow {
+            background-color: colours.$sky;
+            .radioBtnContainer {
+                .iconContainer {
+                    border: none;
+                    .icon {
+                        display: block;
+                    }
+                }
+            }
+        }
+    }
+}
+
+.largeDialog {
+    max-width: 70vw;
+}
+
+.enabled {
+    opacity: 1;
+}

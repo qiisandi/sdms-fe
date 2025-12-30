@@ -1,0 +1,81 @@
+@use "../../../globals/animations";
+@use "../../../globals/colours";
+@use "../../../globals/icons";
+@use "../../../globals/niceScroll";
+@use "../../../globals/typography";
+
+
+.newLocation {
+    .required {
+        .icon.requiredAlert {
+            bottom: 0.5rem;
+        }
+    }
+}
+
+.latLongFiledGroup {
+    align-items: center;
+    margin: 1rem 0;
+
+    .latLongFiledGroupItem {
+        flex-grow: 1;
+        margin-right: 1rem;
+    }
+
+    .required {
+        .icon.requiredAlert {
+            bottom: 1.35rem;
+        }
+
+        .formErrorMessage {
+            top: 4rem;
+        }
+    }
+
+    .btn {
+        margin-top: 0.5rem;
+    }
+}
+
+.newLocation {
+    position: relative;
+
+    .routeProjection {
+        bottom: 5.25rem;
+    }
+
+    .ol-scale-line {
+        bottom: 1rem;
+        left: 1rem;
+    }
+
+    .ol-zoom {
+        bottom: 1rem;
+        right: 1rem;
+    }
+}
+
+.locationMapContainer {
+    border: 1px solid colours.$powder;
+    height: 30rem;
+    position: relative;
+    width: 100%;
+
+    .mapActionContainer {
+        left: 1rem;
+        position: absolute;
+        top: 1rem;
+        width: auto;
+        z-index: 1;
+    }
+}
+
+.iconContainerCrossIcon {
+    position: absolute;
+    right: 1rem;
+
+    .icon-cross {
+        cursor: pointer;
+        fill: colours.$midnight;
+    }
+}

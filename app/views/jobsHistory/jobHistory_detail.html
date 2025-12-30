@@ -1,0 +1,139 @@
+<article class="mainContainerWithPadding jobHistoryContainer">
+    <h1 class="pageHeader">{{'HISTORY.JOBS.JOB_HISTORY_DETAILS_LABEL' | translate}}</h1>
+
+    <div class="historyDetailsContainer">
+        <h3 class="sectionHeader jobHistorySummaryHeader">{{'STATUS_CODES.JOB.HEADERS.JOB_ID' | translate | uppercase}} #{{vm.job.id}}</h3>
+        <div class="flexAcross">
+            <section class="historyDetails">
+                <div class="flexAcross historyDetailsItems">
+                    <div class="historyDetailsLbl">{{'HISTORY.JOBS.STATUS_LABEL' | translate}}</div>
+                    <div class="historyDetailsValue">{{vm.job.jobStatus.name}}</div>
+                </div>
+                <div class="flexAcross historyDetailsItems">
+                    <div class="historyDetailsLbl">{{'HISTORY.JOBS.LOCATION_LABEL' | translate}}</div>
+                    <div class="historyDetailsValue">{{vm.job.location.name}}</div>
+                </div>
+                <div class="flexAcross historyDetailsItems">
+                    <div class="historyDetailsLbl">{{'HISTORY.JOBS.DISTANCE_LABEL' | translate}}</div>
+                    <div class="historyDetailsValue">{{vm.job.distance | number : 3}}  KM</div>
+                </div>
+            </section>
+
+            <section class="historyDetails">
+                <div class="flexAcross historyDetailsItems">
+                    <div class="historyDetailsLbl">{{'HISTORY.JOBS.DRIVER_START_LABEL' | translate}}</div>
+                    <div class="historyDetailsValue">{{vm.job.driveStartedAt}}</div>
+                </div>
+                <div class="flexAcross historyDetailsItems">
+                    <div class="historyDetailsLbl">{{'HISTORY.JOBS.DRIVER_ARRIVED_LABEL' | translate}}</div>
+                    <div class="historyDetailsValue">{{vm.job.driveArrivedAt}}</div>
+                </div>
+                <div class="flexAcross historyDetailsItems">
+                    <div class="historyDetailsLbl">{{'HISTORY.JOBS.DURATION_LABEL' | translate}}</div>
+                    <div class="historyDetailsValue">{{vm.job.duration}}</div>
+                </div>
+            </section>
+
+            <section class="historyDetails">
+                <div class="flexAcross historyDetailsItems">
+                    <div class="historyDetailsLbl">{{'HISTORY.JOBS.ENFORCEMENT_START_LABEL' | translate}}</div>
+                    <div class="historyDetailsValue">{{vm.job.realEnforcementStart}}</div>
+                </div>
+                <div class="flexAcross historyDetailsItems">
+                    <div class="historyDetailsLbl">{{'HISTORY.JOBS.ENFORCEMENT_END_LABEL' | translate}}</div>
+                    <div class="historyDetailsValue">{{vm.job.realEnforcementEnd}}</div>
+                </div>
+                <div class="flexAcross historyDetailsItems">
+                    <div class="historyDetailsLbl">{{'HISTORY.JOBS.ENFORCEMENT_PERIOD_LABEL' | translate}}</div>
+                    <div class="flexAcross">
+                        <div class="historyDetailsValue enforcementPeriod" ng-if="!!vm.job.enfPeriod1">{{vm.job.enfPeriod1}}</div>
+                        <div class="historyDetailsValue enforcementPeriod" ng-if="!!vm.job.enfPeriod2">{{vm.job.enfPeriod2}}</div>
+                        <div class="historyDetailsValue enforcementPeriod" ng-if="!!vm.job.enfPeriod3">{{vm.job.enfPeriod3}}</div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <section class="trackingTimeline">
+        <div id='timelinePlot' data-role="content" class="trackingTimelineScroller"></div>
+    </section>
+
+    <section id="map" class="trackingHistoryMap map" data-role="map" ng-class="{'night':vm.baseLayerMode=='night'}">
+        <div id ="tooltip" class="tooltip"></div>
+        
+        <div class="routeProjection">
+<!--             <span class="routeProjectionOption mapViewMode" ng-class="{'active':vm.baseLayerMode=='night'}" ng-click="vm.baseLayerMode=='day'?vm.baseLayerMode='night':vm.baseLayerMode='day'">
+                <svg class="icon icon-night-mode"><use xlink:href="{{::$root.iconPath('icon-night-mode', false)}}"></use></svg>
+            </span>
+ -->        </div>
+    </section>
+
+    <section id="videoPlayBack" class="flexAcross flexStretch videoPlayBackToolBar">
+        <div class="flexAcross videoPlayBackInfo">
+            <div class="flexAcross speedFactor" ng-show="vm.isPlayEnabled">
+                <strong>{{'HISTORY.TRACKING.SPEED_LABEL' | translate | uppercase}}</strong>
+                <select type="dropdown" class="dropdown" ng-model="vm.speedOptn" ng-options="option.id as option.name | translate |uppercase for option in vm.playbackSpeedOptn" ng-change="vm.playbackSpeedChange()"></select>
+            </div>
+
+            <div class="playbackTime" ng-show="vm.isPlayEnabled">
+                <strong>{{'HISTORY.TRACKING.TIME_LABEL' | translate | uppercase}}</strong>
+                <span>{{vm.playback.time}}</span>
+            </div>
+
+            <div>
+                <div class="pointerPosition" ng-show="vm.isPlayEnabled">
+                    <strong>{{'HISTORY.TRACKING.LAT_LABEL' | translate | uppercase}}</strong>
+                    <span>{{vm.playback.lat}}</span>
+                </div>
+
+                <div class="pointerPosition" ng-show="vm.isPlayEnabled">
+                    <strong>{{'HISTORY.TRACKING.LON_LABEL' | translate | uppercase}}</strong>
+                    <span>{{vm.playback.lon}}</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="flexAcross videoPlayBackControlGroup">
+            <div class="videoPlayBackControl fastBackwardPlay" ng-class="{'disabled':!vm.isPlayEnabled}" ng-click="!vm.isPlayEnabled || vm.playFastBackward()">
+                <svg class="icon icon-prev">
+                <use xlink:href="{{::iconPath('icon-prev', false)}}"></use>
+            </svg>
+            </div>
+
+            <div class="videoPlayBackControl startPlay" ng-class="{'disabled':!vm.isPlayEnabled}" ng-click="!vm.isPlayEnabled || vm.playTrack()" ng-if="!vm.isPlaying">
+                <svg class="icon icon-play">
+                <use xlink:href="{{::iconPath('icon-play', false)}}"></use>
+            </svg>
+            </div>
+
+            <div class="videoPlayBackControl stopPlay" ng-if="vm.isPlaying" ng-click="vm.stopTrackPlay()">
+                <svg class="icon icon-stop">
+                <use xlink:href="{{::iconPath('icon-stop', false)}}"></use>
+            </svg>
+            </div>
+
+            <div class="videoPlayBackControl resumePlay" ng-click="vm.resumeTrackPlay()" ng-if="vm.isPlaying && vm.isPaused">
+                <svg class="icon icon-play">
+                <use xlink:href="{{::iconPath('icon-play', false)}}"></use>
+            </svg>
+            </div>
+
+            <div class="videoPlayBackControl pausePlay" ng-if="vm.isPlaying && !vm.isPaused" ng-click="vm.pauseTrackPlay()">
+                <svg class="icon icon-pause">
+                <use xlink:href="{{::iconPath('icon-pause', false)}}"></use>
+            </svg>
+            </div>
+
+            <div class="videoPlayBackControl fastForwardPlay" ng-class="{'disabled':!vm.isPlayEnabled}" ng-click="!vm.isPlayEnabled || vm.playFastForward()">
+                <svg class="icon icon-next">
+                <use xlink:href="{{::iconPath('icon-next', false)}}"></use>
+            </svg>
+            </div>
+        </div>
+
+        <div class="exportHistory">
+            <a class="btn btnPrimary" ng-click="vm.exportTrackHistory()">{{'HISTORY.TRACKING.EXPORT_HISTORY' | translate}}</a>
+        </div>
+    </section>
+</article>

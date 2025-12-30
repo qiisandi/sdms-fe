@@ -1,0 +1,27 @@
+<div class="fieldOperatorContainer flexDown" ng-if="!(tooltipViewModel.fieldOperator == undefined || tooltipViewModel.fieldOperator == null)">
+	<div class="detailsContainer flexAcross">
+		<div class="imgContainer large-3">
+			<img ng-if="!!tooltipViewModel.fieldOperator.imageUrl" ng-src="{{tooltipViewModel.fieldOperator.imageUrl}}">
+		</div>
+		<div class="detailsLbls flexDown large-9">
+			<p>
+				{{tooltipViewModel.fieldOperator.name || '- - -'}}
+			</p>
+		</div>
+	</div>
+</div>
+<div class="mevContainer" ng-if="!(tooltipViewModel.mev == undefined || tooltipViewModel.mev == null)">
+	<div class="detailsContainer flexAcross">
+		<div class="imgContainer large-3">
+			<img ng-if="!!tooltipViewModel.mev.imageUrl" ng-src="{{tooltipViewModel.mev.imageUrl}}">
+		</div>
+		<div class="detailsLbls flexDown large-9">
+			<p>
+				{{tooltipViewModel.mev.name || '- - -'}}
+			</p>
+			<p>
+				{{tooltipViewModel.mev.plateNumber || '- - -'}}
+			</p>
+		</div>
+	</div>	
+</div>

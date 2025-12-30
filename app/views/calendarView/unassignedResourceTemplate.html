@@ -1,0 +1,17 @@
+<div class="flexDown unassignedJobs">
+    <span class="unassignedJobsTitle">{{'CALENDAR.UNASSIGNED_JOBS_LABEL' | translate}} ({{vm.summary.unassignedJobsCount}})</span>
+
+    <div class="flexAcross noPairAvailableTitle" ng-show='vm.noPairAvailable'>
+        <svg class="icon icon-warning">
+            <use xlink:href="{{::iconPath('icon-warning', false)}}"/>
+        </svg>
+        <span>{{'CALENDAR.NO_PAIRS_AVAILABLE_MESSAGE' | translate}}</span>
+    </div>
+
+    <div class="flexAcross unassignedJobsMessage" ng-show='vm.calendarMode != "view"'>
+        <svg class="icon icon-alert">
+            <use xlink:href="{{::iconPath('icon-alert', false)}}"/>
+        </svg>
+        <span class="">{{'CALENDAR.DRAG_DROP_ALLOWED_MESSAGE' | translate}}</span>
+    </div>
+</div>

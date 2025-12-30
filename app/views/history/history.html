@@ -1,0 +1,15 @@
+<div class="flexAcross allXxxContainer">
+	<aside class="flexDown leftContainer">
+		<h1 class="pageHeader">{{::'SIDE_MENU.HISTORY' | translate}}</h1>
+		<div class="subSubMenuListContainer">
+			<div class="flexAcross subSubmenuContainer clickable" ng-click="vm.switchView('trackingHistory')" ng-class="{'isActive': vm.historySubMenus.trackingHistory.isCurrentTab}">
+				<span class="subSubmenuLbl flexExpand">{{:: 'HISTORY.TRACKING.TRACKING_LABEL '| translate}}</span>
+			</div>
+			<div class="flexAcross subSubmenuContainer clickable" ng-click="vm.switchView('jobsHistory')" ng-class="{'isActive': vm.historySubMenus.jobsHistory.isCurrentTab}">
+				<span class="flexExpand subSubmenuLbl">{{:: 'HISTORY.JOBS.JOBS_LABEL' | translate}}</span>
+			</div>
+		</div>
+	</aside>
+
+	<div class="mainContainerWithPadding rightContainer" ui-view=""></div>
+</div>

@@ -1,0 +1,14 @@
+<div class="modalTitleBar">
+    <h2 class="modalHeader">{{'HISTORY.TRACKING.VIEW_ALERT_LIST' | translate | uppercase}}</h2>
+    <svg class="icon icon-cross" ng-click="close()" title="{{'MISC.CLOSE' | translate}}">
+        <use xlink:href="{{::$root.iconPath('icon-cross', false)}}"></use>
+    </svg>
+</div>
+
+<div class="historyAlertList">
+  <div class="historyAlertListItem" ng-repeat="o in alertlist">
+      <svg class="icon icon-alert"> <use xlink:href="{{::$root.iconPath('icon-alert', false)}}"/> </svg>
+      {{o.name}} on 
+      {{o.start_time*1000|date:'yyyy-MM-dd HH:mm'}}
+  </div>
+</div>

@@ -1,0 +1,74 @@
+name: SDMS-FE Build
+
+on:
+  pull_request:
+    branches:
+      - dev
+env:
+  ARTIFACTORY_URL: "https://quantuminventions.jfrog.io/artifactory/tr150-aias/sdms"
+  MAX_BUILDS_TO_RETAIN: 10
+  INTRANET_ZONE: "intranet"
+  COLLAB_ZONE: "collab"
+
+jobs:
+  build-artifacts:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        include:
+          - node-version: 20.x
+            BUILD_TARGET_FOLDER: "dev"
+            COLLAB_API_BASE_URL: "http://apps.collaboration.dev.erp2.onesynq.com:7008/sdms-proxy"
+            COLLAB_MAP_URL_DAY: "http://apps.collaboration.dev.erp2.onesynq.com:7008/map-service/day/_alllayers"
+            COLLAB_SSO_REDIRECT_URL: "http://apps.collaboration.dev.erp2.onesynq.com:7008/sdms-sso/sso/login"
+            INTRANET_API_BASE_URL: "http://apps.intranet.dev.erp2.onesynq.com:7008/sdms-be"
+            INTRANET_MAP_URL_DAY: "http://apps.intranet.dev.erp2.onesynq.com:7008/map-service/day/_alllayers"
+            INTRANET_SSO_REDIRECT_URL: "http://apps.intranet.dev.erp2.onesynq.com:7008/sdms-sso/sso/login"
+            WEBLOGIC_APPLICATION_VERSION: ''
+          # - node-version: 12.x
+          #   BUILD_TARGET_FOLDER: "dc-dev"
+          #   COLLAB_API_BASE_URL: "https://devparweb01.erp2.lta.gov.sg/sdms-proxy"
+          #   COLLAB_MAP_URL_DAY: "https://devparweb01.erp2.lta.gov.sg/map-service/day/_alllayers"
+          #   INTRANET_API_BASE_URL: "https://devintraweb01.erp2.lta.gov.sg/sdms-be"
+          #   INTRANET_MAP_URL_DAY: "https://devintraweb01.erp2.lta.gov.sg/arcgis/ERP2MapDayTiles/_alllayers"
+          # - node-version: 12.x
+          #   BUILD_TARGET_FOLDER: "dc-prod"
+          #   COLLAB_API_BASE_URL: "https://prodparweb.erp2.lta.gov.sg/sdms-proxy"
+          #   COLLAB_MAP_URL_DAY: "https://prodparweb.erp2.lta.gov.sg/map-service/day/_alllayers"
+          #   INTRANET_API_BASE_URL: "https://prodintraweb.erp2.lta.gov.sg/sdms-be"
+          #   INTRANET_MAP_URL_DAY: "https://prodintraweb.erp2.lta.gov.sg/arcgis/ERP2MapDayTiles/_alllayers"
+          # - node-version: 12.x
+          #   BUILD_TARGET_FOLDER: "dr"
+          #   COLLAB_API_BASE_URL: "https://prodparweb.erp2.lta.gov.sg/sdms-proxy"
+          #   COLLAB_MAP_URL_DAY: "https://prodparweb.erp2.lta.gov.sg/map-service/day/_alllayers"
+          #   INTRANET_API_BASE_URL: "https://prodintraweb.erp2.lta.gov.sg/sdms-be"
+          #   INTRANET_MAP_URL_DAY: "https://prodintraweb.erp2.lta.gov.sg/arcgis/ERP2MapDayTiles/_alllayers"
+          # - node-version: 12.x
+          #   BUILD_TARGET_FOLDER: "dr-rehearsal"
+          #   COLLAB_API_BASE_URL: "https://drparweb.erp2.lta.gov.sg/sdms-proxy"
+          #   COLLAB_MAP_URL_DAY: "https://drparweb.erp2.lta.gov.sg/map-service/day/_alllayers"
+          #   INTRANET_API_BASE_URL: "https://drintraweb.erp2.lta.gov.sg/sdms-be"
+          #   INTRANET_MAP_URL_DAY: "https://drintraweb.erp2.lta.gov.sg/arcgis/ERP2MapDayTiles/_alllayers"
+          # - node-version: 12.x
+          #   BUILD_TARGET_FOLDER: "dc-test"
+          #   COLLAB_API_BASE_URL: "https://testparweb01.erp2.lta.gov.sg/sdms-proxy"
+          #   COLLAB_MAP_URL_DAY: "https://testparweb01.erp2.lta.gov.sg/map-service/day/_alllayers"
+          #   INTRANET_API_BASE_URL: "https://testintraweb01.erp2.lta.gov.sg/sdms-be"
+          #   INTRANET_MAP_URL_DAY: "https://testintraweb01.erp2.lta.gov.sg/arcgis/ERP2MapDayTiles/_alllayers"
+
+    steps:
+      - name: Extract Target Branch Name
+        run: echo "TARGET_BRANCH=$(echo ${GITHUB_REF##*/})" >> $GITHUB_ENV
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Use Node.js 20.x
+        uses: actions/setup-node@v1
+        with:
+          node-version: "20.x"
+          registry-url: "https://registry.npmjs.org"
+      - name: Install dependencies and build
+        run: |
+          npm install grunt -g
+          npm run setup
+      

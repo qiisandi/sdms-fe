@@ -1,0 +1,119 @@
+@use "../../../globals/animations";
+@use "../../../globals/colours";
+@use "../../../globals/icons";
+@use "../../../globals/niceScroll";
+@use "../../../globals/typography";
+
+.tagModalDirectiveContainer {
+	.manageTagLbl {
+		text-transform: uppercase;
+	}
+
+    .title-bar {
+        background-color: colours.$white;
+    }
+
+    .contentContainer {
+        padding: 0;
+        max-height: 30rem;
+
+        .tagContainer {
+            align-items: center;
+            padding: 0.5rem 1rem 0.5rem 0;
+            
+            .tagItemContainer {
+                width: calc(100% - 10rem);
+
+            	.tagLbl {
+            		margin: auto 0;
+                    overflow: hidden;
+                    text-overflow: ellipsis;
+                    width: 100%;
+                    white-space: nowrap;
+            	}
+
+            	.tagInput {
+					height: 100%;
+				    margin: auto;
+				    font-size: 1rem;
+		        }
+            }
+
+            .btnsContainer {
+                .icon {
+                    fill: colours.$steel;
+                    height: 1.5rem;
+                    margin-left: 0.5rem;
+                    width: 1.5rem;
+                    @extend .easeInOut;
+
+                    &.icon-edit:hover {
+                        fill: colours.$blue;
+                    }
+
+                    &.icon-trash:hover {
+                        fill: colours.$red;
+                    }
+                }
+            }
+
+            .newTagFormWrapper {
+                .icon {
+                    fill: colours.$steel;
+                    height: 1.5rem;
+                    margin-left: 0.5rem;
+                    width: 1.5rem;
+
+                    @extend .easeInOut;
+
+                    &:hover {
+                        fill: colours.$blue;
+                    }
+
+                    &.icon-trash:hover {
+                        fill: colours.$red;
+                    }
+                }
+            }
+        }
+    }
+    
+    .newTagFormWrapper {
+        padding: 1rem;
+        margin: 0;
+        border-top: 0.1rem solid colours.$grayChateau;
+
+        .lbl {
+            text-transform: capitalize;
+            white-space: nowrap;
+        }
+
+        .newTagForm {
+            align-items: center;
+
+            .newTagInput {
+                margin: 0 1rem;
+                width: 30rem;
+            }
+        }
+    }
+
+    .isEdit {
+        background-color: colours.$powder;
+        border-top: 0.1rem solid colours.$peacock;
+        border-bottom: 0.1rem solid colours.$peacock;
+    }
+
+    .groupCreateMessage {
+        padding-bottom: 1rem;
+        text-align: center;
+
+        .error {
+            color: colours.$red;
+        }
+
+        .success {
+            color: colours.$green;
+        }
+    }
+}

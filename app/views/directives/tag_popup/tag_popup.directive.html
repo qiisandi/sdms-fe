@@ -1,0 +1,33 @@
+<div class="tagPopupDirectiveContainer" title="{{'TAGS.MANAGE_GROUP' | translate}}">
+    <zf-action-sheet id="tagActionSheet">
+        <zf-as-button class="tagActionSheetBtn">
+            <svg class="icon icon-circle-with-plus dark">
+                <use xlink:href="{{::$root.iconPath('icon-circle-with-plus', false)}}"></use>
+            </svg>
+        </zf-as-button>
+
+        <zf-as-content position="bottom" class="tagActionSheetContents">
+            <div class="tagsContainer row">
+                <div ng-repeat="tag in tagList.newList" class="tagItemContainer clickableOnHover flexAcross" ng-click="selectTag($index)" ng-class="{'applyBgColor': $even }">
+                    <div class="iconContainer" ng-class="{'isSelected': tag.isSelected}">
+                        <svg class="icon icon-tick">
+                            <use xlink:href="{{::$root.iconPath('icon-tick', false)}}"></use>
+                        </svg>
+                    </div>
+                    <div class="itemLbl flexDown">{{tag.name}}</div>
+                </div>
+            </div>
+
+            <div class="" ng-click="parentClick()">
+                <a class="flexAcross btn btnPrimary btnBlock" href="#" zf-open="manageTagModal{{tagList.typeCode}}{{uuid}}">
+                    <svg class="icon icon-user">
+                        <use xlink:href="{{::$root.iconPath('icon-user', false)}}"></use>
+                    </svg>
+                    <span zf-close=""> {{'TAGS.MANAGE_LABEL' | translate}} {{tagList.label | translate}}</span>
+                </a>
+            </div>
+        </zf-as-content>
+    </zf-action-sheet>
+
+    <ts-tag-modal tag-list="tagList" uuid="{{uuid}}" sync-added-tag="newTagAdded" sync-edited-tag="editedTag" sync-deleted-tag="editedTag" class="tagModal" parent-clicked="{{parentClicked}}"></ts-tag-modal>
+</div>

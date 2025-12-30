@@ -1,0 +1,59 @@
+<article class="auditLogDetails">
+    <div class="flexAcross flexExpand topContainer">
+        <h1 class="contentHeader">{{::'AUDIT_LOG.LOG_DETAILS_LABEL' | translate}}</h1>
+        <div class="buttonContainer">
+            <span class="clickable linkText" ng-click="vm.goBackToListView()">
+                <svg class="icon icon-arrow rotate90">
+                    <use xlink:href="{{::$root.iconPath('icon-arrow', false)}}"></use>
+                </svg>
+                <span class="linkTextLbl">{{::'AUDIT_LOG.GO_BACK_LIST_VIEW_LABEL' |  translate}}</span>
+            </span>
+        </div>
+    </div>
+
+    <section class="flexAcross flexStretch auditLogDetailsSummary">
+        <div class="auditLogDetailsItem">
+            <strong class="inputLbl">{{::'AUDIT_LOG.LOG_ID_LABEL' | translate}} : </strong>
+            <span>{{vm.logDetails.recordId || ''}}</span>
+        </div>
+
+        <div class="auditLogDetailsItem">
+            <strong class="inputLbl">{{::'AUDIT_LOG.EVENT_TYPE_LABEL' | translate}} : </strong>
+            <span>{{vm.logDetails.eventType || ''}}</span>
+        </div>
+
+        <div class="auditLogDetailsItem">
+            <strong class="inputLbl">{{::'AUDIT_LOG.TABLE_NAME_LABEL' | translate}} : </strong>
+            <span>{{vm.logDetails.tableName || ''}}</span>
+        </div>
+        
+        <div class="auditLogDetailsItem">
+            <strong class="inputLbl">{{::'AUDIT_LOG.RECORD_ID_LABEL' | translate}} : </strong>
+            <span>{{vm.logDetails.itemId || ''}}</span>
+        </div>
+
+        <div class="auditLogDetailsItem">
+            <strong class="inputLbl">{{::'AUDIT_LOG.UPDATED_BY_LABEL' | translate}} : </strong>
+            <span>{{vm.logDetails.createdBy || ''}}</span>
+        </div>
+    </section>
+
+    <section class="auditLogChangeDetails">
+        <h2 class="sectionHeader">{{::'AUDIT_LOG.AUDIT_LOG_CHANGE_INFO_LABEL' | translate}}</h2>
+
+        <div class="tableView auditLogDetailsTableContainer">
+            <div class="tblRow flexStretch tableHeader">
+                <strong class="headerContainer headerLbl fieldNameColumn">{{::'AUDIT_LOG.FIELD_NAME_LABEL' | translate}}</strong>
+                <strong class="headerContainer headerLbl prevValueColumn">{{::'AUDIT_LOG.PREV_VAL_NAME_LABEL' | translate}}</strong>
+                <strong class="headerContainer headerLbl newValueColumn">{{::'AUDIT_LOG.NEW_VAL_NAME_LABEL' | translate}}</strong>
+            </div>
+            <div class="tableContents scrollbar-inner" ng-nicescroll>
+                <div class="tblRow flexStretch" ng-class="{'tableHighlight': $odd}" ng-repeat="(key, value) in vm.logDetails.changes" class="flexAcross valueLbl">
+                    <span class="fieldNameColumn">{{key}}</span>
+                    <span class="prevValueColumn">{{!!value[0] || value[0] == 0 ? value[0] : ''}}</span>
+                    <span class="newValueColumn">{{!!value[1] || value[1] == 0 ? value[1] : ''}}</span>
+                </div>
+            </div>
+        </div>
+    </section>
+</article>

@@ -1,0 +1,133 @@
+<div class="flexAcross assetsDetailContainer ehtDetails">
+    <div class="assetsDetailLeftPanel detailLeftSide">
+        <div class="flexAcross flexStretch assetsDetailLeftPanelHeader">
+            <h1 class="pageHeader">{{'ASSETS.EHT.EHT_LABEL' | translate}}</h1>
+            <span class="flexAcross linkText clickable" ng-show="vm.isActionAllowed" ng-click="vm.editEht()">
+                <svg class="icon icon-edit"> 
+                    <use xlink:href="{{::$root.iconPath('icon-edit', false)}}"></use>
+                </svg>
+
+                {{'MISC.EDIT' | translate}}
+            </span>
+        </div>
+
+        <div class="detailProfileContainer flexAcross">
+            <div class="picContainer" ng-class="vm.ehtDetail.status==1 ? 'ok' : (vm.ehtDetail.status==2 ? 'idle' : (vm.ehtDetail.status==3 ? 'nok' : 'unavailable'))">
+                <img ngf-thumbnail="vm.ehtDetail.imageUrl || vm.defaultImageUrl" ng-class="{'potrait':vm.isPotrait,'landscape':!vm.isPotrait}">
+            </div>
+
+            <div class="detailProfileInfoContainer">
+                <div class="detailProfileInfoAttrContainer">
+                    <h3 class="detailProfileInfoPrimaryAttr sectionHeader">{{vm.ehtDetail.name}}</h3>
+                </div>
+
+                <div class="detailProfileInfoStatusContainer">
+                    <span class="detailProfileInfoStatusText">{{vm.ehtDetail.statusString | translate}}</span>
+                </div>
+            </div>
+        </div>
+
+        <hr class="dottedHorizontalLine">
+
+        <div class="detailInfoContainer">
+            <div class="flexAcross detailInfoRowContainer">
+                <span class="detailInfoRowLbl">{{::'ASSETS.MISC.HEALTH_STATUS_LABEL' | translate}}</span>
+                <span class="detailInfoRowVal">{{vm.ehtDetail.healthStatus == 1 ? 'OK' : 'NOT OKAY'}}</span>
+            </div>
+            
+            <div class="flexAcross detailInfoRowContainer">
+                <span class="detailInfoRowLbl">{{::'ASSETS.MISC.CURRENT_POSITION_LABEL' | translate}}</span>
+                <span class="detailInfoRowVal">{{vm.ehtDetail.currentPosition}}</span>
+            </div>
+
+            <div class="flexAcross detailInfoRowContainer">
+                <span class="detailInfoRowLbl">{{::'ASSETS.MISC.LAST_ONLINE_LABEL' | translate}}</span>
+                <span class="detailInfoRowVal">{{vm.ehtDetail.lastOnline| date:'dd MMM yyyy HH:mm:ss'}}</span>
+            </div>
+
+            <div class="viewMoreActionSheetBtn viewMoreContainer">
+                <span class="linkText" title="{{::'ASSETS.MISC.VIEW_MORE' | translate | uppercase}}" ng-click="vm.showViewMore($event)">{{::'ASSETS.MISC.VIEW_MORE' | translate | uppercase}}</span>
+            </div>
+        </div>
+
+        <hr class="dottedHorizontalLine">
+
+        <div class="detailTagContainer">
+            <div class="flexAcross">
+                <div class="inputLbl detailTagContainerTitle">{{::'ASSETS.TAGS.EHT_GROUPS_LABEL' | translate}}</div>
+            </div>
+            <div class="tagContainer flowAcross">
+                <div ng-repeat="group in vm.ehtDetail.ehtGroups" class="ehtGroupTag tagItem">
+                    <div class="tagLbl" title="{{group.name}}">{{group.name}}</div>
+                </div>
+            </div>
+        </div>
+        <hr class="dottedHorizontalLine">
+        <div class="detailNotesContainer">
+            <div class="flexAcross">
+                <div class="inputLbl flexExpand">{{::'ASSETS.MISC.NOTES_LABEL' | translate}}</div>
+            </div>
+
+            <div class="noteListContainer">
+                <div ng-repeat="itemObj in vm.ehtDetail.notes | orderBy: '-createdAt'" class="flexAcross noteContainer">
+                    <div class="flexDown noteDetail">
+                        <span>{{itemObj.message}}</span>
+                        <span class="disabled">{{itemObj.createdBy}} - {{itemObj.createdAt | date: 'dd MMM yyyy HH:mm'}}</span>
+                        <div id="noteObj{{itemObj.id}}" class="loadingSpinnerContainer"></div>
+                        <div class="clickable hasError" ng-show="itemObj.hasError" ng-click="vm.reloadNotes(itemObj, $index)">Error</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="viewMoreActionSheetContent" id="viewMoreActionSheet" ng-show="vm.showViewMoreBlock">
+        <div class="flexAcross detailInfoRowContainer">
+            <span class="detailInfoRowLbl">{{::'ASSETS.MISC.UNAVAILABILITY_START_DATE_LABEL' | translate}}</span>
+            <span class="detailInfoRowVal">{{vm.ehtDetail.unavailabilityStart| date:'dd MMM yyyy HH:mm:ss'}}</span>
+        </div>
+
+        <div class="flexAcross detailInfoRowContainer">
+            <span class="detailInfoRowLbl">{{::'ASSETS.MISC.UNAVAILABILITY_END_DATE_LABEL' | translate}}</span>
+            <span class="detailInfoRowVal">{{vm.ehtDetail.unavailabilityEnd| date:'dd MMM yyyy HH:mm:ss'}}</span>
+        </div>
+
+        <div class="flexAcross detailInfoRowContainer">
+            <span class="detailInfoRowLbl">{{::'ASSETS.MISC.CONTRACTOR_LABEL' | translate}}</span>
+            <span class="detailInfoRowVal">{{vm.ehtDetail.contractor}}</span>
+        </div>
+
+        <div class="flexAcross detailInfoRowContainer">
+            <span class="detailInfoRowLbl">{{::'ASSETS.MISC.CONTRACTOR_NUMBER_LABEL' | translate}}</span>
+            <span class="detailInfoRowVal">{{vm.ehtDetail.contractorNumber}}</span>
+        </div>
+
+        <div class="flexAcross detailInfoRowContainer">
+            <span class="detailInfoRowLbl">{{::'ASSETS.MISC.CONTRACT_PERIOD_LABEL' | translate}}</span>
+            <span class="detailInfoRowVal">{{vm.ehtDetail.contractPeriod}}</span>
+        </div>
+
+        <div class="flexAcross detailInfoRowContainer">
+            <span class="detailInfoRowLbl">{{::'ASSETS.MISC.CONTRACT_SUPERVISOR_LABEL' | translate}}</span>
+            <span class="detailInfoRowVal">{{vm.ehtDetail.contractSupervisor}}</span>
+        </div>
+
+        <div class="flexAcross detailInfoRowContainer">
+            <span class="detailInfoRowLbl">{{::'ASSETS.MISC.CONTRACT_SUPERVISOR_PHONE_NUMBER_LABEL' | translate}}</span>
+            <span class="detailInfoRowVal">{{vm.ehtDetail.contractSupervisorPhoneNumber}}</span>
+        </div>
+    </div>
+
+    <div class="assetsDetailMainPanel">
+        <div class="assetsMapViewContainer">
+            <div class="maplViewTopBar">
+                <h2 class="contentHeader">Map View</h2>
+            </div>
+            <ts-map mode="assetDetails" map-data="vm.mapData"></ts-map>
+        </div>
+
+        <div class="assetsJobListContainer">
+            <ts-asset-job-list data="vm.assetJobListDataObj"></ts-asset-job-list>
+        </div>
+    </div>
+</div>

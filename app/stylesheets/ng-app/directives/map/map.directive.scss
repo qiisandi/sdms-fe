@@ -1,0 +1,496 @@
+@use "../../../globals/animations";
+@use "../../../globals/colours";
+@use "../../../globals/icons";
+@use "../../../globals/niceScroll";
+@use "../../../globals/typography";
+#map {
+    height: 100%;
+    position: relative;
+
+    .ol-zoom {
+        top: 1rem;
+        left: 1rem;
+        height: 0rem;
+        width: 0rem;
+    }
+
+    .ol-zoomslider.ol-control {
+        left: 1rem;
+        margin-top: 1rem;
+        background-color: rgba(220, 220, 220, 0.5);
+        @extend .easeInOut;
+
+        &:hover {
+            background-color: colours.$mystic;
+        }
+
+        .ol-unselectable {
+            left: 0;
+        }
+    }
+
+    .ol-control, .ol-control:hover {
+        background-color: transparent;
+    }
+
+    .ol-unselectable {
+        bottom: 1rem;
+        left: 1rem;
+    }
+
+    .panControlContainer {
+        position: absolute;
+        left: 4rem;
+        top: 1.8rem;
+        height: 5rem;
+        width: 5rem;
+
+        img.icon-arrow {
+            background-color: colours.$cadetblue;
+            fill: colours.$white;
+            stroke: none;
+            position: absolute;
+            height: 1.5rem;
+            width: 1.8rem;
+
+            &:hover, &:focus {
+                background-color: colours.$cyanblue;
+                cursor: pointer;
+            }
+
+            &.top {
+                left: 40%;
+            }
+
+            &.right {
+                left: 83%;
+                top: 40%;
+            }
+
+            &.bottom {
+                left: 40%;
+                top: 85%;
+            }
+
+            &.left {
+                top: 40%;
+            }
+        }
+    }
+
+    .mapPopupWrapper, .tooltip {
+        background-color: colours.$whiteAlpha;
+        border-radius: 0.1rem;
+        box-shadow: 0.1rem 0.1rem 0.2rem colours.$silver;
+        line-height: 1.3rem;
+        margin: 0 0 1.7rem -12.8rem;
+        padding: 1rem;
+        position: relative;
+        text-transform: capitalize;
+        width: 25rem;
+        word-wrap: break-word;
+
+        &::after {
+            bottom: -2rem;
+            border-color: colours.$whiteAlpha transparent transparent;
+            border-style: solid;
+            border-width: 1rem 0.65rem;
+            content: " ";
+            display: inline-block;
+            height: 0;
+            left: calc(50% - 1rem);
+            position: absolute;
+            width: 0;
+        }
+
+        .featuresDeatils {
+            border: 0.1rem solid #ccc;
+            margin-bottom: 0.5rem;
+
+            &:last-child {
+                margin-bottom: 0;
+            }
+        }
+
+        h5 {
+            font-size: 0.85rem;
+            font-weight: bold;
+            margin: 0;
+            text-transform: uppercase;
+
+            &:first-child {
+                background-color: colours.$blue;
+                color: colours.$white;
+                display: block;
+                font-size: 1rem;
+                padding: 0.25rem 1rem;
+            }
+        }
+
+        .tooltipInfo {
+            line-height: 1.5rem;
+            margin-bottom: 0.25rem;
+            padding: 0 1rem;
+        }
+
+        .mapPopupContainer {
+            max-height: 18rem;
+            overflow: auto;
+        }
+
+        .mapPopupClose {
+            background-color: colours.$white;
+            border-radius: 50%;
+            cursor: pointer;
+            padding: 0.15rem;
+            position: absolute;
+            right: -1rem;
+            top: -1rem;
+
+            .icon {
+                fill: colours.$steel;
+                @extend .easeInOut;
+            }
+
+            &:hover {
+                .icon {
+                    fill: colours.$red;
+                }                
+            }
+        }
+    }
+
+    .tooltip .featuresDeatils {
+        margin-bottom: 0;
+    }
+
+    .ol-mouse-position {
+        bottom: 1rem;
+        right: 4rem;
+        top: auto;
+    }
+
+    .ol-overviewmap {
+        bottom: 3rem;
+        left: 1rem;
+    }
+}
+
+.layersPanelControlContainer {
+    align-items: flex-start;
+    max-height: 2rem;
+    overflow: visible;
+    position: absolute;
+    right: 1rem;
+    top: 1rem;
+
+    @extend .easeInOut;
+
+    .layerPanel {
+
+        &.open {
+            .layerPanelLbl {
+                border-bottom: 0.3rem solid colours.$blue;
+                padding-bottom: 0.25rem;
+            }
+
+            .optionsDropdownContainer {
+                display: block;
+            }
+        }
+
+        &.closed {
+            .optionsDropdownContainer {
+                display: none;
+            }
+        }
+    }
+
+    .layerPanelLbl {
+        background-color: colours.$whiteAlpha;
+        border-color: colours.$silver;
+        border-style: solid;
+        border-width: 0.1rem;
+        box-shadow: 0 0 0.2rem colours.$silver;
+        display: inline-block;
+        font-weight: bold;
+        padding: 0.5rem 1rem;
+        text-transform: uppercase;
+        width: 100%;
+        @extend .easeInOut;
+
+        &:hover {
+            background-color: colours.$white;
+            color: colours.$blue;
+        }
+    }
+
+    .optionsDropdownContainer {
+        background-color: colours.$whiteAlpha;
+        text-transform: capitalize;
+
+        .optionContainer {
+            input {
+                margin-right: 0.5rem;
+                width: auto;
+            }
+
+            span {
+                cursor: default;
+                width: calc(100% - 2rem);
+            }
+        }
+    }
+}
+
+.mapViewModeContainer {
+    background-color: colours.$offwhite;
+    height: calc(100vh - 11.8rem);
+    
+    &.mapContainer {
+        height: calc(50vh - 4.75rem);
+    }
+
+    .ol-overlay-container {
+        margin: 0.5rem;
+    }
+
+    .optionsDropdownContainer {
+        background-color: colours.$whiteAlpha;
+        border-color: colours.$silver;
+        border-style: solid;
+        border-width: 0 0.1rem 0.10rem;
+        max-height: 20rem;
+        max-width: 15rem;
+        min-width: 8rem;
+        overflow: auto;
+        padding: 1rem;
+
+        .optionContainer {
+            padding: 0.5rem 0;
+        }
+    }
+}
+
+.map {
+    background-color: colours.$offwhite;
+
+    &.mapViewModeContainer {
+        position: relative;
+        height: 100%;
+    }
+
+    &.night, .night {
+        background-color: colours.$waterBodyNight;        
+    }
+}
+
+.routeProjection {
+    position: absolute;
+    right: 1rem;
+    bottom: 1rem;
+    z-index: 9;
+
+    .routeProjectionOption {
+        background-color: colours.$mystic;
+        border-radius: 0.2rem;
+        cursor: pointer;
+        display: inline-block;
+        height: 2rem;
+        margin-top: 1rem;
+        padding: 0.25rem;
+        position: relative;
+        width: 2rem;
+
+        &:hover {
+            background-color: colours.$midnight;
+
+            &::before {
+                border-color: transparent transparent transparent colours.$midnight;
+                border-style: solid;
+                border-width: 0.5rem;
+                display: inline-block;
+                content: " ";
+                height: 0;
+                left: -0.5rem;
+                position: absolute;
+                top: 0.7rem;
+                width: 0;
+
+            }
+
+            &::after {
+                background-color: colours.$midnight;
+                border-radius: 0.2rem;
+                word-wrap: nowrap;
+                display: inline-block;
+                color: colours.$white;
+                padding: 0.5rem;
+                position: absolute;
+                right: 2.5rem;
+                text-transform: capitalize;
+                top: 0;
+                white-space: nowrap;
+            }
+
+            &.mapViewMode::after {
+                content: "Switch to Night Mode";
+            }
+
+            &.planRoute::after {
+                content: "Plan Route";
+            }
+
+            &.trackRoute::after {
+                content: "Track Route";
+            }
+
+            .icon {
+                fill: colours.$white;
+            }
+        }
+
+        .icon {
+            fill: colours.$blue;
+            height: 1.6rem;
+            width: 1.6rem;
+
+            @extend .easeInOut;
+        }
+
+        &.active {
+            background-color: colours.$midnight;
+
+            .icon {
+                fill: colours.$white;
+            }
+
+            &:hover {
+                &.mapViewMode::after {
+                    content: "Switch to Day Mode";
+                }
+
+                &.planRoute::after {
+                    content: "Plan Route Enabled";
+                }
+
+                &.trackRoute::after {
+                    content: "Track Route Enabled";
+                }
+            }
+        }
+    }
+}
+
+.contextMenuContainer {
+    background: colours.$white;
+    border: 0.1rem solid colours.$powder;
+    box-shadow: 0.2rem 0.2rem 0.3rem colours.$slate;
+    display: none;
+    position: fixed;
+    width: 20rem;
+    z-index: 99;
+
+    .contextMenuSet {
+        list-style: none;
+        margin: 0;
+    }
+
+    .contextMenuSetItem {
+        cursor: pointer;
+        padding: 0.5rem 1rem;
+
+        .add {
+            border: 0.1rem solid colours.$blue;
+            border-radius: 50%;
+            display: inline-block;
+            font-size: 1.2rem;
+            font-weight: normal;
+            height: 1.2rem;
+            line-height: 1.05rem;
+            margin: 0.2rem 0.2rem 0 0;
+            text-align: center;
+            width: 1.2rem;
+        }
+    }
+}
+
+.mapFeatureDetailsContainer {
+    aside {
+        animation: popping 0.35s ease;
+        background: transparent;
+        height: calc(100vh - 20rem);
+        margin-top: 10rem;
+        overflow: auto;
+        padding: 0rem;
+        width: 21rem;
+    }
+
+    .featuresDeatils {
+        display: inline-block;
+        background-color: colours.$whiteAlpha;
+        border: 0.1rem solid colours.$blue;
+        border-radius: 0.1rem;
+        box-shadow: 0.2rem 0.2rem 0.3rem colours.$slate;
+        line-height: 1.3rem;
+        margin-bottom: 0.5rem;
+        padding: 0 1rem 0.5rem;
+        text-transform: capitalize;
+        width: 20rem;
+        word-wrap: break-word;
+
+        strong {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+
+            &:first-child {
+                background-color: colours.$blue;
+                color: colours.$white;
+                display: block;
+                font-size: 1rem;
+                margin: 0 -1rem -1rem;
+                padding: 0.25rem 1rem;
+            }
+        }
+    }
+}
+
+.mapViewContainer {
+    position: relative;
+
+    &.mapViewOnly {
+        height: calc(100vh - 11.75rem);
+    }
+}
+
+.mapLoader {
+    background-color: colours.$whiteBeta;
+    height: 0.3rem;
+    left: 0;
+    overflow: hidden;
+    position: absolute;
+    top: 0;
+    width: 100%;
+    z-index: 1;
+
+    &:before {
+        animation: loading 4s linear infinite;
+        background-color: colours.$blue;
+        border-radius: 0.5rem;
+        display: inline-block;
+        content: " ";
+        height: 100%;
+        position: absolute;
+        width: 10rem;
+    }
+}
+
+@keyframes loading {
+    0% {
+        left: -10rem;
+    }
+
+    100% {
+        left: 100%;
+    }
+}

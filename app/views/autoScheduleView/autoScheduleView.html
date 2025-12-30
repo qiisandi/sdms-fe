@@ -1,0 +1,509 @@
+<div class="mainContainerWithPadding optimizeJobs">
+    <section class="searchViewTabsContainer flexAcross tsScheduleCalendarView row">
+        <div class="flexAcross searchTabsButtonsGroup">
+            <div class="flexAcross searchContainer disabled" ng-show="false">
+                <input placeholder="{{::'MISC.SEARCH_WORKBENCH_PLACEHOLDER' | translate}}" ng-model="query" ng-disabled="true">
+                <div class="iconContainer" ng-disabled="true">
+                    <svg class="icon icon-magnifying-glass"><use xlink:href="{{::iconPath('icon-magnifying-glass', false)}}"></use></svg>
+                </div>
+            </div>
+            <div class="viewTabsContainer flexAcross">
+                <div class="listViewTabContainer viewTabContainer" ng-click="vm.activateViewTab('listView')" tooltips tooltip-title="{{'JOBS_TABS.LIST_VIEW' | translate}}" tooltip-side="bottom" tooltip-speed="fast" tooltip-class="viewTabTooltipContainer">
+                    <svg class="icon icon-list">
+                        <use xlink:href="{{::iconPath('icon-list', false)}}"></use>
+                    </svg>
+                </div>
+                <div class="calendarViewTabContainer viewTabContainer" ng-click="vm.activateViewTab('calendarView')" tooltips tooltip-title="{{'JOBS_TABS.CALENDAR_VIEW' | translate}}" tooltip-side="bottom" tooltip-speed="fast" tooltip-class="viewTabTooltipContainer">
+                    <svg class="icon icon-calendar-list">
+                        <use xlink:href="{{::iconPath('icon-calendar-list', false)}}"></use>
+                    </svg>
+                </div>
+                <div class="mapViewTabContainer viewTabContainer" ng-click="vm.activateViewTab('mapView')" tooltips tooltip-title="{{'JOBS_TABS.MAP_VIEW' | translate}}" tooltip-side="bottom" tooltip-speed="fast" tooltip-class="viewTabTooltipContainer">
+                    <svg class="icon icon-route-map">
+                        <use xlink:href="{{::iconPath('icon-route-map', false)}}"></use>
+                    </svg>
+                </div>
+                <div class="autoScheduleViewTabContainer viewTabContainer currentlySelected" ng-click="vm.activateViewTab('autoScheduleView')" tooltips tooltip-title="{{'JOBS_TABS.OPTIMISE_JOBS_VIEW' | translate}}" tooltip-side="bottom" tooltip-speed="fast" tooltip-class="viewTabTooltipContainer">
+                    <svg class="icon icon-optimize">
+                        <use xlink:href="{{::iconPath('icon-optimize', false)}}"></use>
+                    </svg>
+                </div>
+            </div>
+            <div class="flexAcross viewTabsContainer" ng-if="vm.permission.isNewJobAvailable">
+                <button class="btn btnPrimary" ng-click="vm.newXXX(btn)">
+                    <svg class="icon icon-circle-with-plus"> <use xlink:href="{{::iconPath('icon-circle-with-plus', false)}}"/> </svg>
+                     {{'JOB_FORM.NEW_JOB' | translate}}
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <h2 class="contentHeader activeJobsListViewHeader">{{:: 'OPTIMIZE_JOBS.OPTIMISE_JOBS_LABEL' | translate}}</h2>
+
+    <div class="listViewContainer" ng-show="vm.misc.isViewTabActive.autoScheduleView">
+        <div class="flexAcross listViewStatusTabsContainer">
+            <span class="listViewStatusTabContainer" ng-click="vm.displayTab('autoscheduleView')" ng-class="{'active':vm.misc.isListViewActive.autoscheduleView}">            {{'OPTIMIZE_JOBS.OPTIMIZE_JOBS_TAB_LABEL' | translate | uppercase}}</span>
+
+            <span class="listViewStatusTabContainer" ng-click="vm.displayTab('autoscheduleHistoryView')" ng-class="{'active':vm.misc.isListViewActive.autoscheduleHistoryView}">{{'OPTIMIZE_JOBS.HISTORY_TAB_LABEL' | translate | uppercase}}</span>
+        </div>
+
+        <!--Autoschedule history view section-->
+        <div class="flexAcross optimiseJobHistory" ng-if="vm.misc.isListViewActive.autoscheduleHistoryView">
+            <section class="optimiseJobHistoryColumn">
+                <strong class="uppercase optimiseJobHistoryColumnHeader">{{:: 'OPTIMIZE_JOBS.PROCESSING_JOBS_LABEL' | translate}}</strong>
+
+                <div class="listViewJobsContainer">
+                    <div class="flexAcross listViewJobsHeaderContainer">
+                        <strong class="listViewJobHeader requestId">{{'OPTIMIZE_JOBS.HEADERS.REQ_ID' | translate}}</strong>
+                        <strong class="listViewJobHeader jobsIdList">{{'OPTIMIZE_JOBS.HEADERS.LIST_OF_JOBS' | translate}}</strong>
+                        <strong class="listViewJobHeader jobStatus">{{'OPTIMIZE_JOBS.HEADERS.STATUS' | translate}}</strong>
+                    </div>
+
+                    <div class="listViewJobsMainContainer optimiseJobHistoryList scrollbar-inner" ng-nicescroll>
+                        <div class="jobAccordionContainer">
+                            <div class="accordionElementContainer" ng-repeat="processingJobsByDate in vm.optimiseJobHistory.processing |orderBy:'-key'">
+                                <div class="flexAcross accordionTitle" ng-click="vm.fetchJobListForOptimiseHistory(processingJobsByDate.accordionKey, 'processing')">
+                                    <h4 class="accordionTitleHeader">{{'MISC.DATE' | translate}} : {{processingJobsByDate.actualDate}}</h4>
+                                    <div>
+                                        <span class="badge badgePrimary">{{processingJobsByDate.count}}</span>
+                                        <svg class="cancel-job icon icon-arrow" ng-class="{'rotate180':vm.misc.accordion==processingJobsByDate.accordionKey}">
+                                            <use xlink:href="{{::iconPath('icon-arrow', false)}}"></use>
+                                        </svg>
+                                    </div>
+                                </div>
+                                <div class="accordionContent" ng-show="vm.misc.accordion == processingJobsByDate.accordionKey">
+                                    <div ng-repeat="data in processingJobsByDate.data| orderBy:'id'" class="flexAcross jobRowContainer" ng-class="{'highlight': $odd}">
+                                        <div class="requestId">{{data.id}}</div>
+                                        <div class="jobsIdList">
+                                            <span class="jobId" ng-repeat="job in data.jobIds| orderBy track by job" ng-click="vm.gotoJobDetails(job)">#{{job}} </span>
+                                        </div>
+                                        <div class="jobStatus">{{data.status | uppercase}}</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="optimiseJobHistoryColumn dateFilterContainer" id="processedJobsContainer">
+                <strong class="uppercase optimiseJobHistoryColumnHeader">{{:: 'OPTIMIZE_JOBS.PROCESSED_JOBS_LABEL' | translate}}</strong>
+
+                <form class="flexAcross required daterangePicker processedForOptimiseJobsDateRange">
+                    <strong class="dateRangeLabel dateRangeContainerItem">{{:: 'OPTIMIZE_JOBS.FROM_LABEL' | translate}}</strong>
+
+                    <div class="fromDateInputContainer dateRangeContainerItem">
+                        <datepicker date-format="yyyy-MM-dd" ng-class="{'requiredField': !vm.isFromDateFormatValid}">
+                            <input type="text" ng-model="vm.fromDate" placeholder="YYYY-MM-DD" ng-change="vm.resetToDate()" tabindex="1">
+                            <svg class="icon icon-alert requiredAlert">
+                                <use xlink:href="{{::iconPath('icon-alert', false)}}"/>
+                            </svg>
+                            <p class="requiredErrorMessage" ng-if="!vm.isFromDateFormatValid">{{'OPTIMIZE_JOBS.INVALID_DATE_FORMAT' | translate}}</p>
+                        </datepicker>
+                    </div>
+
+                    <div class="dateRangeLabel dateRangeContainerItem">{{:: 'OPTIMIZE_JOBS.TO_LABEL' | translate}}</div>
+
+                    <div class="toDateInputContainer dateRangeContainerItem">
+                        <datepicker date-format="yyyy-MM-dd" date-set-hidden="true" date-set="{{vm.defaultDatepickerMonth}}" date-min-limit="{{vm.toMinDateLimit}}" ng-class="{'requiredField': !vm.isToDatePresent || !vm.isDateRangeValid || !vm.isToDateFormatValid || !vm.isDateDiffPositive || !vm.isValidDateSelected}">
+                            <input type="text" ng-model="vm.toDate" placeholder="YYYY-MM-DD" tabindex="2">
+                            <svg class="icon icon-alert requiredAlert">
+                                <use xlink:href="{{::iconPath('icon-alert', false)}}"/>
+                            </svg>
+                            <p class="requiredErrorMessage" ng-if="!vm.isToDatePresent">{{'NOTIFICATIONS.INFORMATION_REQUIRED' | translate}}</p>
+                            <p class="requiredErrorMessage" ng-if="vm.isToDatePresent && !vm.isDateRangeValid && vm.isValidDateSelected">{{'OPTIMIZE_JOBS.INVALID_DATE_RANGE' | translate}}{{vm.requiredDiffDateRange}}</p>
+                            <p class="requiredErrorMessage" ng-if="vm.isToDatePresent && !vm.isDateDiffPositive">{{'NOTIFICATIONS.END_DATE_CANT_BE_EARLIER_THAN_START_DATE' | translate}}</p>
+                            <p class="requiredErrorMessage" ng-if="vm.isToDatePresent && !vm.isToDateFormatValid">{{'OPTIMIZE_JOBS.INVALID_DATE_FORMAT' | translate}}</p>
+                            <p class="requiredErrorMessage" ng-if="vm.isToDatePresent && !vm.isValidDateSelected && vm.isToDateFormatValid">{{'OPTIMIZE_JOBS.PAST_DATE_SELECTION_MSG' | translate}}</p>
+                        </datepicker>
+                    </div>
+
+                    <button class="btn btnPrimary clickable dateRangeContainerItem" ng-class="{'btnDisabled': vm.isFilterBtnDisabled}" ng-click="vm.fetchAutoscheduleHistoryCounts('solved,failed', true)" ng-disabled="vm.isFilterBtnDisabled" tabindex="3">
+                    {{::'OPTIMIZE_JOBS.GET_FILTERED_RESOURCES_BUTTON' | translate}}
+                    </button>
+                </form>
+
+                <div class="listViewJobsContainer processedJob" ng-if="vm.optimiseHistorySectionBlock.solved">
+                    <h5 class="processedJobHeader">{{:: 'OPTIMIZE_JOBS.ASSIGNED_JOBS_LABEL' | translate}}</h5>
+
+                    <div class="flexAcross listViewJobsHeaderContainer">
+                        <strong class="listViewJobHeader requestId">{{'OPTIMIZE_JOBS.HEADERS.REQ_ID' | translate}}</strong>
+                        <strong class="listViewJobHeader jobsIdList">{{'OPTIMIZE_JOBS.HEADERS.LIST_OF_JOBS' | translate}}</strong>
+                        <strong class="listViewJobHeader jobStatus">{{'OPTIMIZE_JOBS.HEADERS.STATUS' | translate}}</strong>
+                        <strong class="listViewJobHeader statusReason">{{'OPTIMIZE_JOBS.HEADERS.REASON' | translate}}</strong>
+                    </div>
+
+                    <div class="listViewJobsMainContainer processedJobList scrollbar-inner" ng-nicescroll>
+                        <div class="jobAccordionContainer">
+                            <div class="accordionElementContainer" ng-repeat="processingJobsByDate in vm.optimiseJobHistory.solved |orderBy:'-key'">
+                                <div class="flexAcross accordionTitle" ng-click="vm.fetchJobListForProcessedHistory(processingJobsByDate.accordionKey, 'solved', 'assigned')">
+                                    <h4 class="accordionTitleHeader">{{'MISC.DATE' | translate}} : {{processingJobsByDate.actualDate}}</h4>
+                                    <div>
+                                        <span class="badge badgePrimary">{{processingJobsByDate.count}}</span>
+                                        <svg class="cancel-job icon icon-arrow" ng-class="{'rotate180':vm.misc.accordion==processingJobsByDate.accordionKey}">
+                                            <use xlink:href="{{::iconPath('icon-arrow', false)}}"></use>
+                                        </svg>
+                                    </div>
+                                </div>
+                                <div class="accordionContent" ng-show="vm.misc.accordion == processingJobsByDate.accordionKey">
+                                    <div ng-repeat="data in processingJobsByDate.data | orderBy:'id'" class="flexAcross jobRowContainer" ng-class="{'highlight': $odd}">
+                                        <div class="requestId">{{data.id}}</div>
+                                        <div class="jobsIdList">
+                                            <span class="jobId" ng-repeat="job in data.assignedJobIds | orderBy track by job" ng-click="vm.gotoJobDetails(job)">#{{job}} </span>
+                                        </div>
+                                        <div class="jobStatus">{{data.status | uppercase}}</div>
+                                        <div class="statusReason"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="listViewJobsContainer processedJob" ng-if="vm.optimiseHistorySectionBlock.failed">
+                    <h5 class="processedJobHeader">{{:: 'OPTIMIZE_JOBS.UNASSIGNED_JOBS_LABEL' | translate}}</h5>
+
+                    <div class="flexAcross listViewJobsHeaderContainer">
+                        <strong class="listViewJobHeader requestId">{{'OPTIMIZE_JOBS.HEADERS.REQ_ID' | translate}}</strong>
+                        <strong class="listViewJobHeader jobsIdList">{{'OPTIMIZE_JOBS.HEADERS.LIST_OF_JOBS' | translate}}</strong>
+                        <strong class="listViewJobHeader jobStatus">{{'OPTIMIZE_JOBS.HEADERS.STATUS' | translate}}</strong>
+                        <strong class="listViewJobHeader statusReason">{{'OPTIMIZE_JOBS.HEADERS.REASON' | translate}}</strong>
+                    </div>
+
+                    <div class="listViewJobsMainContainer processedJobList scrollbar-inner" ng-nicescroll>
+                        <div class="jobAccordionContainer">
+                            <div class="accordionElementContainer" ng-repeat="processingJobsByDate in vm.optimiseJobHistory.failed |orderBy:'-key'">
+                                <div class="flexAcross accordionTitle" ng-click="vm.fetchJobListForProcessedHistory(processingJobsByDate.accordionKey, 'failed', 'unassigned')">
+                                    <h4 class="accordionTitleHeader">{{'MISC.DATE' | translate}} : {{processingJobsByDate.actualDate}}</h4>
+                                    <div>
+                                        <span class="badge badgePrimary">{{processingJobsByDate.count}}</span>
+                                        <svg class="cancel-job icon icon-arrow" ng-class="{'rotate180':vm.misc.accordion==processingJobsByDate.accordionKey}">
+                                            <use xlink:href="{{::iconPath('icon-arrow', false)}}"></use>
+                                        </svg>
+                                    </div>
+                                </div>
+                                <div class="accordionContent" ng-show="vm.misc.accordion == processingJobsByDate.accordionKey">
+                                    <div ng-repeat="data in processingJobsByDate.data| orderBy:'id'" class="flexAcross jobRowContainer" ng-class="{'highlight': $odd}">
+                                        <div class="requestId">{{data.id}}</div>
+                                        <div class="jobsIdList">
+                                            <span class="jobId" ng-repeat="job in data.unassignedJobIds| orderBy track by job" ng-click="vm.gotoJobDetails(job)">#{{job}} </span>
+                                        </div>
+                                        <div class="jobStatus">{{data.status | uppercase}}</div>
+                                        <div class="statusReason">
+                                            <div class="loadMoreNotificationsContainer" ng-show="vm.loadReasonsForReq[data.id].isLoading">
+                                                <svg class="icon icon-refresh-two-arrows loadingIcon" ng-class="{'isLoading': vm.loadReasonsForReq[data.id].isLoading}">
+                                                    <use xlink:href="{{::iconPath('icon-refresh-two-arrows', false)}}"></use>
+                                                </svg>
+                                            </div>
+                                            <div class="flexAcross clickable fetchFailedReasons" ng-click="vm.fetchReason(data.id, data.jobIds, $event)" ng-show="!vm.loadReasonsForReq[data.id].isLoading" title="{{'OPTIMIZE_JOBS.FETCH_REASON_LABEL' | translate}}">
+                                                <svg class="cancel-job icon icon-circle-with-i">
+                                                    <use xlink:href="{{::iconPath('icon-circle-with-i', false)}}"></use>
+                                                </svg>
+
+                                                <div id="jobReasonSection" class="resonListWrapper" ng-show="!!vm.reason[data.id]">
+                                                    <ul class="resonList">
+                                                        <li class="resonListItem" ng-repeat="reason in vm.reason[data.id] track by reason.jobId">#{{reason.jobId}} - {{reason.reason}}</li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!--Autoschedule view section-->
+        <div class="flexDown daterangeResourceFilterContainer" ng-if="vm.isResourceSelectionViewActive && vm.misc.isListViewActive.autoscheduleView">
+            <div class="flexAcross dateFilterContainer required">
+                <form class="flexAcross daterangePicker">
+                    <div class="dateRangeLabel dateRangeContainerItem">{{:: 'OPTIMIZE_JOBS.FROM_LABEL' | translate}}</div>
+                    <div class="fromDateInputContainer dateRangeContainerItem">
+                        <datepicker date-format="yyyy-MM-dd" date-set="{{vm.defaultDatepickerMonth}}" date-set-hidden="true" date-min-limit="{{vm.fromMinDateLimit}}" date-max-limit="{{vm.fromMaxDateLimit}}" ng-class="{'requiredField': !vm.isFromDateFormatValid}">
+                            <input type="text" ng-model="vm.fromDate" placeholder="YYYY-MM-DD" ng-change="vm.resetToDate()" tabindex="1">
+                            <svg class="icon icon-alert requiredAlert">
+                                <use xlink:href="{{::iconPath('icon-alert', false)}}"/>
+                            </svg>
+                            <p class="requiredErrorMessage" ng-if="!vm.isFromDateFormatValid">{{'OPTIMIZE_JOBS.INVALID_DATE_FORMAT' | translate}}</p>
+                        </datepicker>
+                    </div>
+                    <div class="dateRangeLabel dateRangeContainerItem">{{:: 'OPTIMIZE_JOBS.TO_LABEL' | translate}}</div>
+                    <div class="toDateInputContainer dateRangeContainerItem">
+                        <datepicker date-format="yyyy-MM-dd" date-set="{{vm.defaultDatepickerMonth}}" date-set-hidden="true" date-min-limit="{{vm.toMinDateLimit}}" date-max-limit="{{vm.toMaxDateLimit}}" ng-class="{'requiredField': !vm.isDateRangeValid || !vm.isToDateFormatValid || !vm.isDateDiffPositive || !vm.isValidDateSelected || !vm.isToDatePresent}">
+                            <input type="text" ng-model="vm.toDate" placeholder="YYYY-MM-DD" tabindex="2">
+                            <svg class="icon icon-alert requiredAlert">
+                                <use xlink:href="{{::iconPath('icon-alert', false)}}"/>
+                            </svg>
+                            <p class="requiredErrorMessage" ng-if="!vm.isToDatePresent">{{'NOTIFICATIONS.INFORMATION_REQUIRED' | translate}}</p>
+                            <p class="requiredErrorMessage" ng-if="vm.isToDatePresent && !vm.isDateRangeValid && vm.isValidDateSelected">{{'OPTIMIZE_JOBS.INVALID_DATE_RANGE' | translate}}{{vm.requiredDiffDateRange}}</p>
+                            <p class="requiredErrorMessage" ng-if="vm.isToDatePresent && !vm.isDateDiffPositive">{{'NOTIFICATIONS.END_DATE_CANT_BE_EARLIER_THAN_START_DATE' | translate}}</p>
+                            <p class="requiredErrorMessage" ng-if="vm.isToDatePresent && !vm.isToDateFormatValid">{{'OPTIMIZE_JOBS.INVALID_DATE_FORMAT' | translate}}</p>
+                            <p class="requiredErrorMessage" ng-if="vm.isToDatePresent && !vm.isValidDateSelected && vm.isToDateFormatValid">{{'OPTIMIZE_JOBS.PAST_DATE_SELECTION_MSG' | translate}}</p>
+                        </datepicker>
+                    </div>
+                    <button class="btn btnPrimary clickable dateRangeContainerItem" ng-class="{'btnDisabled': vm.isFilterBtnDisabled}" ng-click="vm.populateResourcesList()" ng-disabled="vm.isFilterBtnDisabled" tabindex="3">
+                        {{::'OPTIMIZE_JOBS.GET_FILTERED_RESOURCES_BUTTON' | translate}}
+                    </button>
+                </form>
+
+                <div class="textLink clickable optimizeJobsNextPrevBtn" ng-click="vm.isNextSelectJobsButtonDisabled || vm.goToAutoscheduleView()" ng-class="{'disabled' :vm.isNextSelectJobsButtonDisabled}">
+                    <strong class="textLbl">{{::'OPTIMIZE_JOBS.NEXT_LABEL' | translate}}</strong>
+                    <span class="helperTextLbl">
+                    {{::'OPTIMIZE_JOBS.SELECT_JOBS_LABEL' | translate}}
+                </span>
+                    <svg class="icon icon-add rotate270degRight">
+                    <use xlink:href="{{::iconPath('icon-arrow', false)}}"/>
+                </svg>
+                </div>
+            </div>
+            <div class="dateRangeFilterResult" ng-if="vm.resourceList.length != 0">
+                <div class="flexAcross dateRangeFilterResultHeader">
+                    <label class="dateRangeFilterResultResource">
+                        <input type="checkbox" ng-checked="vm.allPairResourcesChecked" ng-click="vm.selectAllPairResources()"/> <strong>Resources</strong>
+                    </label>
+                    <div class="flexAcross dateRangeFilterResultSchedule">
+                        <div class="dateRangeFilterResultColumn" ng-repeat="dateColumn in vm.resourceTableColumnList">
+                            <span>{{dateColumn}}</span>
+                            <div class="flexAcross dateRangeFilterResultScheduleSlot">
+                                <span ng-repeat="slot in vm.slotsNumberPerDay track by $index">&nbsp;</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dateRangeFilterResultListContainer scrollbar-inner" ng-nicescroll>
+                    <div class="flexAcross dateRangeFilterResultList" ng-repeat="resource in vm.resourceList | orderBy: 'fieldOperator.name' track by $index">
+                        <div class="flexAcross dateRangeFilterResultResource" ng-click="vm.togglePairResourceSelection(resource)">
+                            <div class="inputCheckbox">
+                                <input type="checkbox" ng-checked="resource.isChecked"/>
+                            </div>
+                            <div class="resourceNames flexDown">
+                                <div><svg class="icon icon-user"><use xlink:href="{{::iconPath('icon-user', false)}}"/></svg> {{resource.fieldOperator.name}} </div>
+                                <div><svg class="icon icon-truck"><use xlink:href="{{::iconPath('icon-truck', false)}}"/></svg> {{resource.mev.name}} </div>
+                            </div>
+                        </div>
+                        <div class="flexAcross dateRangeFilterResultSchedule">
+                            <div class="dateRangeFilterResultColumn" ng-repeat="dateColumn in vm.resourceTableColumnList">
+                                <div class="resourceWorkingHours" ng-style="resource[dateColumn].workingHoursStyle"></div>
+                                <div class="flexAcross resourceWorkingTime" ng-show="!!resource[dateColumn].workingHours.starTime && !!resource[dateColumn].workingHours.starTime">
+                                    <span>{{resource[dateColumn].workingHours.starTime}}</span>
+                                    <span>{{resource[dateColumn].workingHours.endTime}}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="noPairAvailableMessage" ng-if="vm.noPairsAvailable != ''">
+                <svg class="icon icon-alert">
+                    <use xlink:href="{{::iconPath('icon-alert', false)}}"></use>
+                </svg> 
+                {{vm.noPairsAvailable| translate}}
+            </div>
+        </div>
+
+        <div class="flexAcross alignMiddle flexStretch" ng-if="vm.isJobSelectionViewActive && vm.misc.isListViewActive.autoscheduleView">
+            <div class="clickable textLink optimizeJobsNextPrevBtn" ng-click="vm.goToResourceView()">
+                <svg class="icon icon-add rotate90degRight">
+                <use xlink:href="{{::iconPath('icon-arrow', false)}}"/>
+            </svg>
+                <strong class="textLbl">
+                {{'OPTIMIZE_JOBS.PREV_LABEL' | translate}} : 
+            </strong>
+                <span class="helperTextLbl">{{'OPTIMIZE_JOBS.CHOOSE_DATE_RESOURCE_LABEL' | translate}}</span>
+            </div>
+
+            <button class="btn-positive btn btnPrimary" ng-click="vm.autoscheduleJobs()" ng-disabled="!vm.isJobsPresent" ng-class="{'btnDisabled':!vm.isJobsPresent}" ng-if="vm.permission.optimise">
+            <svg class="icon icon-optimize"> <use xlink:href="{{::iconPath('icon-optimize', false)}}"></use> </svg>
+             {{::'OPTIMIZE_JOBS.AUTO_SCHEDULE_BTN_LABEL' | translate}}
+        </button>
+        </div>
+
+        <div class="listViewContainer flexDown" ng-if="vm.isJobSelectionViewActive && vm.misc.isListViewActive.autoscheduleView">
+            <div class="flexAcross listViewContainerActionBar" ng-class="{'disabledAction' : !vm.isActionAllowed}">
+                <div class="actionBarBtn priorityMenu" ng-click="!vm.isActionAllowed || vm.showPriorityMenu()" ng-class="{'active':vm.menuOpened}">
+                    <svg class="icon icon-priority">
+                    <use xlink:href="{{::iconPath('icon-priority', false)}}"></use>
+                </svg>
+                    <span>{{:: 'OPTIMIZE_JOBS.CHANGE_PRIORITY_LABEL' | translate}}</span>
+                    <svg class="icon icon-arrow" ng-class="{'rotate180':vm.misc.isPriorityMenuOpen}">
+                    <use xlink:href="{{::iconPath('icon-arrow', false)}}"></use>
+                </svg>
+
+                    <div class="actionBarBtnDropdown" ng-if="vm.misc.isPriorityMenuOpen">
+                        <div class="actionBarBtnDropdownItem" ng-click="vm.changePriorities('HIGH')">{{:: 'OPTIMIZE_JOBS.PRIORITY_HIGH_LABEL' | translate}}</div>
+                        <div class="actionBarBtnDropdownItem" ng-click="vm.changePriorities('MEDIUM')">{{:: 'OPTIMIZE_JOBS.PRIORITY_MEDIUM_LABEL' | translate}}</div>
+                        <div class="actionBarBtnDropdownItem" ng-click="vm.changePriorities('LOW')">{{:: 'OPTIMIZE_JOBS.PRIORITY_LOW_LABEL' | translate}}</div>
+                    </div>
+                </div>
+
+                <div class="actionBarBtn" ng-click="!vm.isActionAllowed || vm.unlockJobs()">
+                    <svg class="icon icon-unlock">
+                    <use xlink:href="{{::iconPath('icon-unlock', false)}}"></use>
+                </svg>
+                    <span>{{:: 'OPTIMIZE_JOBS.UNLOCK_LABEL' | translate}}</span>
+                </div>
+
+                <div class="actionBarBtn" ng-click="!vm.isActionAllowed || vm.lockJobs()">
+                    <svg class="icon icon-lock">
+                    <use xlink:href="{{::iconPath('icon-lock', false)}}"></use>
+                </svg>
+                    <span>{{:: 'OPTIMIZE_JOBS.LOCK_LABEL' | translate}}</span>
+                </div>
+
+                <div class="actionBarBtn" ng-click="!vm.isActionAllowed || vm.cancelJobs()">
+                    <svg class="icon icon-cross">
+                    <use xlink:href="{{::iconPath('icon-cross', false)}}"></use>
+                </svg>
+                    <span>{{:: 'OPTIMIZE_JOBS.CANCEL_LABEL' | translate}}</span>
+                </div>
+            </div>
+            <div class="flexDown listViewJobsContainer schedulerTable">
+                <div class="flexAcross listViewJobsHeaderContainer">
+                    <div class="checkList"></div>
+                    <!--JOB_ID-->
+                    <div class="jobId listViewJobHeader" ng-class="{'searchOpen':vm.misc.searchCol.jobId.isSearchOpen}">
+                        <div class="nonSearchColContainer" ng-hide="vm.misc.searchCol.jobId.isSearchOpen">
+                            <svg class="icon icon-magnifying-glass" ng-click="vm.openSearchCol('jobId')">
+                            <use xlink:href="{{::iconPath('icon-magnifying-glass', false)}}"></use>
+                        </svg>
+                            <span ng-click="vm.sortJobsByCol('jobId')">{{'OPTIMIZE_JOBS.HEADERS.JOB_ID' | translate}}</span>
+                            <svg class="icon icon-fill-arrow clickable" ng-class="{'currentSortCol':vm.misc.sortCol.colName=='jobId', 'sortDesc':vm.misc.sortCol.order}" ng-click="vm.sortJobsByCol('jobId')">
+                            <use xlink:href="{{::iconPath('icon-fill-arrow', false)}}"></use>
+                        </svg>
+                        </div>
+                        <input ng-model="vm.misc.searchCol.jobId.searchTerm" ng-model-options="{ debounce: 300 }" ng-show="vm.misc.searchCol.jobId.isSearchOpen" ng-blur="vm.closeSearchCol('jobId')" focus-on="vm.misc.searchCol.jobId.isSearchOpen">
+                    </div>
+                    <!--JOB_STATUS-->
+                    <div class="status listViewJobHeader">
+                        <span ng-click="vm.sortJobsByCol('status')">{{'OPTIMIZE_JOBS.HEADERS.JOB_STATUS' | translate}}</span>
+                        <svg class="icon icon-fill-arrow clickable" ng-class="{'currentSortCol':vm.misc.sortCol.colName=='status', 'sortDesc':vm.misc.sortCol.order}" ng-click="vm.sortJobsByCol('status')">
+                        <use xlink:href="{{::iconPath('icon-fill-arrow', false)}}"></use>
+                    </svg>
+                    </div>
+                    <!--LOCK_STATE-->
+                    <div class="lockState listViewJobHeader">
+                        <span>{{'OPTIMIZE_JOBS.HEADERS.LOCK_STATE' | translate}}</span>
+                    </div>
+                    <!--PRIORITY-->
+                    <div class="priority listViewJobHeader">
+                        <span ng-click="vm.sortJobsByCol('priority')">{{'OPTIMIZE_JOBS.HEADERS.PRIORITY' | translate}}</span>
+                        <svg class="icon icon-fill-arrow clickable" ng-class="{'currentSortCol':vm.misc.sortCol.colName=='priority', 'sortDesc':vm.misc.sortCol.order}" ng-click="vm.sortJobsByCol('priority')">
+                        <use xlink:href="{{::iconPath('icon-fill-arrow', false)}}"></use>
+                    </svg>
+                    </div>
+                    <!--AUTO_SCHEDULED-->
+                    <div class="autoScheduledStatus listViewJobHeader">
+                        <span>{{'OPTIMIZE_JOBS.AUTO_SCHEDULED' | translate}}</span>
+                    </div>
+                    <!--LOCATION-->
+                    <div class="location listViewJobHeader" ng-class="{'searchOpen':vm.misc.searchCol.location.isSearchOpen}">
+                        <div class="nonSearchColContainer" ng-hide="vm.misc.searchCol.location.isSearchOpen">
+                            <svg class="icon icon-magnifying-glass" ng-click="vm.openSearchCol('location')">
+                            <use xlink:href="{{::iconPath('icon-magnifying-glass', false)}}"></use>
+                        </svg>
+                            <span ng-click="vm.sortJobsByCol('location')">{{'OPTIMIZE_JOBS.HEADERS.LOCATION' | translate}}</span>
+                            <svg class="icon icon-fill-arrow clickable" ng-class="{'currentSortCol':vm.misc.sortCol.colName=='location', 'sortDesc':vm.misc.sortCol.order}" ng-click="vm.sortJobsByCol('location')">
+                            <use xlink:href="{{::iconPath('icon-fill-arrow', false)}}"></use>
+                        </svg>
+                        </div>
+                        <input ng-model="vm.misc.searchCol.location.searchTerm"  ng-model-options="{ debounce: 300 }" ng-show=vm.misc.searchCol.location.isSearchOpen ng-blur="vm.closeSearchCol('location')" focus-on=vm.misc.searchCol.location.isSearchOpen>
+                    </div>
+                    <!--ZONE-->
+                    <div class="zone listViewJobHeader" ng-class="{'searchOpen':vm.misc.searchCol.zoneNames.isSearchOpen}">
+                        <div class="nonSearchColContainer" ng-hide="vm.misc.searchCol.zoneNames.isSearchOpen">
+                            <svg class="icon icon-magnifying-glass" ng-click="vm.openSearchCol('zoneNames')">
+                            <use xlink:href="{{::iconPath('icon-magnifying-glass', false)}}"></use>
+                        </svg>
+                            <span ng-click="vm.sortJobsByCol('zoneNames')">{{'OPTIMIZE_JOBS.HEADERS.ZONE' | translate}}</span>
+                            <svg class="icon icon-fill-arrow clickable" ng-class="{'currentSortCol':vm.misc.sortCol.colName=='zoneNames', 'sortDesc':vm.misc.sortCol.order}" ng-click="vm.sortJobsByCol('zoneNames')">
+                            <use xlink:href="{{::iconPath('icon-fill-arrow', false)}}"></use>
+                        </svg>
+                        </div>
+                        <input ng-model="vm.misc.searchCol.zoneNames.searchTerm" ng-model-options="{ debounce: 300 }" ng-show=vm.misc.searchCol.zoneNames.isSearchOpen ng-blur="vm.closeSearchCol('zoneNames')" focus-on=vm.misc.searchCol.zoneNames.isSearchOpen>
+                    </div>
+                    <!--ENFORCEMENT_PERIOD-->
+                    <div class="enforcementPeriod listViewJobHeader">
+                        <span>{{'OPTIMIZE_JOBS.HEADERS.ENFORCEMENT_PERIOD' | translate}}</span>
+                    </div>
+                    <!--SCHEDULED_TIME-->
+                    <div class="scheduleTime listViewJobHeader">
+                        <div class="nonSearchColContainer">
+                            <span ng-click="vm.sortJobsByCol('schedule_time')">{{'OPTIMIZE_JOBS.HEADERS.SCHEDULED_TIME' | translate}}</span>
+                            <svg class="icon icon-fill-arrow  clickable" ng-class="{'currentSortCol':vm.misc.sortCol.colName=='schedule_time', 'sortDesc':vm.misc.sortCol.order}" ng-click="vm.sortJobsByCol('schedule_time')">
+                            <use xlink:href="{{::iconPath('icon-fill-arrow', false)}}"></use>
+                        </svg>
+                        </div>
+                        <input ng-model="vm.misc.searchCol.scheduleTime.searchTerm" ng-show=vm.misc.searchCol.scheduleTime.isSearchOpen ng-blur="vm.closeSearchCol('scheduleTime')" focus-on=vm.misc.searchCol.scheduleTime.isSearchOpen>
+                    </div>
+                    <!--PAIR-->
+                    <div class="pair listViewJobHeader">
+                        <div class="nonSearchColContainer">
+                            <span ng-click="vm.sortJobsByCol('pair')">{{'OPTIMIZE_JOBS.HEADERS.PAIR' | translate}}</span>
+                            <svg class="icon icon-fill-arrow  clickable" ng-class="{'currentSortCol':vm.misc.sortCol.colName=='pair', 'sortDesc':vm.misc.sortCol.order}" ng-click="vm.sortJobsByCol('pair')">
+                            <use xlink:href="{{::iconPath('icon-fill-arrow', false)}}"></use>
+                        </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="listViewJobsMainContainer scrollbar-inner" ng-nicescroll>
+                    <div class="noJobsAvailableMessage" ng-if="vm.noJobsAvailable != ''">
+                        <svg class="icon icon-alert">
+                            <use xlink:href="{{::iconPath('icon-alert', false)}}"></use>
+                        </svg> {{vm.noJobsAvailable| translate}}
+                    </div>
+                   
+                    <div class="jobAccordionContainer">
+                        <div class="accordionElementContainer" ng-repeat="jobsByDate in vm.jobs |orderBy:'key' track by jobsByDate.key">
+                            <div class="flexAcross accordionTitle" ng-click="vm.toggleDateAccordion(jobsByDate.key)">
+                                <div class="flexAcross accordionTitleWithCheckbox">
+                                    <div class="checkList">
+                                        <input type="checkbox" ng-click="vm.selectAllJobsByDate(jobsByDate.key);$event.stopPropagation();" ng-model="vm.isAllJobsSelected[jobsByDate.key]">
+                                    </div>
+                                    <h4 class="accordionTitleHeader">{{'MISC.DATE' | translate}} : {{(jobsByDate.key*1000) | date: 'MMM d, yyyy'}}</h4>
+                                </div>
+
+                                <div>
+                                    <span class="badge badgePrimary">{{jobsByDate.count}}</span>
+                                    <svg class="cancel-job icon icon-arrow" ng-class="{'rotate180':vm.misc.accordion==jobsByDate.key}">
+                                    <use xlink:href="{{::iconPath('icon-arrow', false)}}"></use>
+                                </svg>
+                                </div>
+                            </div>
+                            <div class="accordionContent" ng-show="vm.misc.accordion == jobsByDate.key">
+                                <div class="flexAcross jobRowContainer" ng-repeat="job in jobsByDate.data |
+                            filter:{
+                            jobId:vm.misc.searchCol.jobId.searchTerm, location:vm.misc.searchCol.location.searchTerm, zoneNames:vm.misc.searchCol.zoneNames.searchTerm
+                            } | 
+                            orderBy:vm.misc.sortCol.colName:vm.misc.sortCol.order track by job.jobId" ng-class="{'highlight': $odd}" ng-click="vm.optionToggled(jobsByDate.key, job, true)">
+                                    <div class="checkList">
+                                        <input type="checkbox" ng-model="job.isSelected" ng-click="vm.optionToggled(jobsByDate.key, job, false);$event.stopPropagation();">
+                                    </div>
+                                    <div class="jobId listViewJobCell" ng-click="vm.goToPage('job',job.jobId)">{{job.jobId}}</div>
+                                    <div class="status listViewJobCell" title="{{job.status}}">{{job.status}}</div>
+                                    <div class="lockState listViewJobCell">
+                                        <svg class="icon icon-unlock" ng-if="job.lock == false && job.status.toLowerCase() != 'unassigned'&& job.status.toLowerCase() != 'cancelled'"><use xlink:href="{{::iconPath('icon-unlock', false)}}"></use></svg>
+                                        <svg class="icon icon-lock" ng-if="job.lock == true && job.status.toLowerCase() != 'unassigned'&& job.status.toLowerCase() != 'cancelled'"><use xlink:href="{{::iconPath('icon-lock', false)}}"></use></svg>
+                                    </div>
+                                    <div class="priority listViewJobCell">{{job.priority}}</div>
+                                    <div class="autoScheduledStatus listViewJobCell">
+                                        {{job.autoscheduled}}
+                                    </div>
+                                    <div class="location listViewJobCell" title="{{job.location}}">{{job.location | uppercase}}</div>
+                                    <div class="zone listViewJobCell" title="{{job.zoneNames}}">{{job.zoneNames | uppercase}}</div>
+                                    <div class="enforcementPeriod listViewJobCell" title="{{job.enforcementDateTime}}">{{job.enforcementDateTime}}</div>
+                                    <div class="scheduleTime listViewJobCell" title="{{job.scheduledTime|date:'HH:mm'}}">{{job.scheduledTime|date:'HH:mm'}}</div>
+                                    <div class="pair listViewJobCell" title="{{job.pairLabel}}">{{job.pairName}}</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,28 @@
+<div class="dialogContainer successDialogContainer">
+	<div class="iconContainerCrossIcon" title="{{'MISC.CLOSE' | translate}}">
+		<svg width="2em" height="2em" class="icon icon-cross" ng-click="close()">
+            <use xlink:href="{{::iconPath('icon-cross', false)}}"></use>
+        </svg>
+	</div>
+
+    <section class="innerContainer">
+      	<div class="alighCenter iconContainer">
+        	<svg class="icon big orange icon-circle-with-i">
+    	        <use xlink:href="{{::iconPath('icon-circle-with-i', false)}}"></use>
+    	    </svg>
+        </div>
+
+        <p class="dialogMsgContainer" ng-repeat="msg in obj.msgList">{{msg}}</p>
+
+        <hr class="shortHorizontalLine">
+
+        <section class="alighCenter modalBtnGroup">
+        	<div class="flexAcross btn btnPrimary dialogBtn yesBtn" ng-repeat="item in obj.btnList" ng-click="item.fn()" tabindex="40" focus-on="1" tabindex-action>
+            	<svg class="icon {{'icon-'+item.icon}}">
+    		        <use xlink:href="" ng-attr-xlink:href="{{::iconPath(item.icon, true)}}"></use>
+    		    </svg>
+                 {{item.label}}
+            </div>
+        </section>
+    </section>
+</div>

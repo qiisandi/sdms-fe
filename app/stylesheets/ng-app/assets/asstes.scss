@@ -1,0 +1,141 @@
+@use "../../globals/animations";
+@use "../../globals/colours";
+@use "../../globals/icons";
+@use "../../globals/niceScroll";
+@use "../../globals/typography";
+
+.assetDetailContainer {
+    height: calc(100vh - 4rem);
+
+    .assetsDetailLeftPanel {
+        .newNoteField {
+            margin: 1rem 0;
+        }
+    }
+}
+
+.assetsDetailMainPanel {
+    background-color: colours.$mystic;
+    height: calc(100vh - 3.8rem);
+    width: calc(100% - 26rem);
+}
+
+.assetsJobListContainer {
+    height: calc(50vh - 3rem);
+    padding: 1rem 1rem 0;
+
+    .listViewContainer {
+        height: 100%;
+    }
+
+    .listViewJobsContainer {
+        height: calc(100% - 3rem);
+
+        .listViewJobsMainContainer {
+            height: 100%;
+        }
+    }
+}
+
+.assetsJobList {
+    .jobStatus, .jobPriority {
+        width: 6rem;
+    }
+
+    .jobId, .jobName {
+        width: 9rem;
+    }
+
+    .jobLocation, .assignedPair {
+        width: calc((100% - 54rem) / 2);
+    }
+
+    .jobEnforcementPeriod, .jobScheduledTime {
+        width: 12rem;
+    }
+}
+
+.assetsDetailMainPanel .jobAccordionContainer {
+    background-color: colours.$dim;
+    height: calc(100% - 4rem);
+    overflow: auto;
+}
+
+.maplViewTopBar {
+    justify-content: space-between;
+    flex-shrink: 0;
+
+    h4 {
+        font-size: 1.2em;
+        font-weight: bold;
+        margin-bottom: 0;
+        margin-top: 0.3em;
+        text-transform: uppercase;
+    }
+
+    button {
+        padding: 0.5em 1em;
+        margin-left: 1em;
+        
+        &:hover, &.displayActive {
+            background-color: #666;
+            position: relative;
+        }
+
+        &.displayActive::after {
+            border-color: #666 transparent transparent;
+            border-style: solid;
+            border-width: 0.5em 0.4em;
+            content: " ";
+            display: inline-block;
+            height: 0;
+            margin-left: -0.5em;
+            left: 50%;
+            position: absolute;
+            top: 100%;
+            width: 0;
+        }
+    }
+}
+
+.maplViewTopBarDropdown {
+    background-color: #fff;
+    height: 10em;
+    padding: 1em;
+    position: absolute;
+    right: 1em;
+    top: 2.8em;
+    width: 20em;
+    z-index: 999;
+    
+    .icon-cross {
+        stroke: colours.$gray;
+        position: absolute;
+        right: 0.5em;
+        top: 0.5em;
+        z-index: 9;
+    }
+}
+
+.assetsMapViewContainer {
+    height: calc(50vh - 3rem);
+    padding: 0 1rem;
+    position: relative;
+    margin: 1rem 0;
+    overflow: hidden;
+    width: 100%;
+
+    .maplViewTopBar {
+        margin-bottom: 0.5rem;
+    }
+
+    .routeProjection {
+        bottom: 3rem;
+    }
+}
+
+.liveView {
+    border: 0.1rem solid colours.$powder;
+    height: calc(100% - 2.85rem);
+    position: relative;
+}

@@ -1,0 +1,50 @@
+@use "../../globals/animations";
+@use "../../globals/colours";
+@use "../../globals/icons";
+@use "../../globals/niceScroll";
+@use "../../globals/typography";
+
+.ehtOnlineOfflineStatus {
+    background-color: colours.$whiteAlpha;
+    left: 1.3em;
+    position: absolute;
+    top: 1.3em;
+    width: 14em;
+    z-index: 1;
+
+    .ehtOnlineOfflineStatusTitle {
+        background-color: colours.$midnight;
+        color: colours.$white;
+        font-size: 1em;
+        font-weight: bold;
+        margin: 0;
+        padding: 0.3em 0;
+        text-align: center;
+        text-transform: uppercase;
+    }
+
+    .onlineStatusIcon, .offlineStatusIcon {
+        width: 0.7em;
+        height: 0.7em;
+        border-radius: 50%;
+        margin: 0 0.5em 0 0;
+    }
+
+    .onlineStatusIcon {
+        background-color: colours.$green;
+    }
+
+    .offlineStatusIcon {
+        background-color: colours.$gray;
+    }
+
+    .ehtOnlineOfflineStatusHeader {
+        align-items: center;
+        justify-content: center;
+    }
+
+    .lastDeviceActivity {
+        padding: 0.5em;
+        text-align: center;
+    }
+}

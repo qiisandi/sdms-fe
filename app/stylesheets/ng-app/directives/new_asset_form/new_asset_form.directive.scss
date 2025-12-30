@@ -1,0 +1,681 @@
+@use "../../../globals/animations";
+@use "../../../globals/colours";
+@use "../../../globals/icons";
+@use "../../../globals/niceScroll";
+@use "../../../globals/typography";
+
+.assetCreateContainer {
+    padding: 1rem;
+
+    .headerContainer {
+        text-transform: uppercase;
+        font-weight: bold;
+        padding: 0 0 0.5rem 0;
+        font-size: 2rem;
+    }
+
+    .formContainers {
+        .profilePicContainer {
+            background-color: colours.$white;
+            margin: 0 1rem 0 0;
+            padding: 1rem;
+            .uploadPicContainer {
+                text-align: center;
+                padding: 1rem 0;
+                & p {
+                    color: #D5D5D5;
+                    width: 100%;
+                }
+                .uploadPicBtn {
+                    height: 100%;
+                    padding: 0rem 3rem;
+                    border-radius: 3px;
+                    margin: 0 0.5rem;
+                    color: colours.$white;
+                    background-color: colours.$blue;
+                    border-color: colours.$blue;
+                    & i {
+                        margin: 1rem 0.5rem;
+                    }
+                    & p {
+                        color: colours.$white;
+                    }
+                }
+                .uploadPicBtnLbl {
+                    padding: 1rem;
+                    & p {
+                        margin: 0;
+                    }
+                }
+            }
+        }
+        .formContainer {
+            background-color: colours.$white;
+            margin: 0 1rem 0 0;
+            & input {
+                &.ng-invalid {
+                    &.ng-touched {
+                        border: solid 1px #FF0000;
+                        transition: box-shadow 0.3s, border 0.3s;
+                        &:focus {
+                            border: solid 1px #FF0000;
+                            box-shadow: 0 0 5px 1px #FF0000;
+                            outline: #FF0000 auto 5px;
+                        }
+                    }
+                }
+                &.ng-valid {
+                    &.ng-touched {
+                        border: solid 1px #00FF00;
+                        transition: box-shadow 0.3s, border 0.3s;
+                        &:focus {
+                            border: solid 1px #00FF00;
+                            box-shadow: 0 0 5px 1px #00FF00;
+                            outline: #00FF00 auto 5px;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    .newAssetFormContainer .allFormContainer {
+        .formContainer {
+            height: calc(100vh - 12rem);
+            overflow: auto;
+            width: 33.33%;
+        }
+
+        &.editFieldOperator {
+            .formContainer:nth-child(2) {
+                width: 66.66%;
+            }
+        }
+    }
+}
+
+.newAssetFormContainerWrapper {
+    height: calc(100vh - 7.5rem);
+    overflow: auto;
+}
+
+.newAssetFormContainer {
+
+    .allFormContainer {
+        margin: 0 -0.5rem;
+        justify-content: space-between;
+
+        /*.reduceWidth {
+            flex: 1 1 0;
+            max-width: 33.33%;
+        }
+
+        &.fieldOperatorInfoContainer .reduceWidth:nth-child(1) {
+            flex: 1 1 26rem;
+            max-width: 26rem;
+        }
+
+        &.fieldOperatorInfoContainer .reduceWidth:nth-child(2) {
+            flex: 1 1 24rem;
+        }
+
+        &.fieldOperatorInfoContainer .reduceWidth:nth-child(3) {
+            flex: 1 1 12rm;
+        }
+
+        .fullWidth {
+            -webkit-flex: 0 0 100%;
+            -ms-flex: 0 0 100%;
+            flex: 0 0 100%;
+            max-width: 100%;
+        }*/
+        .timePicker {
+            padding-bottom: 0.2rem;
+            width: 100%;
+        }
+        & input {
+            width: 100%;
+            margin-bottom: 0;
+        }
+        .removeIcon {
+            margin: 0 -2rem 0 0.5rem;
+
+            .icon {
+                fill: colours.$steel;
+                width: 1.5rem;
+                @extend .easeInOut;
+
+                &:hover {
+                    fill: colours.$red;
+                }
+            }
+        }
+        .alertIcon {
+            fill: colours.$red;
+            height: 1.5rem;
+            width: 1.5rem;
+        }
+        .newNoteField {
+            margin: 1rem 0;
+        }
+        .formContainer {
+            background-color: colours.$white;
+            margin: 0 0.5em;
+            padding: 1em 1em 0 1em;
+
+            .formItemContainer {
+                margin: 1em 0;
+                .locationSearchWrapper {
+                    .dropdownArea {
+                        top: 3.9rem;
+                    }
+                }
+                &.jobFormItemContainer {
+                    margin: 1rem 0.5rem 0;
+                    width: calc(20% - 1rem);
+
+                    .txtContainer {
+                        &.required {
+                            .formErrorMessage {
+                                bottom: auto;
+                                line-height: 0.9rem;
+                                top: 4rem;
+                            }
+                        }
+                    }
+
+                    .timeFieldsContainer {
+                        .formErrorMessage {
+                            line-height: 0.9rem;
+                        }
+                    }
+                }
+
+                &.newFormItemContainer {
+                    margin-left: calc(20% + 0.5rem);
+                }
+            }
+            .halfWidth {
+                width: 16rem;
+                margin: 0.5rem 2rem 0.5rem auto;
+                float: left;
+            }
+            .fullWidth {
+                width: 100%;
+                margin: 1rem 2rem 1rem auto;
+                float: left;
+            }
+            .timeSlot{
+                & input{
+                    width: 45%;
+                }
+            }
+            .pictureObjContainer {
+                position: relative;
+                @extend .easeInOut;
+
+                .pictureContainer {
+                    align-items: center;
+                    background-color: colours.$dim;
+                    border: 0.1rem solid colours.$powder;
+                    display: flex;
+                    height: 7.7rem;
+                    justify-content: center;
+                    position: relative;
+                    text-align: center;
+                    width: 7.7rem;
+
+                    .potrait {
+                        height: 100%;
+                        width: auto;
+                    }
+
+                    .landscape {
+                        height: auto;
+                        width: 100%;   
+                    }
+                }
+
+                .pictureObjRightContainer {
+                    align-items: center;
+                    width: 60%;
+
+                    .innerContainer {
+                        margin: auto;
+
+                        .uploadPictureBtn {
+                            position: relative;
+                            height: 2.5rem;
+                            margin: 0 0 0.5rem 0;
+                            justify-content: center;
+
+                            & input {
+                                position: absolute;
+                                top: 0;
+                                right: 0;
+                                margin: 0;
+                                padding: 0;
+                                font-size: 20px;
+                                cursor: pointer;
+                                opacity: 0;
+                                filter: alpha(opacity = 0);
+                            }
+
+                            & svg {
+                                margin: auto;
+                                stroke-width: 0.2rem;
+                            }
+
+                            .btnLbl {
+                                color: #FFFFFF;
+                                margin: auto;
+                                text-transform: uppercase;
+                            }
+                        }
+
+                        .lbl {
+                            margin: 0.25rem 0;
+                            text-align: center;
+                        }
+                    }
+                }
+            }
+
+            .liveView {
+                border: 1px solid #ccc;
+                height: 30rem;
+                width: 100%;
+                position: relative;
+                
+                .mapActionContainer {
+                    left: 1rem;
+                    position: absolute;
+                    top: 1rem;
+                    width: auto;
+                    z-index: 1;
+                }
+            }
+            .maplViewTopBar {
+                justify-content: space-between;
+                flex-shrink: 0;
+                margin-bottom: 0.8rem;
+                padding: 0 1rem;
+                h4 {
+                    font-size: 1.2em;
+                    font-weight: bold;
+                    margin-bottom: 0;
+                    margin-top: 0.3em;
+                    text-transform: uppercase;
+                }
+                button {
+                    padding: 0.5rem 1rem;
+                    margin-left: 1rem;
+                    &:hover,
+                    &.displayActive {
+                        background-color: colours.$slate;
+                        position: relative;
+                    }
+                    &.displayActive::after {
+                        border-color: colours.$slate transparent transparent;
+                        border-style: solid;
+                        border-width: 0.5em 0.4rem;
+                        content: " ";
+                        display: inline-block;
+                        height: 0;
+                        margin-left: -0.5rem;
+                        left: 50%;
+                        position: absolute;
+                        top: 100%;
+                        width: 0;
+                    }
+                }
+            }
+            .timeDurationFieldsContainer {
+                .timeFieldsContainer,
+                .durationFieldsContainer {
+                    border: .06rem solid colours.$mischka;
+                    width: 45%;
+                    input {
+                        border: none;
+                        text-align: center;
+                        width: 45%;
+                        background-color: transparent;
+                    }
+                }
+                .timeFieldsContainer {
+                    margin-right: 10%;
+                }
+            }
+            .timeDurationLblsContainer {
+                .detailsLbl {
+                    margin-top: 0;
+                    &:first-of-type {
+                        width: 55%;
+                    }
+                }
+                .inputLbl {
+                    min-width: 45%;
+                    &:first-of-type {
+                        margin-right: 10%;
+                    }
+                }
+            }
+            .special {
+                font-weight: bold;
+                padding: 0.5rem;
+            }
+            .txtContainer {
+                margin: 0 0 0.5rem 0;
+                .optionLbl {
+                    text-transform: capitalize;
+                }
+                .btnContainer {
+                    width: 100%;
+                    
+                    .disableOverlay {
+                        position: absolute;
+                        bottom: 0;
+                        left: 0;
+                        top: 0;
+                        right: 0;
+                        cursor: not-allowed;
+                        background-color: rgba(0,0,0,0.5);
+                    }
+                }
+                .optionsForZoneCreation{
+                    padding: 1rem 7rem;
+                }
+                .notesBtnContainer {
+                    justify-content: flex-end;
+                }
+                .noteContainer {
+                    background-color: colours.$dim;
+                    padding: 0.8rem;
+                    margin: 0 0 0.5rem 0;
+                    .noteDetail {
+                        line-height: 1.5;
+                        margin-right: 0.5rem;
+                        width: calc(100% - 4.5rem);
+                        span {
+                            word-wrap: break-word;
+                        }
+                        & span:nth-child(1) {
+                            margin: 0 0 0.5rem 0;
+                        }
+                        & span:nth-child(2) {
+                            font-style: italic;
+                            color: colours.$rollingStone;
+                        }
+                        .newNoteField {
+                            margin: 0;
+                        }
+                    }
+                    .icon {
+                        fill: colours.$darkGray;
+                        margin-left: 0.5rem;
+                        width: 1.5rem;
+
+                        @extend .easeInOut;
+                    }
+
+                    .icon-trash, .icon-circle-with-cross {
+                        &:hover {
+                            fill: colours.$red;
+                        }
+                    }
+
+                    .icon-edit:hover {
+                        fill: colours.$blue;
+                    }
+
+                    .icon-circle-with-tick:hover {
+                        fill: colours.$green;
+                    }
+                }
+                ._720kb-datepicker-calendar {
+                    // bottom: 
+                    display: none;
+                }
+                ._720kb-datepicker-open {
+                    display: inline-block;
+                }
+                &.required svg.requiredAlert {
+                    bottom: 0.3rem;
+                }
+                &.required select {
+                    margin-bottom: 0;
+                }
+                &.createNewLabel {
+                    margin-top: 1rem;
+                }
+            }
+            .mobileNumberInputContainer {
+                .countryCode {
+                    width: 20%;
+                    margin: 0 0.5rem 0 0;
+                }
+            }
+            .radioBtnBoxContainer {
+                width: 100%;
+                .radioBtnBox {
+                    width: 100%;
+                    text-align: center;
+                    padding: 1rem;
+                    background-color: #F5F8FC;
+                    border: 1px solid colours.$grayChateau;
+                    text-transform: capitalize;
+
+                    &:first-child {
+                        border-right: none;
+                    }
+                }
+                .selectedRadioBtnBox {
+                    background-color: #D0E9FF;
+                }
+            }
+            .licenseContainer {
+                margin: 1rem 0 0 0;
+                justify-content: space-between;
+                .hidden {
+                    visibility: hidden;
+                }
+                .licenseChckboxContainer {
+                    margin: 0 0 1rem 0;
+                    min-width: 20%;
+                    .iconContainer {
+                        border: 1px solid #a1aab4;
+                        width: 1.5rem;
+                        height: 1.5rem;
+                        .icon-tick {
+                            width: 1rem;
+                            height: 1rem;
+                            display: block;
+                            margin: 0.15rem auto;
+                            visibility: hidden;
+                        }
+                    }
+                    .checkboxLbl {
+                        margin-top: auto;
+                        margin-bottom: auto;
+                        margin-left: 0.5rem;
+                    }
+                    .isSelected {
+                        border: 2px solid colours.$azureRadiance;
+                        .icon-tick {
+                            fill: colours.$azureRadiance;
+                            stroke: colours.$azureRadiance;
+                            stroke-width: 1px;
+                            visibility: visible;
+                        }
+                    }
+                }
+            }
+            .dateNDropdown {
+                & select {
+                    text-transform: capitalize;
+                }
+            }
+            input[type="checkbox"], input[type="radio"] {
+                width: 1rem;
+                height: 1rem;
+            }
+            label {
+                margin: auto;
+            }
+            .newAssetFormTagPopupContainer {
+                .action-sheet {
+                    padding: 0;
+                    -webkit-transform: translateX(-95%) translateY(110%);
+                    transform: translateX(0%) translateY(115%);
+                    left: auto;
+                    right: 0;
+
+                    &:after {
+                        border-bottom: 10px solid #F4F7FB;
+                        top: -9px;
+                        left: 95%;
+                    }
+
+                    &:before {
+                        border-bottom: 10px solid #F4F7FB;
+                        top: -9px;
+                        left: 95%;
+                    }
+
+                    &.is-active {
+                        -webkit-transform: translateX(-95%) translateY(100%);
+                        transform: translateX(0%) translateY(105%);
+                    }
+                }
+            }
+            .tableContainer {
+                .workingHoursTableContainer {
+                    margin: 1rem -1rem;
+                    padding: 0 1em;
+
+                    .tableHeader {
+                        align-items: flex-start;
+                        background-color: transparent;
+                        padding: 0;
+                    }
+
+                    .tableHeaderContainer {
+                        background-color: colours.$grey;
+                        height: 3rem;
+                        justify-content: space-between;
+                        margin: 0 -1rem;
+                        padding: 0.5rem 1rem 0;
+                        width: calc(100% + 2rem);
+                    }
+
+                    .tableRowContainer {
+                        border-top: 0.1rem dashed colours.$dim;
+                        padding: 1rem 0;
+
+                        .tableRowCell {
+                            padding: 0;
+                        }
+
+                        input {
+                            text-align: center;
+                        }
+                    }
+
+                    .tableRowCell.dayColContainer {
+                        justify-content: center;
+                        text-transform: capitalize;
+                        width: 5rem;
+                    }
+
+                    .tableRowCell {
+                        align-self: center;
+                        overflow: hidden;
+                        text-overflow: ellipsis;
+                        white-space: nowrap;
+                        width: calc(20% - 1rem);
+                    }
+
+                    input {
+                        margin: 0;
+                        width: 35%;
+                    }
+                }
+            }
+            
+            #dialogModalCreateZone .ol-viewport .ol-unselectable {
+                display: flex !important;
+            }
+        }
+    }
+
+    .btnContainer {
+        padding-top: 1rem;
+        text-align: center;
+    }
+        
+    .btnGroup {
+        justify-content: center;
+    }
+    
+    .addNewTimeSlotBtnContainer {
+        background-color: white;
+        margin: 0 0.5rem;
+        padding-left: calc(20% + 1rem);
+    }
+
+    .newAssetFormBtnContainer {
+        background-color: colours.$white;
+        text-align: right;
+        padding: 1rem;
+        justify-content: flex-end;
+    }
+
+    input.no-spinner::-webkit-inner-spin-button,
+    input.no-spinner::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    input.no-spinner {
+      appearance: textfield;
+      -moz-appearance: textfield;
+    }
+}
+
+
+.createZone {
+    .ol-scale-line.ol-unselectable {
+        bottom: 1rem;
+        left: 1rem;
+        right: auto;
+    }
+
+    .ol-unselectable {
+        bottom: 1rem;
+        right: 1rem;
+    }
+
+    .routeProjection {
+        bottom: 3.5rem;
+    }
+}
+
+.modal .createZone .formItemContainer .txtContainer {
+    margin-bottom: 1rem;
+}
+
+
+.upload-picture {
+  display: block !important;
+}
+
+.UploadErrorMessage {
+  text-align: left;
+  margin-top: 10px;
+}
+
+.upload-picture .errorUploadForm {
+  border: 1px solid #D8292F;
+  box-shadow: none;
+  padding: 5px;
+}

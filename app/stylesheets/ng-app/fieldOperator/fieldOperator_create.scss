@@ -1,0 +1,10 @@
+@use "../../globals/animations";
+@use "../../globals/colours";
+@use "../../globals/icons";
+@use "../../globals/niceScroll";
+@use "../../globals/typography";
+
+.fieldOperatorCreateContainer {
+	max-height: calc(100vh - 14em);
+    padding: 1em 1.56em;
+}

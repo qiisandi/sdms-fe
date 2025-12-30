@@ -1,0 +1,13 @@
+<article class="flexAcross allXxxContainer">
+	<div class="leftContainer">
+		<h1 class="pageHeader">{{::'SIDE_MENU.ASSET' | translate}}</h1>
+		<section class="subSubMenuListContainer">
+			<div class="subSubmenuContainer flexAcross clickable" ng-click="vm.switchView(key)" ng-class="{'isActive': vm.misc.dataTableObj.currentTab == key}" ng-repeat="(key, val) in vm.misc.list">
+				<span class="subSubmenuLbl flexExpand">{{:: val.title | translate}}</span>
+			</div>
+		</section>
+	</div>
+	<section class="flexDown rightContainer">
+		<ts-data-table data="vm.misc.dataTableObj" refresh="vm.refresh()" load-more="vm.loadMoreAssets()" reset-scroll="vm.resetScroll(scrollFn)"></ts-data-table>
+	</section>
+</article>

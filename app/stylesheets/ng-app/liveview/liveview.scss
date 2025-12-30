@@ -1,0 +1,133 @@
+@use "../../globals/animations";
+@use "../../globals/colours";
+@use "../../globals/icons";
+@use "../../globals/niceScroll";
+@use "../../globals/typography";
+
+.displayHide {
+  display: none;
+}
+.displayShow {
+  display: block;
+}
+.liveViewSection {
+  height: calc(100vh - 3.7rem);
+  .textEllipsis {
+    display: block;
+  }
+  .liveView {
+    width: 55%;
+    height: 100%;
+  }
+}
+.liveViewAssets {
+  min-width: 36.8em;
+  padding: 1em;
+  width: 45%;
+}
+.liveViewAssetsHeader {
+  justify-content: space-between;
+  text-transform: uppercase;
+  margin-bottom: 1em;
+  h1 {
+    font-size: 2em;
+  }
+  .viewHistoricalTracks {
+    height: 2.5em;
+  }
+}
+.sgTrackAssetsTable {
+  height: calc(100vh - 6.7rem);
+  overflow: auto;
+}
+.sgTrackAssetsTableHeader, .sgTrackAssetsTableData {
+  padding: 0.5em;
+}
+.sgTrackAssetsTableHeader {
+  background-color: #c5d3e0;
+  font-weight: bold;
+  
+  svg.icon-fill-arrow {
+		    fill: colours.$white;
+		    stroke: none;
+		    margin-left: 0.3em;
+		    vertical-align: middle;
+		    height: 0.7em;
+		    &.currentSortCol {
+                fill: colours.$blue;
+                &.sortDesc {
+                    @extend .rotate180;
+                }
+            }
+		}
+}
+.sgTrackAssetsTable {
+  .sgTrackAssetsTableData {
+    background-color: #f4f7fc;
+  }
+  .sgTrackAssetsTableData:nth-child(2n -1) {
+    background-color: #fff;
+  }
+  div div {
+    display: flex;
+  }
+}
+.sgTrackAssetsSelect {
+  width: 1.8em;
+  
+  .iconContainer {
+      border: 1px solid colours.$gray;
+      height: 1.2em;
+      width: 1.2em;
+      
+      .icon {
+          stroke: none;
+          margin: 0 0.08em;
+      }
+      
+      &:hover {
+          border-color: colours.$blue;
+      }
+      
+      &.isSelected {
+          border-color: colours.$blue;
+        
+        .icon {
+              fill: colours.$blue;
+              stroke: none;
+        }
+      }
+  }
+}
+.sgTrackAssetsStatus {
+  text-transform: capitalize;
+  width: calc(15% - 0.45em);
+}
+.sgTrackAssetsDv {
+  text-transform: capitalize;
+  padding-left: 0.5em;
+  width: calc(40% - 0.45em);
+}
+.sgTrackAssetsSeen {
+  text-transform: capitalize;
+  padding-left: 0.5em;
+  width: calc(20% - 0.45em);
+}
+.sgTrackAssetsSpeed {
+  text-transform: capitalize;
+  padding-left: 0.5em;
+  width: calc(25% - 0.45em);
+}
+/*.sgTrackAssetsAddress {
+  width: calc(29% - 0.36em);
+  padding-left: 0.5em;
+}*/
+.dvpPairDetails {
+  .dvpPairID {
+    align-items: center;
+    display: flex;
+    padding-left: 1em;
+    color: #fff;
+    font-size: 1.2em;
+  }
+}

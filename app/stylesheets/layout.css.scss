@@ -1,0 +1,1342 @@
+@use "globals/animations";
+@use "globals/colours";
+@use "globals/icons";
+@use "globals/niceScroll";
+@use "globals/typography";
+
+.mainContainerWithPadding {
+  background-color: colours.$mystic;
+  height: 100%;
+  padding: 1rem;
+}
+
+.innerViewContainer {
+  .primaryContainer {
+    width: calc(100vw - 20rem);
+  }
+
+  .newsFeedBar {
+    float: right;
+    width: 20rem;
+  }
+
+  &.collapsingRight {
+    .primaryContainer {
+      width: 100%;
+    }
+
+    .newsFeedBar {
+      width: 0;
+    }
+  }
+}
+
+/* =============Grid System ==========*/
+.flexDown {
+  display: flex;
+  flex-flow: column nowrap;
+}
+
+.flexAcross {
+  display: flex;
+  flex-flow: row nowrap;
+}
+
+.flowDown {
+  display: flex;
+  flex-flow: column wrap;
+}
+
+.flowAcross {
+  display: flex;
+  flex-flow: row wrap;
+}
+
+.flexExpand {
+  flex: 1 1 auto;
+}
+
+.flexShrink {
+  flex: 0 0 auto;
+}
+
+.flexStretch {
+  justify-content: space-between;
+}
+
+.flexAlignCenter {
+  align-items: center;
+}
+
+/********* ****Table type view columns ********/
+.jobsListView {
+  .jobStatus,
+  .jobPriority,
+  .jobType {
+    width: 8rem;
+  }
+
+  .jobNumber,
+  .enforcementPeriod {
+    width: 10rem;
+  }
+
+  .jobName,
+  .jobLocation {
+    width: calc((100% - 49rem) / 2);
+  }
+
+  .jobActionsColContainer {
+    text-align: right;
+    width: 5rem;
+  }
+
+  .listViewJobsContainer.extend {
+    .jobName {
+      width: calc(100% - 84rem);
+    }
+
+    .enforcementPeriod,
+    .jobScheduledTime,
+    .jobToPair {
+      width: 15rem;
+    }
+  }
+
+  .listViewJobsContainer {
+    &.unassigned {
+      .jobStatus,
+      .jobPriority,
+      .jobType,
+      .jobNumber {
+        width: 8rem;
+      }
+
+      .jobLocationType {
+        width: 12rem;
+      }
+
+      .jobName,
+      .enforcementPeriod,
+      .jobLocation,
+      .jobZone {
+        width: calc((100% - 55rem) / 4);
+      }
+
+      .jobDuration {
+        width: 6rem;
+      }
+    }
+
+    &.assigned {
+      .jobStatus,
+      .jobPriority,
+      .jobType,
+      .jobNumber {
+        width: 7rem;
+      }
+
+      .jobLocationType {
+        width: 12rem;
+      }
+
+      .jobName,
+      .jobLocation,
+      .jobZone,
+      .enforcementPeriod,
+      .jobToPair {
+        width: calc((100% - 64rem) / 5);
+      }
+
+      .jobDuration {
+        width: 6rem;
+      }
+
+      .jobScheduledTime {
+        width: 12rem;
+      }
+    }
+
+    &.pending {
+      .jobStatus,
+      .jobPriority,
+      .jobType,
+      .jobNumber {
+        width: 8rem;
+      }
+
+      .jobLocationType {
+        width: 12rem;
+      }
+
+      .jobName,
+      .jobZone,
+      .enforcementPeriod,
+      .jobToPair {
+        width: calc((100% - 70rem) / 4);
+      }
+
+      .jobDuration {
+        width: 6rem;
+      }
+
+      .jobScheduledTime {
+        width: 12rem;
+      }
+    }
+
+    &.inProgress {
+      .jobStatus,
+      .jobPriority,
+      .jobType,
+      .jobNumber {
+        width: 7rem;
+      }
+
+      .jobLocationType {
+        width: 10rem;
+      }
+
+      .jobName,
+      .jobLocation,
+      .jobZone,
+      .enforcementPeriod,
+      .jobToPair {
+        width: calc((100% - 75rem) / 5);
+      }
+
+      .jobDuration {
+        width: 6rem;
+      }
+
+      .jobDriveStart,
+      .jobActualStart {
+        width: 8rem;
+      }
+
+      .jobScheduledTime {
+        width: 12rem;
+      }
+
+      .jobActionsColContainer {
+        display: none;
+      }
+    }
+
+    &.processing {
+      .jobStatus,
+      .jobPriority,
+      .jobType,
+      .jobNumber {
+        width: 7rem;
+      }
+
+      .jobLocationType {
+        width: 10rem;
+      }
+
+      .jobName,
+      .jobLocation,
+      .jobZone,
+      .enforcementPeriod,
+      .jobToPair {
+        width: calc((100% - 75rem) / 5);
+      }
+
+      .jobDuration {
+        width: 5rem;
+      }
+
+      .jobScheduledTime {
+        width: 10rem;
+      }
+
+      .jobScheduledBy {
+        width: 10rem;
+      }
+
+      .jobScheduledOn {
+        width: 9rem;
+      }
+
+      .jobActionsColContainer {
+        display: none;
+      }
+    }
+  }
+}
+
+.listViewJobsContainer {
+  .listViewJobsHeaderContainer {
+    align-items: center;
+    background-color: colours.$powder;
+    flex-shrink: 0;
+    height: 3rem;
+    padding: 0 1rem;
+
+    .listViewJobHeader {
+      text-transform: capitalize;
+      font-weight: bold;
+
+      &.searchOpen {
+        margin-top: -0.5rem;
+        margin-bottom: -0.5rem;
+      }
+
+      span {
+        cursor: pointer;
+      }
+
+      svg.icon-fill-arrow {
+        fill: colours.$white;
+        height: 1.2rem;
+        margin-left: 0.3rem;
+        transition: all 0.35s ease 0s;
+        width: 1.2rem;
+
+        &.currentSortCol {
+          fill: colours.$blue;
+
+          &.sortDesc {
+            @extend .rotate180;
+          }
+        }
+      }
+
+      svg.icon-magnifying-glass {
+        fill: colours.$codGray;
+        width: 1.5rem;
+        height: 1.5rem;
+        cursor: pointer;
+      }
+
+      input {
+        padding: 0.5rem;
+        width: 10rem;
+        border: none;
+
+        &:focus {
+          outline: none;
+        }
+      }
+    }
+  }
+
+  .listViewJobsMainContainer {
+    height: calc(100vh - 20.6rem);
+    overflow: auto;
+
+    .jobRowContainer {
+      align-items: center;
+      background-color: colours.$dim;
+      padding: 0.5rem 1rem;
+
+      @extend .easeInOut;
+
+      &:hover {
+        background-color: colours.$pale;
+
+        .clickable {
+          color: colours.$blue;
+          text-decoration: underline;
+        }
+      }
+
+      &.highlight {
+        background-color: colours.$white;
+        color: colours.$black;
+        cursor: default;
+        text-decoration: none;
+
+        &:hover {
+          background-color: colours.$pale;
+        }
+      }
+
+      .jobActionsColContainer.listViewJobCell {
+        svg {
+          display: none;
+          height: 1.5rem;
+          margin-top: 0.2rem;
+          stroke-width: 0.18rem;
+          width: 1.5rem;
+
+          &.cancel-job {
+            fill: colours.$slate;
+          }
+
+          &.assign-job {
+            fill: colours.$blue;
+          }
+        }
+
+        .viewJobDetailsLink {
+          display: none;
+        }
+      }
+
+      &:hover {
+        .jobNoColContainer.listViewJobCell,
+        .customerNameColContainer.listViewJobCell,
+        .fieldOperatorNameColContainer.listViewJobCell {
+          cursor: pointer;
+          color: colours.$blue;
+          text-decoration: underline;
+          text-decoration-style: dotted;
+        }
+
+        .jobActionsColContainer.listViewJobCell {
+          svg {
+            display: inline-block;
+            cursor: pointer;
+          }
+
+          .viewJobDetailsLink {
+            display: inline;
+            text-transform: capitalize;
+            color: colours.$blue;
+            cursor: pointer;
+          }
+        }
+      }
+    }
+  }
+
+  .listViewJobHeader,
+  .listViewJobCell {
+    line-height: 2.6rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-transform: capitalize;
+    white-space: nowrap;
+  }
+
+  .listViewJobCell.textLeft {
+    text-align: left;
+  }
+
+  .jobStatusColContainer {
+    width: 12%;
+    min-width: 6rem;
+    text-transform: capitalize;
+  }
+
+  .jobNoColContainer {
+    width: 14%;
+    min-width: 8rem;
+  }
+
+  .customerNameColContainer {
+    width: 12%;
+    min-width: 12rem;
+  }
+
+  .fieldOperatorNameColContainer {
+    width: 12%;
+    min-width: 12rem;
+  }
+
+  .jobTypeColContainer {
+    width: 12%;
+    min-width: 8rem;
+  }
+
+  .startTimeColContainer {
+    width: 9%;
+    min-width: 7rem;
+  }
+}
+
+.completedJobsView {
+  .listViewJobsMainContainer {
+    height: calc(100vh - 18rem);
+  }
+
+  .listViewJobsContainer {
+    justify-content: space-between;
+
+    .listViewStatusTabNAlertContainer {
+      margin-top: 1.5rem;
+    }
+
+    &.completed {
+      .jobStatus,
+      .jobPriority,
+      .jobType {
+        width: 6rem;
+      }
+
+      .jobNumber {
+        width: 7rem;
+      }
+
+      .jobLocationType {
+        width: 11rem;
+      }
+
+      .jobName,
+      .jobLocation,
+      .jobEnforcementPeriod,
+      .jobToPair {
+        width: calc((100% - 90rem) / 4);
+      }
+
+      .jobZone,
+      .jobDriveStart,
+      .jobActualStart,
+      .jobActualEnd {
+        width: 8rem;
+      }
+
+      .jobDuration {
+        width: 5rem;
+      }
+
+      .jobScheduledTime {
+        width: 9rem;
+      }
+    }
+
+    &.cancelled {
+      .jobStatus,
+      .jobPriority,
+      .jobType {
+        width: 6rem;
+      }
+
+      .jobNumber {
+        width: 7rem;
+      }
+
+      .jobLocationType {
+        width: 11rem;
+      }
+
+      .jobName,
+      .jobEnforcementPeriod,
+      .jobToPair {
+        width: calc((100% - 90rem) / 4);
+      }
+
+      .jobZone {
+        width: 8rem;
+      }
+
+      .jobDuration {
+        width: 5rem;
+      }
+
+      .jobScheduledTime {
+        width: 9rem;
+      }
+
+      .jobCancelledBy,
+      .jobCancelledOn {
+        width: 8rem;
+      }
+    }
+
+    &.missed {
+      .jobStatus,
+      .jobPriority,
+      .jobType {
+        width: 6rem;
+      }
+
+      .jobNumber {
+        width: 7rem;
+      }
+
+      .jobLocationType {
+        width: 11rem;
+      }
+
+      .jobName,
+      .jobLocation,
+      .jobEnforcementPeriod,
+      .jobToPair {
+        width: calc((100% - 80rem) / 4);
+      }
+
+      .jobZone,
+      .jobMissedOn {
+        width: 8rem;
+      }
+
+      .jobScheduledTime {
+        width: 9rem;
+      }
+
+      .jobDuration {
+        width: 5rem;
+      }
+    }
+
+    &.expired {
+      .jobStatus,
+      .jobPriority,
+      .jobType {
+        width: 6rem;
+      }
+
+      .jobNumber {
+        width: 8rem;
+      }
+
+      .jobLocationType {
+        width: 12rem;
+      }
+
+      .jobName,
+      .jobLocation,
+      .jobEnforcementPeriod {
+        width: calc((100% - 70rem) / 3);
+      }
+
+      .jobZone,
+      .jobExpiredOn {
+        width: 8rem;
+      }
+
+      .jobDuration {
+        width: 5rem;
+      }
+    }
+  }
+}
+
+/* ================================== */
+
+.alignMiddle {
+  align-items: center;
+  display: flex;
+}
+
+.alighCenter {
+  display: flex;
+  justify-content: center;
+}
+
+.isActive {
+  background-color: colours.$blue;
+  color: colours.$white;
+}
+
+.disabled {
+  opacity: 0.5;
+}
+
+.disabledPointer {
+  cursor: not-allowed;
+}
+
+.applyBgColor {
+  background-color: colours.$lightGray;
+}
+
+/*****Headers styling****/
+.pageHeader,
+.contentHeader,
+.sectionHeader,
+.modalHeader {
+  font-weight: 500;
+  margin: 0 0 0.5rem 0;
+  text-transform: uppercase;
+}
+
+h1.title,
+.title,
+.pageHeader {
+  font-size: 2rem;
+  font-weight: 400;
+  margin: 0 0 0.5rem 0;
+  text-transform: uppercase;
+}
+
+.contentHeader {
+  font-size: 1.45rem;
+}
+
+.subTitle,
+.sectionHeader {
+  font-size: 1.1rem;
+  text-transform: uppercase;
+}
+
+.modalHeader {
+  margin-bottom: 0;
+}
+
+.modalHeader {
+  font-size: 1.6rem;
+}
+
+.modal {
+  .modalTitleBar,
+  .title-bar {
+    display: flex;
+    justify-content: space-between;
+    padding-bottom: 1rem;
+
+    .title {
+      font-size: 1.8rem;
+      font-weight: normal;
+      height: auto;
+      padding-bottom: 0;
+    }
+  }
+
+  .icon-cross {
+    cursor: pointer;
+    fill: colours.$slate;
+    height: 1.5rem;
+    width: 1.5rem;
+    @extend .easeInOut;
+
+    &:hover {
+      fill: colours.$red;
+    }
+  }
+
+  .modalBtnGroup {
+    margin-top: 1rem;
+
+    &.left {
+      justify-content: flex-start;
+
+      .btn {
+        margin-right: 1rem;
+      }
+    }
+
+    &.middle {
+      justify-content: center;
+
+      .btn {
+        margin: 0 0.5rem;
+      }
+    }
+
+    &.right {
+      justify-content: flex-end;
+
+      .btn {
+        margin-left: 1rem;
+      }
+    }
+  }
+}
+
+.emptySpace {
+  background-color: colours.$grey;
+  height: 0.77rem;
+}
+
+.dottedHorizontalLine {
+  border: 0;
+  border-bottom: 1px dashed colours.$nimbusGray;
+}
+
+.horizontalLine {
+  border: 0;
+  border-bottom: 1px solid colours.$nimbusGray;
+}
+
+.shortHorizontalLine {
+  border: 0;
+  border-bottom: 0.31rem solid colours.$mystic;
+  margin: 2.08rem auto;
+  width: 7.69rem;
+}
+
+.inputLbl {
+  text-transform: uppercase;
+  font-weight: bold;
+  margin: 0 0 0.5em 0;
+}
+
+.tagContainer {
+  .tagItem {
+    background-color: colours.$green;
+    position: relative;
+    margin: 0 1em 0.5em 0;
+    padding: 0.5em 1em;
+    border-radius: 1em;
+    text-align: center;
+    color: colours.$white;
+    white-space: nowrap;
+    .tagLbl {
+      margin: 0 0.5em 0 0;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      overflow: hidden;
+      max-width: 7em;
+      text-align: left;
+    }
+    .hasError {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background-color: rgba(0, 0, 0, 0.7);
+      border-radius: 1em;
+      font-size: 100%;
+      padding: 0.5em;
+      font-weight: bold;
+    }
+  }
+}
+
+.noteContainer {
+  position: relative;
+
+  .loadingSpinnerContainer {
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+  }
+
+  .hasError {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background-color: rgba(0, 0, 0, 0.7);
+    font-size: 100%;
+    font-weight: bold;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+}
+
+.hide {
+  display: none;
+}
+
+.show {
+  display: block;
+}
+
+.highlight {
+  color: colours.$blue;
+  text-decoration: underline;
+}
+
+.closeLbl,
+.clickable {
+  cursor: pointer;
+}
+
+.btn-default {
+  background-color: colours.$white;
+  border: 0.1em solid colours.$blue;
+  color: colours.$blue;
+  padding: 0.5em 1em;
+  text-transform: uppercase;
+}
+
+.btn-transparent {
+  background-color: transparent;
+  color: colours.$darkGray;
+  padding: 0.5em 1em;
+  text-transform: uppercase;
+}
+
+.rotate90degRight {
+  @extend .rotate90;
+}
+
+.rotate180deg {
+  @extend .rotate180;
+}
+
+.rotate270degRight {
+  @extend .rotate270;
+}
+
+.hasError {
+  color: colours.$red;
+}
+
+input {
+  &.hasError {
+    border-color: colours.$red;
+  }
+
+  &::-ms-clear {
+    display: none;
+  }
+}
+
+select.multipleSelection,
+.multipleSelection select {
+  background-image: none;
+  height: 8rem;
+  padding: 0;
+  text-transform: capitalize;
+
+  &:hover,
+  &:focus {
+    background-color: colours.$white;
+  }
+
+  option {
+    border-bottom: 0.1rem dashed colours.$powder;
+    padding: 0.3rem 0.5rem;
+  }
+
+  &.requiredField + svg.requiredAlert {
+    display: none;
+  }
+}
+
+.capitalize {
+  text-transform: capitalize;
+}
+
+.uppercase {
+  text-transform: uppercase;
+}
+
+.textLeft {
+  text-align: left;
+}
+
+.textRight {
+  text-align: right;
+}
+
+/****Button Style****/
+.btn-positive {
+  background-color: colours.$blue;
+  color: white;
+  padding: 0.5em 1em;
+  text-transform: uppercase;
+}
+
+.btnGroup {
+  .btn {
+    margin: 0 0.5rem;
+  }
+}
+
+.btn {
+  align-items: center;
+  background-color: colours.$slate;
+  border-radius: 0.3rem;
+  box-sizing: border-box;
+  color: colours.$steel;
+  cursor: pointer;
+  display: inline-flex;
+  height: 2.5rem;
+  opacity: 0.6;
+  padding: 0 1rem;
+  text-transform: uppercase;
+  white-space: nowrap;
+  @extend .easeInOut;
+
+  &:hover,
+  &:focus {
+    opacity: 1;
+  }
+
+  .icon {
+    margin-right: 0.5rem;
+
+    &.icon-cross {
+      height: 1.2rem;
+      width: 1.2rem;
+    }
+
+    &.icon-revert {
+      height: 1.3rem;
+      width: 1.3rem;
+    }
+
+    &.icon-add {
+      height: 1.5rem;
+      stroke: colours.$white;
+      width: 1.5rem;
+    }
+  }
+
+  &.btnPrimary {
+    background-color: colours.$blue;
+    color: colours.$white;
+  }
+
+  &.btnReverse {
+    background-color: colours.$white;
+    border: 0.1rem solid colours.$blue;
+    color: colours.$blue;
+
+    .icon {
+      fill: colours.$blue;
+    }
+  }
+
+  &.btnSecondary {
+    background-color: colours.$slate;
+    color: colours.$white;
+
+    .icon {
+      fill: colours.$white;
+    }
+  }
+
+  &.btnDisabled,
+  &.disabled {
+    background-color: colours.$lightGray;
+    color: colours.$slate;
+    cursor: not-allowed;
+
+    .icon {
+      fill: colours.$slate;
+    }
+  }
+
+  &.btnBlock {
+    justify-content: center;
+    width: 100%;
+  }
+}
+
+.linkText {
+  color: colours.$blue;
+  cursor: pointer;
+  font-weight: 700;
+  opacity: 0.8;
+  text-transform: uppercase;
+  @extend .easeInOut;
+
+  &:hover {
+    opacity: 1;
+  }
+
+  &:focus {
+    .icon {
+      stroke: colours.$blue;
+    }
+  }
+
+  .linkTextLbl {
+    display: inline-block;
+    vertical-align: middle;
+  }
+
+  svg.icon {
+    fill: colours.$blue;
+    width: 1.2rem;
+  }
+
+  &.disabled {
+    color: colours.$slate;
+    cursor: not-allowed;
+
+    svg.icon {
+      fill: colours.$slate;
+    }
+  }
+}
+
+.badge {
+  display: inline-block;
+  font-size: 1rem;
+  padding: 0.3rem 0.5rem 0;
+  vertical-align: middle;
+  width: auto;
+
+  &.badgePrimary {
+    background-color: colours.$lightBlue;
+    color: colours.$midnight;
+  }
+
+  .badgeAlert {
+    background-color: colours.$red;
+    color: colours.$white;
+  }
+}
+
+/****Modal Style***/
+#dialogModal {
+  .btnContainer {
+    .addNotesBtnContainer {
+      position: relative;
+    }
+    .newNotesBtn {
+      color: colours.$white;
+      display: flex;
+      padding: 0.5em 1em;
+      text-transform: uppercase;
+    }
+    .cancelBtn {
+      background-color: colours.$slate;
+      color: colours.$white;
+      margin: 0 1em 0 0;
+      padding: 0.5em 1em;
+      text-transform: uppercase;
+    }
+    .disableOverlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      top: 0;
+      right: 0;
+      cursor: not-allowed;
+      background-color: rgba(0, 0, 0, 0.5);
+    }
+  }
+
+  .notesBtnContainer {
+    justify-content: flex-end;
+  }
+}
+
+.addNewNotesLbl {
+  display: inline-block;
+  font-size: 1.2em;
+
+  &::first-letter {
+    text-transform: uppercase;
+  }
+}
+
+.tagContainer {
+  .icon-cross {
+    height: 0.8em;
+    margin-top: 0.1em;
+    fill: white;
+    width: 0.8em;
+  }
+}
+
+.removeNote {
+  .icon-cross {
+    fill: colours.$black;
+  }
+}
+
+.withMaxChar {
+  .maxCharContainer {
+    font-size: 0.85rem;
+    font-style: italic;
+    opacity: 0.7;
+    text-transform: capitalize;
+  }
+}
+
+.textEllipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 100%;
+  white-space: nowrap;
+}
+
+.plural span::after {
+  content: "(s)";
+  text-transform: lowercase;
+}
+
+svg.requiredAlert {
+  display: none;
+}
+
+.required {
+  position: relative;
+
+  svg.requiredAlert {
+    bottom: 0.5rem;
+    height: 1.5rem;
+    fill: colours.$red;
+    position: absolute;
+    right: 0.5em;
+    fill: colours.$red;
+    width: 1.5rem;
+  }
+
+  .requiredField,
+  .requiredField input,
+  .requiredField select {
+    border-color: colours.$red !important;
+
+    & ~ {
+      .requiredAlert,
+      .requiredErrorMessage,
+      .formErrorMessage {
+        display: inline-flex;
+      }
+    }
+  }
+
+  select.requiredField,
+  .requiredField select {
+    background: none;
+  }
+
+  .checkboxGrouping.requiredField {
+    border-width: 1px;
+    border-style: solid;
+    padding: 0.5rem;
+  }
+
+  .inputLbl::after {
+    content: " *";
+    color: colours.$red;
+  }
+}
+
+p.formErrorMessage,
+.errorMessage,
+.requiredErrorMessage {
+  display: none;
+  color: colours.$red;
+  font-size: 0.85rem;
+  text-align: right;
+  text-transform: none;
+  margin-bottom: -0.5rem;
+
+  &::first-letter {
+    text-transform: uppercase;
+  }
+}
+
+p.formErrorMessage {
+  bottom: -0.75rem;
+  left: 0;
+  position: absolute;
+}
+
+.errorMessage {
+  display: block;
+}
+
+p.errorMessage ~ p.errorMessage {
+  margin-top: 0.5rem;
+}
+
+.errorField {
+  & input {
+    border-color: colours.$red !important;
+  }
+
+  & ~ {
+    .errorMessage {
+      display: block;
+    }
+  }
+}
+
+.overlapWindowErrorLabel {
+  margin-bottom: 0.5rem;
+  text-align: left;
+}
+
+.searchTabsButtonsGroup {
+  .searchContainer {
+    align-items: center;
+    background-color: colours.$white;
+    border: 0.1rem solid colours.$powder;
+    border-radius: 0.3rem;
+    overflow: hidden;
+
+    input {
+      background-color: colours.$white;
+      border: none;
+      height: 1.75rem;
+      padding: 0 0.5rem;
+      width: 16.75rem;
+
+      &:focus {
+        outline: none;
+      }
+
+      &::-webkit-input-placeholder::first-letter {
+        text-transform: capitalize;
+      }
+    }
+
+    .iconContainer {
+      margin: auto;
+      margin-right: 0.5rem;
+
+      .icon {
+        fill: colours.$nobel;
+      }
+    }
+
+    &.disabled {
+      cursor: not-allowed;
+
+      input {
+        cursor: not-allowed;
+      }
+    }
+  }
+
+  .viewmodeTabsGroup {
+    margin: 0 2em 0 0; //Revert it when workbench placeholder is added again
+  }
+
+  .viewmodeTab {
+    align-items: center;
+    background-color: colours.$grayChateau;
+    color: colours.$codGray;
+    display: flex;
+    height: 2.5rem;
+    margin-right: 0.15rem;
+    opacity: 0.3;
+    padding: 0 0.5rem;
+
+    @extend .easeInOut;
+
+    &:hover,
+    &.active {
+      background-color: colours.$midnight;
+      cursor: pointer;
+      opacity: 1;
+
+      .icon {
+        fill: colours.$white;
+      }
+    }
+
+    .icon {
+      fill: colours.$codGray;
+
+      @extend .easeInOut;
+    }
+  }
+}
+
+.contentTabsList {
+  margin: 1rem 0;
+
+  .contentTab {
+    border-bottom: 0.3rem solid transparent;
+    color: colours.$slate;
+    cursor: pointer;
+    font-size: 1.08rem;
+    margin-right: 1.5rem;
+    padding-bottom: 0.3rem;
+    text-transform: uppercase;
+    @extend .easeInOut;
+
+    &:hover,
+    &.active {
+      border-bottom-color: colours.$blue;
+      color: colours.$peacock;
+    }
+  }
+}
+
+/****************************************/
+@media (min-width: 40rem) {
+  #addMenuContainer.action-sheet {
+    left: 120%;
+  }
+}
+/****************************************/

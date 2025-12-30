@@ -1,0 +1,326 @@
+<div class="mainContainerWithPadding jobsViewMainContainer jobsListView">
+    <div class="flexAcross searchTabsButtonsGroup">
+        <div class="searchContainer flexAcross" ng-show="false">
+            <input placeholder="{{::'MISC.SEARCH_WORKBENCH_PLACEHOLDER' | translate}}" ng-model="query">
+            <div class="iconContainer clickable">
+                <svg class="icon icon-magnifying-glass">
+                    <use xlink:href="{{::iconPath('icon-magnifying-glass', false)}}"></use>
+                </svg>
+            </div>
+        </div>
+
+        <div class="flexAcross viewmodeTabsGroup">
+            <div class="viewmodeTab listViewTabContainer" ng-class="{'active':vm.misc.isViewTabActive.listView}" ng-click="vm.activateViewTab('listView')" tooltips tooltip-title="{{'JOBS_TABS.LIST_VIEW' | translate}}" tooltip-side="bottom" tooltip-speed="fast" tooltip-class="viewTabTooltipContainer">
+                <svg class="icon icon-list">
+                    <use xlink:href="{{::iconPath('icon-list', false)}}"></use>
+                </svg>
+            </div>
+            <div class="viewmodeTab calendarViewTabContainer" ng-class="{'active':vm.misc.isViewTabActive.calendarView}" ng-click="vm.activateViewTab('calendarView')" tooltips tooltip-title="{{'JOBS_TABS.CALENDAR_VIEW' | translate}}" tooltip-side="bottom" tooltip-speed="fast" tooltip-class="viewTabTooltipContainer">
+                <svg class="icon icon-calendar-list">
+                    <use xlink:href="{{::iconPath('icon-calendar-list', false)}}"></use>
+                </svg>
+            </div>
+            <div class="viewmodeTab mapViewTabContainer viewTabContainer" ng-class="{'currentlySelected':vm.misc.isViewTabActive.mapView}" ng-click="vm.activateViewTab('mapView')" tooltips tooltip-title="{{'JOBS_TABS.MAP_VIEW' | translate}}" tooltip-side="bottom" tooltip-speed="fast" tooltip-class="viewTabTooltipContainer">
+                <svg class="icon icon-route-map">
+                    <use xlink:href="{{::iconPath('icon-route-map', false)}}"></use>
+                </svg>
+            </div>
+            <div class="viewmodeTab autoScheduleViewTabContainer viewTabContainer" ng-class="{'currentlySelected':vm.misc.isViewTabActive.mapView}" ng-click="vm.activateViewTab('autoScheduleView')" tooltips tooltip-title="{{'JOBS_TABS.OPTIMISE_JOBS_VIEW' | translate}}" tooltip-side="bottom" tooltip-speed="fast" tooltip-class="viewTabTooltipContainer">
+                <svg class="icon icon-optimize">
+                    <use xlink:href="{{::iconPath('icon-optimize', false)}}"></use>
+                </svg>
+            </div>
+        </div>
+
+        <button class="btn btnPrimary addNew" ng-click="vm.newXXX(btn)" ng-if="vm.permission.isNewJobAvailable">
+            <svg class="icon icon-circle-with-plus"> <use xlink:href="{{::iconPath('icon-circle-with-plus', false)}}"/> </svg>
+            <span class="btnText">{{'JOB_FORM.NEW_JOB' | translate}}</span>
+        </button>
+    </div>
+
+    <h2 class="contentHeader activeJobsListViewHeader">{{'JOBS_TABS.LIST_VIEW' | translate}}</h2>
+
+    <div class="listViewContainer flexDown" ng-show="vm.misc.isViewTabActive.listView">
+        <div class="flexAcross listViewStatusTabNAlertContainer">
+            <div class="flexAcross listViewStatusTabsContainer">
+                <div class="flexAcross listViewStatusTabContainer" ng-click="vm.displayJobsByStatus('unassigned')" ng-class="{'active':vm.misc.isListViewJobStatusTabActive.unassigned}">
+                    <div class="listViewStatusTab">{{'STATUS_CODES.JOB.UNASSIGNED' | translate | uppercase}}</div>
+                </div>
+                <div class="flexAcross listViewStatusTabContainer" ng-click="vm.displayJobsByStatus('assigned')" ng-class="{'active':vm.misc.isListViewJobStatusTabActive.assigned}">
+                    <div class="listViewStatusTab">{{'STATUS_CODES.JOB.ASSIGNED' | translate | uppercase}}</div>
+                </div>
+                <div class="flexAcross listViewStatusTabContainer" ng-click="vm.displayJobsByStatus('pending')" ng-class="{'active':vm.misc.isListViewJobStatusTabActive.pending}">
+                    <div class="listViewStatusTab">{{'STATUS_CODES.JOB.PENDING' | translate | uppercase}}</div>
+                </div>
+                <div class="flexAcross listViewStatusTabContainer" ng-click="vm.displayJobsByStatus('inProgress')" ng-class="{'active':vm.misc.isListViewJobStatusTabActive.inProgress}">
+                    <div class="listViewStatusTab">{{'STATUS_CODES.JOB.IN_PROGRESS' | translate | uppercase}}</div>
+                </div>
+                <div class="flexAcross listViewStatusTabContainer" ng-click="vm.displayJobsByStatus('processing')" ng-class="{'active':vm.misc.isListViewJobStatusTabActive.processing}">
+                    <div class="listViewStatusTab">{{'STATUS_CODES.JOB.PROCESSING' | translate | uppercase}}</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="listViewJobsContainer {{vm.misc.currentSelectedStatusTab}}">
+            <div class="flexAcross flexStretch listViewJobsHeaderContainer">
+                <!--JOB_STATUS-->
+                <div class="listViewJobHeader jobStatus" ng-show="vm.misc.showColumn[vm.misc.currentSelectedStatusTab].status">
+                    <span ng-click="vm.sortJobsByCol('statusLbl')">{{'STATUS_CODES.JOB.HEADERS.JOB_STATUS' | translate}}</span>
+                    <svg class="icon icon-fill-arrow clickable" ng-class="{'currentSortCol':vm.misc.sortCol[vm.misc.currentSelectedStatusTab].colName=='statusLbl', 'sortDesc':vm.misc.sortCol[vm.misc.currentSelectedStatusTab].order}" ng-click="vm.sortJobsByCol('statusLbl')">
+                        <use xlink:href="{{::iconPath('icon-fill-arrow', false)}}"></use>
+                    </svg>
+                </div>
+                <!--PRIORITY-->
+                <div class="listViewJobHeader jobPriority" ng-show="vm.misc.showColumn[vm.misc.currentSelectedStatusTab].priority">
+                    <span ng-click="vm.sortJobsByCol('priorityLbl')">{{'STATUS_CODES.JOB.HEADERS.PRIORITY' | translate}}</span>
+                    <svg class="icon icon-fill-arrow clickable" ng-class="{'currentSortCol':vm.misc.sortCol[vm.misc.currentSelectedStatusTab].colName=='priorityLbl', 'sortDesc':vm.misc.sortCol[vm.misc.currentSelectedStatusTab].order}" ng-click="vm.sortJobsByCol('priorityLbl')">
+                        <use xlink:href="{{::iconPath('icon-fill-arrow', false)}}"></use>
+                    </svg>
+                </div>
+                <!--JOB TYPE-->
+                <div class="listViewJobHeader jobType" ng-show="vm.misc.showColumn[vm.misc.currentSelectedStatusTab].jobType">
+                    <span ng-click="vm.sortJobsByCol('jobType')">{{'STATUS_CODES.JOB.HEADERS.JOB_TYPE' | translate}}</span>
+                    <svg class="icon icon-fill-arrow clickable" ng-class="{'currentSortCol':vm.misc.sortCol[vm.misc.currentSelectedStatusTab].colName=='jobType', 'sortDesc':vm.misc.sortCol[vm.misc.currentSelectedStatusTab].order}" ng-click="vm.sortJobsByCol('jobType')">
+                        <use xlink:href="{{::iconPath('icon-fill-arrow', false)}}"></use>
+                    </svg>
+                </div>
+                <!--JOB_ID-->
+                <div class="listViewJobHeader jobNumber" ng-class="{'searchOpen':vm.misc.searchCol[vm.misc.currentSelectedStatusTab].jobId.isSearchOpen}" ng-show="vm.misc.showColumn[vm.misc.currentSelectedStatusTab].jobId">
+                    <div class="nonSearchColContainer" ng-hide=vm.misc.searchCol[vm.misc.currentSelectedStatusTab].jobId.isSearchOpen>
+                        <svg class="icon icon-magnifying-glass" ng-click="vm.openSearchCol('jobId')">
+                            <use xlink:href="{{::iconPath('icon-magnifying-glass', false)}}"></use>
+                        </svg>
+                        <span ng-click="vm.sortJobsByCol('jobId')">{{'STATUS_CODES.JOB.HEADERS.JOB_NO' | translate}}</span>
+                        <svg class="icon icon-fill-arrow clickable" ng-class="{'currentSortCol':vm.misc.sortCol[vm.misc.currentSelectedStatusTab].colName=='jobId', 'sortDesc':vm.misc.sortCol[vm.misc.currentSelectedStatusTab].order}" ng-click="vm.sortJobsByCol('jobId')">
+                            <use xlink:href="{{::iconPath('icon-fill-arrow', false)}}"></use>
+                        </svg>
+                    </div>
+                    <input ng-model="vm.misc.searchCol[vm.misc.currentSelectedStatusTab].jobId.searchTerm" ng-show=vm.misc.searchCol[vm.misc.currentSelectedStatusTab].jobId.isSearchOpen ng-blur="vm.closeSearchCol('jobId')" focus-on=vm.misc.searchCol[vm.misc.currentSelectedStatusTab].jobId.isSearchOpen>
+                </div>
+                <!--JOB_NAME-->
+                <div class="listViewJobHeader jobName" ng-class="{'searchOpen':vm.misc.searchCol[vm.misc.currentSelectedStatusTab].jobName.isSearchOpen}" ng-show="vm.misc.showColumn[vm.misc.currentSelectedStatusTab].jobName">
+                    <div class="nonSearchColContainer" ng-hide=vm.misc.searchCol[vm.misc.currentSelectedStatusTab].jobName.isSearchOpen>
+                        <svg class="icon icon-magnifying-glass" ng-click="vm.openSearchCol('jobName')">
+                            <use xlink:href="{{::iconPath('icon-magnifying-glass', false)}}"></use>
+                        </svg>
+                        <span ng-click="vm.sortJobsByCol('jobName')">{{'STATUS_CODES.JOB.HEADERS.JOB_NAME' | translate}}</span>
+                        <svg class="icon icon-fill-arrow clickable" ng-class="{'currentSortCol':vm.misc.sortCol[vm.misc.currentSelectedStatusTab].colName=='jobName', 'sortDesc':vm.misc.sortCol[vm.misc.currentSelectedStatusTab].order}" ng-click="vm.sortJobsByCol('jobName')">
+                            <use xlink:href="{{::iconPath('icon-fill-arrow', false)}}"></use>
+                        </svg>
+                    </div>
+                    <input ng-model="vm.misc.searchCol[vm.misc.currentSelectedStatusTab].jobName.searchTerm" ng-show=vm.misc.searchCol[vm.misc.currentSelectedStatusTab].jobName.isSearchOpen ng-blur="vm.closeSearchCol('jobName')" focus-on=vm.misc.searchCol[vm.misc.currentSelectedStatusTab].jobName.isSearchOpen>
+                </div>
+                <!--LOCATION-->
+                <div class="listViewJobHeader jobLocation" ng-class="{'searchOpen':vm.misc.searchCol[vm.misc.currentSelectedStatusTab].locationLbl.isSearchOpen}" ng-show="vm.misc.showColumn[vm.misc.currentSelectedStatusTab].locationLbl">
+                    <div class="nonSearchColContainer" ng-hide=vm.misc.searchCol[vm.misc.currentSelectedStatusTab].locationLbl.isSearchOpen>
+                        <svg class="icon icon-magnifying-glass" ng-click="vm.openSearchCol('locationLbl')">
+                            <use xlink:href="{{::iconPath('icon-magnifying-glass', false)}}"></use>
+                        </svg>
+                        <span ng-click="vm.sortJobsByCol('locationLbl')">{{'STATUS_CODES.JOB.HEADERS.LOCATION' | translate}}</span>
+                        <svg class="icon icon-fill-arrow  clickable" ng-class="{'currentSortCol':vm.misc.sortCol[vm.misc.currentSelectedStatusTab].colName=='locationLbl', 'sortDesc':vm.misc.sortCol[vm.misc.currentSelectedStatusTab].order}" ng-click="vm.sortJobsByCol('locationLbl')">
+                            <use xlink:href="{{::iconPath('icon-fill-arrow', false)}}"></use>
+                        </svg>
+                    </div>
+                    <input ng-model="vm.misc.searchCol[vm.misc.currentSelectedStatusTab].locationLbl.searchTerm" ng-show=vm.misc.searchCol[vm.misc.currentSelectedStatusTab].locationLbl.isSearchOpen ng-blur="vm.closeSearchCol('locationLbl')" focus-on=vm.misc.searchCol[vm.misc.currentSelectedStatusTab].locationLbl.isSearchOpen>
+                </div>
+                <!--LOCATION_TYPE-->
+                <div class="listViewJobHeader jobLocationType" ng-class="{'searchOpen':vm.misc.searchCol[vm.misc.currentSelectedStatusTab].locationType.isSearchOpen}" ng-show="vm.misc.showColumn[vm.misc.currentSelectedStatusTab].locationType">
+                    <div class="nonSearchColContainer" ng-hide=vm.misc.searchCol[vm.misc.currentSelectedStatusTab].locationType.isSearchOpen>
+                        <svg class="icon icon-magnifying-glass" ng-click="vm.openSearchCol('locationType')">
+                            <use xlink:href="{{::iconPath('icon-magnifying-glass', false)}}"></use>
+                        </svg>
+                        <span ng-click="vm.sortJobsByCol('locationType')">{{'STATUS_CODES.JOB.HEADERS.LOCATION_TYPE' | translate}}</span>
+                        <svg class="icon icon-fill-arrow  clickable" ng-class="{'currentSortCol':vm.misc.sortCol[vm.misc.currentSelectedStatusTab].colName=='locationType', 'sortDesc':vm.misc.sortCol[vm.misc.currentSelectedStatusTab].order}" ng-click="vm.sortJobsByCol('locationType')">
+                            <use xlink:href="{{::iconPath('icon-fill-arrow', false)}}"></use>
+                        </svg>
+                    </div>
+                    <input ng-model="vm.misc.searchCol[vm.misc.currentSelectedStatusTab].locationType.searchTerm" ng-show=vm.misc.searchCol[vm.misc.currentSelectedStatusTab].locationType.isSearchOpen ng-blur="vm.closeSearchCol('locationType')" focus-on=vm.misc.searchCol[vm.misc.currentSelectedStatusTab].locationType.isSearchOpen>
+                </div>
+                <!--ZONE-->
+                <div class="listViewJobHeader jobZone" ng-class="{'searchOpen':vm.misc.searchCol[vm.misc.currentSelectedStatusTab].zoneLbl.isSearchOpen}" ng-show="vm.misc.showColumn[vm.misc.currentSelectedStatusTab].zoneLbl">
+                    <div class="nonSearchColContainer" ng-hide=vm.misc.searchCol[vm.misc.currentSelectedStatusTab].zoneLbl.isSearchOpen>
+                        <svg class="icon icon-magnifying-glass" ng-click="vm.openSearchCol('zoneLbl')">
+                            <use xlink:href="{{::iconPath('icon-magnifying-glass', false)}}"></use>
+                        </svg>
+                        <span ng-click="vm.sortJobsByCol('zoneLbl')">{{'STATUS_CODES.JOB.HEADERS.ZONE' | translate}}</span>
+                        <svg class="icon icon-fill-arrow  clickable" ng-class="{'currentSortCol':vm.misc.sortCol[vm.misc.currentSelectedStatusTab].colName=='zoneLbl', 'sortDesc':vm.misc.sortCol[vm.misc.currentSelectedStatusTab].order}" ng-click="vm.sortJobsByCol('zoneLbl')">
+                            <use xlink:href="{{::iconPath('icon-fill-arrow', false)}}"></use>
+                        </svg>
+                    </div>
+                    <input ng-model="vm.misc.searchCol[vm.misc.currentSelectedStatusTab].zoneLbl.searchTerm" ng-show=vm.misc.searchCol[vm.misc.currentSelectedStatusTab].zoneLbl.isSearchOpen ng-blur="vm.closeSearchCol('zoneLbl')" focus-on=vm.misc.searchCol[vm.misc.currentSelectedStatusTab].zoneLbl.isSearchOpen>
+                </div>
+                <!--DURATION-->
+                <div class="listViewJobHeader jobDuration" ng-class="{'searchOpen':vm.misc.searchCol[vm.misc.currentSelectedStatusTab].duration.isSearchOpen}" ng-show="vm.misc.showColumn[vm.misc.currentSelectedStatusTab].duration">
+                    <span>{{'STATUS_CODES.JOB.HEADERS.DURATION' | translate}}</span>
+                </div>
+                <!--DRIVE START-->
+                <div class="listViewJobHeader jobDriveStart" ng-class="{'searchOpen':vm.misc.searchCol[vm.misc.currentSelectedStatusTab].driveStart.isSearchOpen}" ng-show="vm.misc.showColumn[vm.misc.currentSelectedStatusTab].driveStart">
+                    <div class="nonSearchColContainer" ng-hide=vm.misc.searchCol[vm.misc.currentSelectedStatusTab].driveStart.isSearchOpen>
+                        <span ng-click="vm.sortJobsByCol('driveStart')">{{'STATUS_CODES.JOB.HEADERS.DRIVE_START' | translate}}</span>
+                        <svg class="icon icon-fill-arrow  clickable" ng-class="{'currentSortCol':vm.misc.sortCol[vm.misc.currentSelectedStatusTab].colName=='driveStart', 'sortDesc':vm.misc.sortCol[vm.misc.currentSelectedStatusTab].order}" ng-click="vm.sortJobsByCol('driveStart')">
+                            <use xlink:href="{{::iconPath('icon-fill-arrow', false)}}"></use>
+                        </svg>
+                    </div>
+                    <input ng-model="vm.misc.searchCol[vm.misc.currentSelectedStatusTab].driveStart.searchTerm" ng-show=vm.misc.searchCol[vm.misc.currentSelectedStatusTab].driveStart.isSearchOpen ng-blur="vm.closeSearchCol('driveStart')" focus-on=vm.misc.searchCol[vm.misc.currentSelectedStatusTab].driveStart.isSearchOpen>
+                </div>
+                <!--ACTUAL START-->
+                <div class="listViewJobHeader jobActualStart" ng-class="{'searchOpen':vm.misc.searchCol[vm.misc.currentSelectedStatusTab].actualStart.isSearchOpen}" ng-show="vm.misc.showColumn[vm.misc.currentSelectedStatusTab].actualStart">
+                    <div class="nonSearchColContainer" ng-hide=vm.misc.searchCol[vm.misc.currentSelectedStatusTab].actualStart.isSearchOpen>
+                        <span ng-click="vm.sortJobsByCol('actualStart')">{{'STATUS_CODES.JOB.HEADERS.ACTUAL_START' | translate}}</span>
+                        <svg class="icon icon-fill-arrow  clickable" ng-class="{'currentSortCol':vm.misc.sortCol[vm.misc.currentSelectedStatusTab].colName=='actualStart', 'sortDesc':vm.misc.sortCol[vm.misc.currentSelectedStatusTab].order}" ng-click="vm.sortJobsByCol('actualStart')">
+                            <use xlink:href="{{::iconPath('icon-fill-arrow', false)}}"></use>
+                        </svg>
+                    </div>
+                    <input ng-model="vm.misc.searchCol[vm.misc.currentSelectedStatusTab].actualStart.searchTerm" ng-show=vm.misc.searchCol[vm.misc.currentSelectedStatusTab].actualStart.isSearchOpen ng-blur="vm.closeSearchCol('actualStart')" focus-on=vm.misc.searchCol[vm.misc.currentSelectedStatusTab].actualStart.isSearchOpen>
+                </div>
+                <!--ENFORCEMENT_PERIOD-->
+                <div class="listViewJobHeader enforcementPeriod" ng-class="{'searchOpen':vm.misc.searchCol[vm.misc.currentSelectedStatusTab].enforcementDate.isSearchOpen}" ng-show="vm.misc.showColumn[vm.misc.currentSelectedStatusTab].enforcementDate">
+                    <span>{{'STATUS_CODES.JOB.HEADERS.ENFORCEMENT_PERIOD' | translate}}</span>
+                </div>
+                <!--SCHEDULED_TIME-->
+                <div class="listViewJobHeader jobScheduledTime" ng-class="{'searchOpen':vm.misc.searchCol[vm.misc.currentSelectedStatusTab].scheduleTime.isSearchOpen}" ng-show="vm.misc.showColumn[vm.misc.currentSelectedStatusTab].scheduleTime">
+                    <div class="nonSearchColContainer" ng-hide=vm.misc.searchCol[vm.misc.currentSelectedStatusTab].scheduleTime.isSearchOpen>
+                        <span ng-click="vm.sortJobsByCol('schedule_time')">{{'STATUS_CODES.JOB.HEADERS.SCHEDULED_TIME' | translate}}</span>
+                        <svg class="icon icon-fill-arrow  clickable" ng-class="{'currentSortCol':vm.misc.sortCol[vm.misc.currentSelectedStatusTab].colName=='schedule_time', 'sortDesc':vm.misc.sortCol[vm.misc.currentSelectedStatusTab].order}" ng-click="vm.sortJobsByCol('schedule_time')">
+                            <use xlink:href="{{::iconPath('icon-fill-arrow', false)}}"></use>
+                        </svg>
+                    </div>
+                    <input ng-model="vm.misc.searchCol[vm.misc.currentSelectedStatusTab].scheduleTime.searchTerm" ng-show=vm.misc.searchCol[vm.misc.currentSelectedStatusTab].scheduleTime.isSearchOpen ng-blur="vm.closeSearchCol('scheduleTime')" focus-on=vm.misc.searchCol[vm.misc.currentSelectedStatusTab].scheduleTime.isSearchOpen>
+                </div>
+                <!--SCHEDULED BY-->
+                <div class="listViewJobHeader jobScheduledBy" ng-class="{'searchOpen':vm.misc.searchCol[vm.misc.currentSelectedStatusTab].scheduledBy.isSearchOpen}" ng-show="vm.misc.showColumn[vm.misc.currentSelectedStatusTab].scheduledBy">
+                    <div class="nonSearchColContainer" ng-hide=vm.misc.searchCol[vm.misc.currentSelectedStatusTab].scheduledBy.isSearchOpen>
+                        <svg class="icon icon-magnifying-glass" ng-click="vm.openSearchCol('scheduledBy')">
+                            <use xlink:href="{{::iconPath('icon-magnifying-glass', false)}}"></use>
+                        </svg>
+                        <span ng-click="vm.sortJobsByCol('scheduledBy')">{{'STATUS_CODES.JOB.HEADERS.SCHEDULED_BY' | translate}}</span>
+                        <svg class="icon icon-fill-arrow clickable" ng-class="{'currentSortCol':vm.misc.sortCol[vm.misc.currentSelectedStatusTab].colName=='scheduledBy', 'sortDesc':vm.misc.sortCol[vm.misc.currentSelectedStatusTab].order}" ng-click="vm.sortJobsByCol('scheduledBy')">
+                            <use xlink:href="{{::iconPath('icon-fill-arrow', false)}}"></use>
+                        </svg>
+                    </div>
+                    <input ng-model="vm.misc.searchCol[vm.misc.currentSelectedStatusTab].scheduledBy.searchTerm" ng-show=vm.misc.searchCol[vm.misc.currentSelectedStatusTab].scheduledBy.isSearchOpen ng-blur="vm.closeSearchCol('scheduledBy')" focus-on=vm.misc.searchCol[vm.misc.currentSelectedStatusTab].scheduledBy.isSearchOpen>
+                </div>
+                <!--SCHEDULED_ON-->
+                <div class="listViewJobHeader jobScheduledOn" ng-class="{'searchOpen':vm.misc.searchCol[vm.misc.currentSelectedStatusTab].scheduledOn.isSearchOpen}" ng-show="vm.misc.showColumn[vm.misc.currentSelectedStatusTab].scheduledOn">
+                    <div class="nonSearchColContainer" ng-hide=vm.misc.searchCol[vm.misc.currentSelectedStatusTab].scheduledOn.isSearchOpen>
+                        <span>{{'STATUS_CODES.JOB.HEADERS.SCHEDULED_ON' | translate}}</span>
+                    </div>
+                    <input ng-model="vm.misc.searchCol[vm.misc.currentSelectedStatusTab].scheduledOn.searchTerm" ng-show=vm.misc.searchCol[vm.misc.currentSelectedStatusTab].scheduledOn.isSearchOpen ng-blur="vm.closeSearchCol('scheduledOn')" focus-on=vm.misc.searchCol[vm.misc.currentSelectedStatusTab].scheduledOn.isSearchOpen>
+                </div>
+                <!--PAIR-->
+                <div class="listViewJobHeader jobToPair" ng-class="{'searchOpen':vm.misc.searchCol[vm.misc.currentSelectedStatusTab].pairLabel.isSearchOpen}" ng-show="vm.misc.showColumn[vm.misc.currentSelectedStatusTab].pairLabel">
+                    <div class="nonSearchColContainer" ng-hide=vm.misc.searchCol[vm.misc.currentSelectedStatusTab].pairLabel.isSearchOpen>
+                        <svg class="icon icon-magnifying-glass" ng-click="vm.openSearchCol('pairLabel')">
+                            <use xlink:href="{{::iconPath('icon-magnifying-glass', false)}}"></use>
+                        </svg>
+                        <span ng-click="vm.sortJobsByCol('pairLabel')">{{'STATUS_CODES.JOB.HEADERS.PAIR' | translate}}</span>
+                        <svg class="icon icon-fill-arrow  clickable" ng-class="{'currentSortCol':vm.misc.sortCol[vm.misc.currentSelectedStatusTab].colName=='pairLabel', 'sortDesc':vm.misc.sortCol[vm.misc.currentSelectedStatusTab].order}" ng-click="vm.sortJobsByCol('pairLabel')">
+                            <use xlink:href="{{::iconPath('icon-fill-arrow', false)}}"></use>
+                        </svg>
+                    </div>
+                    <input ng-model="vm.misc.searchCol[vm.misc.currentSelectedStatusTab].pairLabel.searchTerm" ng-show=vm.misc.searchCol[vm.misc.currentSelectedStatusTab].pairLabel.isSearchOpen ng-blur="vm.closeSearchCol('pairLabel')" focus-on=vm.misc.searchCol[vm.misc.currentSelectedStatusTab].pairLabel.isSearchOpen>
+                </div>
+                <div class="listViewJobHeader jobActionsColContainer">
+                </div>
+            </div>
+
+            <div class="listViewJobsMainContainer scrollbar-inner" ng-nicescroll>
+                <div class="jobAccordionContainer">
+                    <div class="accordionElementContainer" ng-repeat="jobsByDate in vm.jobs[vm.misc.currentSelectedStatusTab] |orderBy:'key'">
+                        <div class="accordionTitle flexAcross" ng-click="vm.toggleDateAccordion(jobsByDate.key)">
+                            <h4 class="accordionTitleHeader">{{'MISC.DATE' | translate}} : {{(jobsByDate.key*1000) | date: 'MMM d, yyyy'}}</h4>
+
+                            <div>
+                                <span class="badge badgePrimary">{{jobsByDate.data.length}}</span>
+                                <svg class="cancel-job icon icon-arrow" ng-class="{'rotate180':vm.misc.accordion[vm.misc.currentSelectedStatusTab]==jobsByDate.key}">
+                                    <use xlink:href="{{::iconPath('icon-arrow', false)}}"></use>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <div class="accordionContent" ng-show="vm.misc.accordion[vm.misc.currentSelectedStatusTab] == jobsByDate.key">
+                            <div class="flexAcross flexStretch jobRowContainer" ng-repeat="job in jobsByDate.data |
+                            filter:{$:query,
+                            jobId:vm.misc.searchCol[vm.misc.currentSelectedStatusTab].jobId.searchTerm,
+                            jobName:vm.misc.searchCol[vm.misc.currentSelectedStatusTab].jobName.searchTerm,
+                            scheduled_time:vm.misc.searchCol[vm.misc.currentSelectedStatusTab].scheduled_time.searchTerm,
+                            locationLbl:vm.misc.searchCol[vm.misc.currentSelectedStatusTab].locationLbl.searchTerm,
+                            locationType:vm.misc.searchCol[vm.misc.currentSelectedStatusTab].locationType.searchTerm,
+                            zoneLbl:vm.misc.searchCol[vm.misc.currentSelectedStatusTab].zoneLbl.searchTerm,
+                            scheduledBy:vm.misc.searchCol[vm.misc.currentSelectedStatusTab].scheduledBy.searchTerm,
+                            pairLabel:vm.misc.searchCol[vm.misc.currentSelectedStatusTab].pairLabel.searchTerm
+                            } | 
+                            orderBy:vm.misc.sortCol[vm.misc.currentSelectedStatusTab].colName:vm.misc.sortCol[vm.misc.currentSelectedStatusTab].order" ng-class="{'highlight': $odd}">
+                                <div class="listViewJobCell jobStatus" ng-show="vm.misc.showColumn[vm.misc.currentSelectedStatusTab].status">{{job.status.name}}</div>
+
+                                <div class="listViewJobCell jobPriority" ng-show="vm.misc.showColumn[vm.misc.currentSelectedStatusTab].priority">{{job.priorityLbl}}</div>
+
+                                <div class="listViewJobCell jobType" ng-show="vm.misc.showColumn[vm.misc.currentSelectedStatusTab].jobType">{{job.jobType}}</div>
+
+                                <div class="listViewJobCell jobNumber clickable" ng-click="vm.goToPage('job',job.jobId)" ng-show="vm.misc.showColumn[vm.misc.currentSelectedStatusTab].jobId">{{job.jobId}}</div>
+
+                                <div class="listViewJobCell jobName clickable" ng-click="vm.goToPage('job',job.jobId)" ng-show="vm.misc.showColumn[vm.misc.currentSelectedStatusTab].jobName" title="{{job.jobName}}">{{job.jobName}}</div>
+                                <div class="listViewJobCell jobLocation" ng-show="vm.misc.showColumn[vm.misc.currentSelectedStatusTab].locationLbl" title="{{job.locationLbl}}">{{job.locationLbl | uppercase}}</div>
+
+                                <div class="listViewJobCell jobLocationType" ng-show="vm.misc.showColumn[vm.misc.currentSelectedStatusTab].locationType" title="{{job.locationType}}">{{job.locationType}}</div>
+
+                                <div class="listViewJobCell jobZone" ng-show="vm.misc.showColumn[vm.misc.currentSelectedStatusTab].zoneLbl" title="{{job.zoneLbl}}">{{job.zoneLbl}}</div>
+
+                                <div class="listViewJobCell jobDuration" ng-show="vm.misc.showColumn[vm.misc.currentSelectedStatusTab].duration" title="{{job.duration}}">{{job.duration}}</div>
+
+                                <div class="listViewJobCell jobDriveStart" ng-show="vm.misc.showColumn[vm.misc.currentSelectedStatusTab].driveStart" title="{{job.driveStart|date:'HH:mm'}}">{{job.driveStart|date:'HH:mm'}}</div>
+
+                                <div class="listViewJobCell jobActualStart" ng-show="vm.misc.showColumn[vm.misc.currentSelectedStatusTab].actualStart" title="{{job.actualStart|date:'HH:mm'}}">{{job.actualStart|date:'HH:mm'}}</div>
+
+                                <div class="listViewJobCell enforcementPeriod" ng-show="vm.misc.showColumn[vm.misc.currentSelectedStatusTab].enforcementDate" title="{{job.enforcementDateTime}}">{{job.enforcementDateTime}}</div>
+
+                                <div class="listViewJobCell jobScheduledTime" ng-show="vm.misc.showColumn[vm.misc.currentSelectedStatusTab].scheduleTime" title="{{job.scheduledTime|date:'HH:mm'}}">{{job.scheduledTime|date:'HH:mm'}}</div>
+
+                                <div class="listViewJobCell jobScheduledBy" ng-show="vm.misc.showColumn[vm.misc.currentSelectedStatusTab].scheduledBy" title="{{job.scheduledBy}}">{{job.scheduledBy}}</div>
+
+                                <div class="listViewJobCell jobScheduledOn" ng-show="vm.misc.showColumn[vm.misc.currentSelectedStatusTab].scheduledOn" title="{{job.scheduledOn|date:'yyyy-MM-dd HH:mm'}}">{{job.scheduledOn|date:'yyyy-MM-dd HH:mm'}}</div>
+
+                                <div class="listViewJobCell jobToPair" ng-show="vm.misc.showColumn[vm.misc.currentSelectedStatusTab].pairLabel" title="{{job.pairLabel}}">
+                                    <span class="clickable" ng-click="vm.goToPage('fo',job.pairedFO.id)">{{job.pairedFO.name}}</span> -
+                                    <span class="clickable" ng-click="vm.goToPage('mev',job.pairedMev.id)">{{job.pairedMev.name}}</span>
+                                </div>
+
+                                <div class="listViewJobCell jobActionsColContainer">
+                                    <div class="jobActionsDisplayDeterminer">
+                                        <span title="{{'MISC.CANCEL_OR_SKIP' | translate}}" ng-if="vm.permission.isCancellationAllowed">
+                                            <svg class="cancel-job icon icon-circle-with-cross" ng-click="vm.openCancelJobModal(job)"  ng-show="vm.misc.showColumn[vm.misc.currentSelectedStatusTab].cancelBtn">
+                                                <use xlink:href="{{::iconPath('icon-circle-with-cross', false)}}"></use>
+                                            </svg>
+                                        </span>
+
+                                        <span title="{{'MISC.UNASSIGN_JOB' | translate}}" ng-if="vm.permission.isAssignedAllowed">
+                                            <svg class="assign-job icon icon-unassign" ng-click="vm.openUnAssignJobModal(job)"  ng-show="vm.misc.showColumn[vm.misc.currentSelectedStatusTab].unassignBtn">
+                                                <use xlink:href="{{::iconPath('icon-unassign', false)}}"></use>
+                                            </svg>
+                                        </span>
+
+                                        <span title="{{'MISC.ASSIGN_JOB' | translate}}" ng-if="vm.permission.isAssignedAllowed">
+                                            <svg class="assign-job icon icon-assign" ng-click="vm.openAssignJobModal(job)"  ng-show="vm.misc.showColumn[vm.misc.currentSelectedStatusTab].assignBtn">
+                                                <use xlink:href="{{::iconPath('icon-assign', false)}}"></use>
+                                            </svg>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="loadMoreContainer flexAcross" ng-click="vm.loadMoreJobs()">
+            <div class="loadMoreSubContainer flexAcross">
+                <svg class="icon icon-refresh-two-arrows loadingIcon" ng-class="{'isLoading': vm.misc.loadMoreJobs.isLoadingMoreJobs}">
+                    <use xlink:href="{{::iconPath('icon-refresh-two-arrows', false)}}"></use>
+                </svg>
+                
+                <div class="loadMoreLbl">{{vm.misc.loadMoreJobs.loadMoreJobsLbl | translate | uppercase}}</div>
+            </div>
+        </div>
+    </div>
+</div>

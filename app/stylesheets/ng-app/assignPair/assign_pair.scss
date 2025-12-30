@@ -1,0 +1,332 @@
+@use "../../globals/animations";
+@use "../../globals/colours";
+@use "../../globals/icons";
+@use "../../globals/niceScroll";
+@use "../../globals/typography";
+
+
+.un-assign-job-modal.large .modal {
+    max-width: 1000px;
+}
+
+.modal .jobDetailTitleBar {
+    align-items: center;
+    background-color: colours.$white;
+    padding: 0.8rem 1rem;
+
+    .title {
+        font-size: 1.2rem;
+        margin-right: 1rem;
+        padding-bottom: 0;
+        width: 9rem;
+    }
+
+    .lastUpdatedContainer {
+        font-style: italic;
+        text-align: right;
+        line-height: 1.2rem;
+
+        .lastUpdatedLbl {
+            text-transform: capitalize;
+        }
+    }
+}
+
+.assignToPair {
+    background-color: colours.$mystic;
+    margin: -1rem;
+    padding: 1rem;
+
+    .assignToPairJobDetail {
+        width: 36rem;
+
+        .assignToPairJobSummary {
+            background-color: colours.$white;
+            margin: 0.1rem 0;
+            padding: 1rem;
+
+            .jobStatusLbl {
+                margin-right: 1rem;
+                position: relative;
+                text-transform: capitalize;
+                width: 10rem;
+
+                &::after {
+                    content: ":";
+                    position: absolute;
+                    right: 0.5rem;
+                    top: 0;
+                }
+            }
+
+            .jobStatusValue {
+                line-height: 1.3rem;
+                width: calc(100% - 11rem);
+            }
+        }
+
+        .assignToPairJobSummaryItem {
+            margin-bottom: 0.5rem;
+        }
+
+        .assignToPairJobComments {
+            background-color: colours.$white;
+            padding: 1rem;
+
+            .assignToPairJobCommentsGroup {
+                max-height: 15rem;
+                overflow: auto;
+            }
+
+            .assignToPairJobComment {
+                border-bottom: 0.1rem dashed colours.$lightGray;
+                margin-bottom: 1rem;
+                padding-bottom: 1rem;
+
+                .assignToPairJobCommentTimeStamp {
+                    color: colours.$silver;
+                    font-size: 0.9rem;
+                    margin-top: 0.5rem;
+                }
+            }
+        }
+    }
+
+    .assignToPairSetting {
+        margin-left: 1rem;
+        width: calc(100% - 23rem);
+
+        .assignToPairSettingItem {
+            align-items: center;
+            background-color: colours.$white;
+            padding: 1rem;
+
+            label {
+                font-size: 1rem;
+                margin: 1rem 0 0;
+                text-transform: capitalize;
+            }
+
+            input {
+                margin: 0;
+                vertical-align: middle;
+            }
+
+            .selectedPairDetailsSection {
+                border-bottom: 0.1rem dashed colours.$silver;
+                margin-top: 1rem;
+                padding-bottom: 1rem;
+                width: 100%;
+            }
+        }
+
+        .autoScheduleMode {
+            .assignToPairSettingItem {
+                align-items: flex-start;
+
+                .selectPair {
+                    margin-left: 1.5rem;
+                }
+            }
+
+            .assignToPairTimeLabel {
+                display: inline-block;
+                text-transform: capitalize;
+                width: 10rem;
+                padding-top: 0.5rem;
+            }
+
+            .timeFieldsContainer {
+                align-items: center;
+                justify-content: space-between;
+                margin-right: 0.5rem;
+                width: 8rem;
+
+                input {
+                    width: 7.5rem;
+                }
+            }
+        }
+
+        .assignToPairMethod {
+            label {
+                margin: 0 1rem 0 0;
+            }
+        }
+
+        .assignToPairTimeSchedule {
+
+            .timePicker {
+                align-items: start;
+                height: 3.4rem;
+                width: calc(100% - 10rem);
+
+                .errorMessage {
+                    text-align: left;
+                }
+
+                .formErrorMessage {
+                    bottom: 0.25rem;
+                }
+            }
+
+            .timeFieldsContainer {
+                align-items: center;
+                justify-content: space-between;
+                margin-right: 0.5rem;
+                width: 8rem;
+
+                input {
+                    width: 3.5rem;
+                }
+            }
+        }
+
+        .assignToPairSettingLabel {
+            display: inline-block;
+            text-transform: capitalize;
+            width: 10rem;
+
+            &.autoScheduleModePreference {
+                width: auto;
+            }
+            
+            &.noPairsErrorMsg {
+                color: colours.$red
+            }
+        }
+
+        .selectPair {
+            text-transform: capitalize;
+            width: calc(100% - 10rem);
+        }
+    }
+
+    .assignToPairSettingTimeAndPair {
+        background-color: colours.$white;
+        margin: 1rem 0 0;
+        min-height: 19.3rem;
+        padding-bottom: 1rem;
+
+        .assignToPairSettingItem {
+            padding-bottom: 0;
+        }
+    }
+
+    .assignNearestAsset {
+        background-color: colours.$white;
+        min-height: 22.5rem;
+        padding-bottom: 1rem;
+    }
+
+    .selectedPairDetailsSection {
+        .selectedPairDetailsSectionLabel {
+            text-transform: capitalize;
+            font-size: 1.25rem;
+            font-weight: normal;
+            color: colours.$slate;
+        }
+
+        .assignedPairAssetInfoRow {
+            justify-content: space-between;
+            width: calc(100% - 10rem);
+        }
+
+        .assignedPairAssetInfo {
+            align-items: center;
+            width: 50%;
+        }
+
+        .assignedPairAssetInfoImage {
+            background-color: colours.$powder;
+            height: 4rem;
+            margin-right: 1rem;
+            padding: 0.5rem;
+            width: 4rem;
+
+            .icon {
+                fill: colours.$white;
+                height: 3rem;
+                width: 3rem;
+            }
+        }
+
+        .textPlaceholder {
+            background-color: colours.$powder;
+            border-radius: 0.2rem;
+            height: 0.5rem;
+            margin-bottom: 0.4rem;
+            width: 5rem;
+        }
+    }
+
+    .addNewAlertRule {
+        margin-top: 1rem;
+    }
+
+    .autoscheduleResultTitle {
+        margin-bottom: 1.5rem;
+        width: 90%;
+    }
+
+    .conflictedJobsList {
+        padding: 1rem;
+
+        .conflictedJobsListContainer {
+            border: 0.1rem solid colours.$grey;
+            text-transform: capitalize;
+
+            .conflictedJobsListHeader {
+                background-color: colours.$dim;
+            }
+
+            .conflictedJobsListItemContainer {
+                max-height: 6.5rem;
+                overflow: auto;
+            }
+
+            .conflictedJobsListHeader, .conflictedJobsListItem {
+                align-items: center;
+                padding: 0.5rem 1rem;
+            }
+
+            .conflictedJobCheck {
+                width: 3rem;
+            }
+
+            .conflictedJobId {
+                padding: 0 0rem;
+                width: 6rem;
+            }
+
+            .conflictedJobName {
+                padding: 0 0rem;
+                width: calc(100% - 10rem);
+            }
+        }
+
+        .conflictedJobsListItem {
+            border-top: 0.1rem dashed colours.$powder;
+        }
+
+        .conflictedJobAction {
+            .icon {
+                cursor: pointer;
+                fill: colours.$steel;
+
+                &.icon-circle-with-cross {
+                    height: 1.5rem;
+                }
+            }
+        }
+    }
+
+    .btn.btnDisabled {
+        background-color: colours.$lightGray;
+    }
+
+    & + .modalBtnGroup {
+        padding-top: 1rem;
+        margin-bottom: 0;
+    }
+}

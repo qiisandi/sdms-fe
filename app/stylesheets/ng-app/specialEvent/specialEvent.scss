@@ -1,0 +1,13 @@
+@use "../../globals/animations";
+@use "../../globals/colours";
+@use "../../globals/icons";
+@use "../../globals/niceScroll";
+@use "../../globals/typography";
+
+.specialEventListView {
+    .hasLoadMore {
+        .tableContents {
+            height: calc(100vh - 15.25rem);
+        }
+    }
+}

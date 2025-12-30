@@ -1,0 +1,781 @@
+@use "../../globals/animations";
+@use "../../globals/colours";
+@use "../../globals/icons";
+@use "../../globals/niceScroll";
+@use "../../globals/typography";
+
+.rootContainer {
+    overflow-x: hidden;
+    #leftNavBar {
+        background-color: colours.$peacock;
+        color: colours.$white;
+        min-height: 100vh;
+        overflow: hidden;
+        position: absolute;
+        transition: width 0.1s linear 0s;
+        width: 4rem;
+        z-index: 3;
+        &:hover {
+            width: 13.85rem;
+        }
+        .logoContainer {
+            background-color: colours.$midnight;
+            height: 3.46rem;
+            position: relative;
+        }
+        .icon {
+            height: 2.2rem;
+            margin-right: 1rem;
+            width: 2.2rem;
+        }
+        .itemContainer {
+            align-items: center;
+            border-bottom: 0.1rem solid colours.$steel;
+            color: colours.$white;
+            cursor: pointer;
+            height: 3.9rem;
+            padding-left: 0.85rem;
+            z-index: 1;
+
+            @extend .easeInOut;
+
+            &:not(:nth-of-type(2)) {
+                border-top: none;
+            }
+            &:hover {
+                background-color: colours.$blue;
+            }
+            .stateName {
+                color: colours.$white;
+                text-transform: capitalize;
+                margin-top: auto;
+                margin-bottom: auto;
+                @include typography.generalTxt;
+            }
+        }
+    }
+    .rightBarContainer {
+        height: 100vh;
+        margin-left: 4rem;
+        z-index: 2; /* This is because the left side bar's item has a z-index of 1. They have to have the z-index of 1 because of the large trackSynq icon which is blocking the rest of the elements*/
+        width: calc(100% - 4rem);
+
+        .topNavBar {
+            color: colours.$white;
+            background-color: colours.$midnight;
+            box-shadow: 0 -0.31rem colours.$blue inset;
+            min-height: 3.77rem;
+
+            #tabsContainer {
+                margin: 1.3rem 0.5rem 0 0;
+                flex-grow: 1;
+
+                #tabContainer {
+                    align-items: center;
+                    background-color: colours.$mystic;
+                    border-top-left-radius: 0.23rem;
+                    border-top-right-radius: 0.23rem;
+                    cursor: pointer;
+                    height: 2.2rem;
+                    margin-right: 0.31rem;
+                    padding: 0.3rem 0.78rem 0;
+                    
+                    &:hover {
+                        background-color: colours.$mystic;
+                    }
+
+                    span {
+                        color: colours.$midnight;
+                        height: 1.3rem;
+                        margin: 0 0.38rem;
+                        max-width: 8.5rem;
+                        overflow: hidden;
+                        text-overflow: ellipsis;
+                        text-transform: uppercase;
+                        white-space: nowrap;
+
+                        @include typography.generalTxt;
+                    }
+
+                    &.isActiveTab {
+                        background-color: colours.$white;
+                        height: 2.5rem;
+                        padding-top: 0;
+                    }
+
+                    // &.isMev {
+                    //     background-color: #D29DFF; // $violet with opacity 50%
+                    // }
+                    // &.isFieldOperator {
+                    //     background-color: #FFD4A5; // $mango with opacity 50%
+                    // }
+                    // &.isCustomer {
+                    //     background-color: #AAFFDA; // $green with opacity 50%
+                    // }
+                    // &.isJob {
+                    //     background-color: #4CA5FF; // $blue with opacity 50%
+                    // }
+                }
+
+                #moreTabActionSheet {
+                    background-color: colours.$peacock;
+                    width: 2.31rem;
+                    margin-bottom: 0.31rem;
+                    padding: 0.69rem;
+                    border-top-left-radius: 0.23rem;
+                    border-top-right-radius: 0.23rem;
+                    #moreTabContainerBtn {
+                        .icon {
+                            fill: colours.$white;
+                            height: 0.92rem;
+                            width: 0.92rem;
+                        }
+                    }
+                    .moreTabContainer {
+                        max-height: 11rem;
+                        background-color: colours.$peacock;
+                        overflow-y: auto;
+                        padding: 0;
+                        width: 13.84rem;
+                        .tabContainerItem {
+                            align-items: center;
+                            height: 3.07rem;
+                            padding:0 0.76rem;
+                            .itemLbl {
+                                height: 1rem;
+                                overflow: hidden;
+                                text-overflow: ellipsis;
+                                padding: 0 10px 0 10px;
+                            }
+                            &.closeAll {
+                                text-transform: capitalize;
+                                &:hover {
+                                    background-color: colours.$pinkAlpha;
+                                }
+                            }
+                            &:hover {
+                                background-color: colours.$pale;
+                                color: colours.$codGray;
+
+                                .icon {
+                                    fill: colours.$peacock;
+                                }
+                            }
+                        }
+                        .icon {
+                            fill: colours.$white;
+                        }
+                    }
+                }
+
+                .icon {
+                    fill: colours.$blue;
+                    height: 1.5rem;
+                    width: 1.5rem;
+                }
+
+                .icon-user {
+                    fill: colours.$green;
+                }
+
+                .icon-key {
+                    fill: colours.$orange;
+                }
+
+                .icon-truck {
+                    fill: colours.$violet;
+                }
+                
+                .icon-cross {
+                    fill: colours.$darkGray;
+                    width: 1.2rem;
+
+                    &:hover {
+                        fill: colours.$red;
+                    }
+                }
+            }
+
+            #topNavRightContainer {
+                #addBtnActionSheet {
+                    margin: 1.08rem 0 0 0;
+                    .addBtnContainer {
+                        background-color: colours.$blue;
+                        margin: 0 1rem 0 0;
+                        padding: 0.78rem 1rem;
+                        border-top-left-radius: 0.23rem;
+                        border-top-right-radius: 0.23rem;
+                        cursor: pointer;
+                        justify-content: space-between;
+                        .addBtnLbl {
+                            text-transform: uppercase;
+                            color: colours.$white;
+                            margin: 0 0 0 0.38rem;
+                            @include typography.generalTxt;
+                        }
+                    }
+                    .blackHighlight {
+                        background-color: colours.$black;
+                    }
+                    #addMenuContainer {
+                        color: colours.$white;
+                        background-color: colours.$blue;
+                        padding: 0;
+                        .subMenuContainer {
+                            .header {
+                                text-align: center;
+                                text-transform: uppercase;
+                                padding: 1rem 1rem;
+                                font-size: 1em;
+                                background-color: colours.$codGray;
+                                border-right: 0.1rem solid colours.$mineShaft;
+                            }
+                            .subMenu {
+                                border-right: 0.1rem solid colours.$azureRadiance;
+                                text-align: center;
+                                padding: 1rem 1rem;
+                                cursor: pointer;
+                                height: 6rem;
+                                .subMenuLbl {
+                                    margin: 0.5rem 0 0 0;
+                                    text-transform: capitalize;
+                                }
+                            }
+                        }
+                        &.action-sheet {
+                            -webkit-transform: perspective(0.1rem) translateX(-70%) translateY(110%);
+                            transform: perspective(0.1rem) translateX(-70%) translateY(110%);
+                            &:after {
+                                content: none;
+                            }
+                            &:before {
+                                content: none;
+                            }
+                            &.is-active {
+                                -webkit-transform: translateX(-70%) translateY(95%);
+                                transform: translateX(-70%) translateY(95%);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        .innerViewContainer {
+            // flex: 1; /* same as flex: 1 1 auto; */
+            #bodyContainer {
+                background-color: colours.$mystic;
+            }
+        }
+
+        .lastUpdatedTimeStamp {
+            align-items: center;
+            align-self: center;
+            background-color: #354856;
+            border-radius: 0.3rem;
+            display: flex;
+            color: #ddd;
+            height: 1.6rem;
+            margin-right: 1rem;
+            padding: 0.3rem 1rem;
+            text-transform: capitalize;
+        }
+    }
+}
+
+#notificationActionSheet, #nonAlertNotificationActionSheet {
+    margin: 1.16rem 1.85rem 0 0;
+
+    .notificationsContainer {
+        color: colours.$darkGray;
+        padding: 0;
+        background-color: white;
+        width: 27rem;
+
+        .allNotificationContainer {
+            max-height: 30rem;
+            overflow-y: scroll;
+            overflow-x: hidden;
+
+            .actionableNotification {
+                cursor: pointer;
+            }
+
+            .defaultMessage {
+                text-transform: capitalize;
+                color: colours.$silver;
+                font-style: italic;
+            }
+
+            .allNotificationItem {
+                background-color: colours.$dim;
+                border: solid 0.1rem colours.$rockyGray;
+                border-bottom: none;
+                flex: 0 0 100%;
+                padding: 1rem 0;
+
+                &.isUnread {
+                    background-color: colours.$dim;
+                    color: colours.$blue;
+
+                    .allNotificationDuration {
+                        background-color: colours.$white;
+                    }
+                }
+
+                .allNotificationLbl {
+                    padding: 0 1rem;
+                    margin: auto 0;
+                    text-align: left;
+                    font-size: 1rem;
+                    line-height: 1.2rem;
+                    overflow-wrap: break-word;
+                    
+                    &.timestamp{
+                        color: colours.$silver;
+                        font-style: italic;                                        
+                    }
+                }
+
+                &.openAlert {
+                    background-color: colours.$pinkAlpha;
+
+                    .timestamp {
+                        color: colours.$slate;
+                    }
+                }
+                
+                .allNotificationDuration {
+                    background-color: colours.$lightGray;
+                    color: colours.$nimbusGray;
+                    text-align: center;
+                    padding: 0.5rem;
+                    border-radius: 2rem;
+                    margin: auto 0;
+                    width: 29%;
+                    line-height: 1.3rem;
+                }
+
+                .alertIconContainer {
+                    height: 2rem;
+                    margin-left: 0.5rem;
+                    width: 2rem;
+                }
+
+                .notificationItem {
+                    width: calc(100% - 3rem);
+                }
+            }
+        }
+
+        .loadMoreNotificationsContainer {
+            border-top: solid 0.1rem colours.$mischka;
+            cursor: pointer;
+            color: colours.$blue;
+            padding: 1rem;
+            text-align: center;
+            
+            .icon {
+                fill: colours.$blue;
+                height: 1.2rem;
+            }
+
+            span {
+                display: inline-block;
+                text-transform: uppercase;
+                vertical-align: middle;
+            }
+        }
+
+        .markAllAsReadContainer {
+            border: solid 0.1rem colours.$mischka;
+            padding: 1rem 0.5rem;
+            text-align: center;
+            text-transform: capitalize;
+            color: colours.$blue;
+            cursor: pointer;
+        }
+
+        &.action-sheet {
+            -webkit-transform: perspective(0.1rem) translateX(-84%) translateY(100%);
+            transform: perspective(0.1rem) translateX(-84%) translateY(100%);
+
+            &:after {
+                top: -9px;
+                left: 85%;
+            }
+
+            &:before {
+                top: -9px;
+                left: 85%;
+            }
+
+            &.is-active {
+                -webkit-transform: perspective(0.1rem) translateX(-84%) translateY(100%);
+                transform: perspective(0.1rem) translateX(-84%) translateY(100%);
+            }
+        }
+    }
+}
+
+#notificationActionSheet .allNotificationItem {
+    align-items: center;
+}
+
+.notificationContainer {
+    width: 1.46rem;
+    height: 1.77rem;
+    cursor: pointer;
+    position: relative;
+
+    .notificationCounter {
+        background-color: colours.$red;
+        border-radius: 0.8rem;
+        height: 1.75rem;
+        min-width: 1.75rem;
+        padding-top: 0.5rem;
+        position: absolute;
+        right: -45%;
+        text-align: center;
+        top: -50%;
+
+        @include typography.twoDownTxt;
+    }
+}
+
+#profileActionSheet {
+    .iconContainer {
+        align-items: center;
+        background-color: colours.$blue;
+        border-radius: 50%;
+        display: flex;
+        height: 3rem;
+        justify-content: center;
+        width: 3rem;
+
+        .icon-logo_tracksynq_short {
+            display: block;
+            margin: auto;
+            height: 100%;
+            width: 3rem;
+        }
+    }
+    .profileContainerBtns {
+        margin: 0.62rem 0 0 0;
+        
+        img {
+            height: 2.31rem;
+            width: 2.31rem;
+            border-radius: 50%;
+        }
+        .iconContainer {
+            border-radius: 50%;
+            height: 2.31rem;
+            width: 2.31rem;
+            display: flex;
+            .icon-logo_tracksynq_short {
+                height: 1.5rem;
+                width: 1.5rem;
+            }
+        }
+        .icon-arrow {
+            height: 1rem;
+            margin: 0.92rem 0.78rem 0 0.78rem;
+            width: 1rem;
+        }
+    }
+    .profileContainer {
+        color: colours.$codGray;
+        padding: 0;
+        background-color: colours.$white;
+        width: 20rem;
+        .roleLbl {
+            font-style: italic;
+            color: colours.$gray;
+        }
+        &.action-sheet {
+            -webkit-transform: translateX(-92%) translateY(113%);
+            transform: translateX(-92%) translateY(113%);
+            &:after {
+                top: -9px;
+                left: 88.5%;
+            }
+            &:before {
+                top: -9px;
+                left: 88.5%;
+            }
+            &.is-active {
+                transform: perspective(0.1rem) translateX(-92%) translateY(103%);
+                -webkit-transform: translateX(-92%) translateY(103%);
+            }
+        }
+        .topPart {
+            height: 50%;
+            border-bottom: solid 0.1rem colours.$powder;
+            padding: 1rem;
+            .picContainer {
+                margin: 0 1rem 0 0;
+                img {
+                    border-radius: 50%;
+                    height: 5rem;
+                    width: 5rem;
+                }
+            }
+            .infoContainer {
+                text-align: left;
+                justify-content: space-between;
+                .nameLbl {
+                    margin: 0 0 0.5rem 0;
+                    text-transform: capitalize;
+                    font-weight: bold;
+                }
+                .roleLbl {
+                    margin: 0 0 0.3rem 0;
+                    text-transform: capitalize;
+                }
+                .viewProfileBtn {
+                    padding: 0.5rem 0.3rem;
+                    color: colours.$white;
+                    border-radius: 5px;
+                    width: 6rem;
+                    background-color: colours.$blue;
+                    text-transform: capitalize;
+                    text-align: center;
+                }
+            }
+        }
+        .btmPart {
+            color: colours.$darkGray;
+            height: 4.5rem;
+            justify-content: space-between;
+            background-color: colours.$dim;
+            padding: 1rem;
+            text-align: center;
+        }
+    }
+}
+
+.newsFeedBar {
+    position: relative;
+
+    .openRightBarIcon {
+        background-color: colours.$sky;
+        cursor: pointer;
+        left: -2rem;
+        position: absolute;
+
+        .icon {
+            /*@extend .easeInOut;*/
+        }
+    }
+    
+    #jobUpdatesContainer {
+        background-color: colours.$white;
+        border-left: 0.1rem solid colours.$mystic;
+        height: calc(100vh - 4rem);
+        overflow: hidden;
+        width: 20rem;
+
+        .titleContainer {
+            align-items: center;
+            display: flex;
+            justify-content: space-between;
+            padding: 1rem;
+        }
+
+        .loadMoreContainer {
+            background-color: rgba(245, 247, 250, 1);
+            border-radius: 0.2rem;
+            height: 1.8rem;
+            padding: 0.2rem;
+        }
+
+        .jobUpdateContainer {
+            background-color: colours.$white;
+            
+            .jobUpdateItems {
+                height: calc(100vh - 11.1rem);
+                overflow-y: auto;
+            }
+
+            .jobUpdateItem {
+                background-color: colours.$white;
+                border-top: 0.1rem dashed colours.$powder;
+                padding: 0 1.54rem;
+                @extend .easeInOut;
+
+                &:hover {
+                    background-color: colours.$whiteAlpha;    
+                }
+
+                &.urgent {
+                    background-color: colours.$pink;
+                    @extend .easeInOut;
+
+                    &:hover {
+                        background-color: colours.$pinkAlpha;    
+                    }
+                }
+            }
+
+            .innerJobUpdateItem {
+                border-left: 0.1rem solid colours.$silver;
+                padding: 1.16rem 0.78rem;
+                position: relative;
+
+                &.urgent {
+                    border-left: 0.1rem solid colours.$red;
+
+                    .jobUpdateTitle {
+                        margin-top: 1.54rem;
+                    }
+                }
+
+                .outerCircleDot {
+                    background-color: colours.$white;
+                    border-radius: 50%;
+                    height: 0.85rem;
+                    left: -0.5rem;
+                    position: absolute;
+                    top: 1.1rem;
+                    width: 0.85rem;
+                    
+                    &.urgent {
+                        background-color: colours.$pink;
+                    }
+
+                    .innerCircleDot {
+                        background-color: colours.$silver;
+                        border-radius: 50%;
+                        height: 0.54rem;
+                        left: 0.2rem;
+                        position: relative;
+                        top: 0.2rem;
+                        width: 0.54rem;
+                        
+                        &.urgent {
+                            background-color: colours.$red;
+                        }
+                    }
+                }
+                
+                .urgentLbl {
+                    background-color: colours.$red;
+                    color: colours.$white;
+                    text-transform: uppercase;
+                    margin: 0 0 1.16rem 0;
+                    padding: 0.38rem;
+                    @include typography.twoDownTxt;
+                }
+
+                .jobUpdateTitle {
+                    color: colours.$codGray;
+                    text-transform: uppercase;
+                    text-align: left;
+                    @include typography.headerTxt;
+                }
+
+                .message {
+                    color: colours.$steel;
+                    margin: 1.16rem 0;
+                    text-align: left;
+                    @include typography.generalTxt;
+                }
+
+                .time {
+                    color: colours.$gray;
+                    text-align: left;
+                    @include typography.noteTxt;
+                }
+            }
+        }
+
+        .loadMoreUpdatedJobs {
+            border-left: none;
+            border-top: 0.1rem solid colours.$powder;
+            align-items: center;
+            height: 3.25rem;
+            justify-content: center;
+        }
+    }
+}
+
+.loadMoreContainer {
+    background-color: colours.$white;
+    border: 0.1rem solid colours.$mystic;
+    color: colours.$blue;
+    cursor: pointer;
+    height: 2.75rem;
+
+    .loadMoreSubContainer {
+        align-items: center;
+        margin: 0 auto;
+        text-align: center;
+        width: 10rem;
+    }
+
+    .loadMoreLbl {
+        margin: 0 0 0 0.5rem;
+        text-transform: capitalize;
+        @include typography.generalTxt;
+    }
+}
+
+svg.loadingIcon {
+    fill: colours.$blue;
+    height: 1.3rem;
+    width: 1.3rem;
+
+    &.isLoading {
+        -webkit-animation: spin 1.5s linear infinite;
+        -moz-animation: spin 1.5s linear infinite;
+        animation: spin 1.5s linear infinite;
+    }
+}
+
+.switchToggle {
+    border: 0.1rem colours.$slate;
+    border-radius: 2rem;
+    background-color: colours.$silver;
+    cursor: pointer;
+    height: 1.5rem;
+    position: relative;
+    width: 3rem;
+    @extend .easeInOut;
+
+    &:hover {
+        background-color: colours.$blue;
+    }
+
+    &::after {
+        background-color: colours.$white;
+        border: 0.1rem solid colours.$slate;
+        border-radius: 50%;
+        content: " ";
+        display: inline-block;
+        height: 1.3rem;
+        left: 0.1rem;
+        position: absolute;
+        transition: all 0.2s ease;
+        top: 0.1rem;
+        width: 1.3rem;
+        z-index: 9;
+    }
+
+    &.on {
+        background-color: colours.$blue;
+
+        &::after {
+            left: 1.6rem;
+        }
+    }
+
+    &.disabled {
+        cursor: not-allowed;
+    }
+
+    &.disabled_mouse_pointer {
+        cursor: not-allowed;
+        pointer-events: none;
+        background-color: colours.$lightBlueDisabled;
+    }
+}

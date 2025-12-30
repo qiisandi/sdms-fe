@@ -1,0 +1,121 @@
+<div class="flexDown jobUploadContainer">
+    <div class="flexAcross contentTabsList" ng-if='!misc.dataTableObj.list.length'>
+        <div class="contentTab" ng-click="changeView('multiple_job_upload')" ng-class="{'active': activeView == 'multiple_job_upload'}">{{'JOB_UPLOAD.UPLOAD_JOBS_LABEL'| translate}}</div>
+        <div class="contentTab" ng-click="changeView('job_template_upload')" ng-class="{'active': activeView == 'job_template_upload'}">{{'JOB_UPLOAD.UPLOAD_JOB_TEMPLATE_LABEL'| translate}}</div>
+    </div>
+
+    <div class="flexAcross">
+        <div class="jobUploadDownloadUnit" ng-if='!misc.dataTableObj.list.length'>
+            <button class="btn btnPrimary clickable" ngf-select="checkFileType(misc.jobsFile)" ng-model="misc.jobsFile" name="file" ngf-accept="'.xlsx,.csv'" ngf-max-size="20MB">
+                <svg class="icon icon-report-with-arrow">
+                    <use xlink:href="{{::$root.iconPath('icon-report-with-arrow', false)}}"/>
+                </svg>
+                {{::'JOB_UPLOAD.BROWSE_FILE_BUTTON' | translate}}
+            </button>
+
+            <div class="sampleDownloadContainer" ng-if="!misc.dataTableObj.list.length && activeView == 'multiple_job_upload'">
+                {{::'JOB_UPLOAD.CLICK_HERE_TO_DOWNLOAD_LABEL' | translate}}
+                <span ng-click="downloadJobsTemplate('csv')">CSV</span> or
+                <span ng-click="downloadJobsTemplate('xlsx')">EXCEL</span> sample. {{::'JOB_UPLOAD.MAX_JOB_NUMBER_LABEL' | translate}}
+            </div>
+
+            <div class="sampleDownloadContainer" ng-if="!misc.dataTableObj.list.length && activeView == 'job_template_upload'">
+                {{::'JOB_UPLOAD.CLICK_HERE_TO_DOWNLOAD_LABEL' | translate}}
+                <span ng-click="downloadJobsTemplate('csv')">CSV</span> or
+                <span ng-click="downloadJobsTemplate('xlsx')">EXCEL</span> template. {{::'JOB_UPLOAD.MAX_JOB_NUMBER_LABEL' | translate}}
+            </div>
+
+            <div ng-if="!misc.dataTableObj.list.length && activeView == 'job_template_upload' && isTemplateExists">
+                <hr>
+                <div class="sampleDownloadContainer">
+                    {{::'JOB_UPLOAD.CLICK_HERE_TO_DOWNLOAD_EXISTING_LABEL' | translate}}
+                    <span ng-click="downloadExistingTemplate('csv')">CSV</span> or
+                    <span ng-click="downloadExistingTemplate('xlsx')">EXCEL</span> format
+                </div>
+            </div>
+
+            <span class="dateTypeInfo">
+                <svg class="icon orange alert icon-circle-with-i">
+                    <use xlink:href="{{::$root.iconPath('icon-circle-with-i', false)}}"/>
+                </svg>
+                {{::'JOB_UPLOAD.SUPPORTED_DATE_FORMAT_MSG' | translate}}
+            </span>
+        </div>
+
+        <div class="flexAcross flexStretch selectedFileDetails" ng-class="{'selectedFileSection': !misc.dataTableObj.list.length}">
+            <div ng-if="misc.jobsFile">
+                <span class="fileNameLbl"> {{::'JOB_UPLOAD.UPLOAD_FILE_NAME_LABEL' | translate}} : </span>
+                <span class="selectedFileName">
+                    {{misc.jobsFile.name}}
+                    <span class="selectedFileSize">{{(misc.jobsFile.size/1000 | number:1) + 'KB'}}</span>
+                <span title="{{::'MISC.REMOVE' | translate}}">
+                    	<svg class="icon icon-cross clickable" ng-click="deleteFileSelection()">
+                            <use xlink:href="{{::$root.iconPath('icon-cross', false)}}"/>
+                        </svg>
+                    </span>
+                </span>
+                <span class="clickable uploadJobsFileBtn" ng-click="uploadFile(misc.jobsFile)" ng-disabled="misc.jobsFile==undefined" ng-class="{'btnDisabled': misc.jobsFile==undefined}" ng-if='!misc.dataTableObj.list.length'>
+                    <svg class="icon icon-cloud">
+                        <use xlink:href="{{::$root.iconPath('icon-cloud', false)}}"/>
+                    </svg>
+                    {{::'JOB_UPLOAD.UPLOAD_FILE_BUTTON' | translate}}
+                </span>
+            </div>
+
+            <p ng-if="!misc.jobsFile && misc.dataTableObj.list.length == 0" class="fileUploadSms">{{::'JOB_UPLOAD.FILE_UPLOAD_MESSAGE' | translate}}</p>
+        </div>
+    </div>
+
+    <div class="flexAcross flexStretch selectedFileDetails" ng-if="misc.isJobValidatedFromScheduler && misc.dataTableObj.list.length" ng-class="{'selectedFileSection': !misc.dataTableObj.list.length}">
+        <div>
+            <span class="fileNameLbl"> {{::'JOB_UPLOAD.UPLOAD_FILE_NAME_LABEL' | translate}} : </span>
+            <span class="selectedFileName">
+                {{misc.validatedJobsFromScheduler.file}}
+                <span class="selectedFileSize">{{(misc.validatedJobsFromScheduler.size/1000 | number:1) + 'KB'}}</span>
+            <span title="{{::'MISC.REMOVE' | translate}}">
+                	<svg class="icon icon-cross clickable" ng-click="deleteFileSelection()">
+                        <use xlink:href="{{::$root.iconPath('icon-cross', false)}}"/>
+                    </svg>
+                </span>
+            </span>
+        </div>
+
+        <div class="btn btnPrimary clickable uploadMultipleJobBtn" ng-if="misc.dataTableObj.showJobCreationBtn && activeView == 'multiple_job_upload'" ng-click="saveValidatedJobsArray()">
+            <svg class="icon icon-circle-with-plus">
+                <use xlink:href="{{::$root.iconPath('icon-circle-with-plus', false)}}"/>
+            </svg> {{::'JOB_UPLOAD.UPLOAD_MULTIPLE_JOBS_BUTTON' | translate}}
+        </div>
+
+        <div class="btn btnPrimary clickable uploadMultipleJobBtn" ng-if="misc.dataTableObj.showJobCreationBtn && activeView == 'job_template_upload'" ng-click="saveValidatedJobsArray()">
+            <svg class="icon icon-circle-with-plus">
+                <use xlink:href="{{::$root.iconPath('icon-circle-with-plus', false)}}"/>
+            </svg> {{::'JOB_UPLOAD.UPLOAD_JOBS_TEMPLATE_BUTTON' | translate}}
+        </div>
+    </div>
+
+    <div class="uploadedJobsList" ng-if="!misc.dataTableObj.list.length && activeView == 'multiple_job_upload' && misc.unhandledUploadJobsDataTableObj.list.length > 0">
+        <div class="sectionHeader">{{'JOB_UPLOAD.UNHANDLED_UPLOAD_JOBS_LABEL'| translate}} <strong> ( {{misc.unhandledUploadJobsDataTableObj.list.length}} )</strong></div>
+        <ts-data-table data="misc.unhandledUploadJobsDataTableObj" call-back-obj="checkIfJobsToBeLoadedFromScheduledResponse(scheduleId, scheduleType)" remove-unhandled-req="deleteUnhandledJob(reqId)"></ts-data-table>
+    </div>
+
+    <div class="uploadedJobsList" ng-if="!misc.dataTableObj.list.length && activeView == 'job_template_upload' && misc.unhandledTemplateJobsDataTableObj.list.length > 0">
+        <div class="sectionHeader">{{'JOB_UPLOAD.UNHANDLED_UPLOAD_JOB_TEMPLATE_LABEL'| translate}} <strong> ( {{misc.unhandledTemplateJobsDataTableObj.list.length}} )</strong></div>
+        <ts-data-table data="misc.unhandledTemplateJobsDataTableObj" call-back-obj="checkIfJobsToBeLoadedFromScheduledResponse(scheduleId, scheduleType)" remove-unhandled-req="deleteUnhandledJob(reqId)"></ts-data-table>
+    </div>
+
+    <div class="fileErrorWarningContainer" ng-if="!misc.dataTableObj.showJobCreationBtn && misc.dataTableObj.list.length">
+        <svg class="icon icon-warning">
+            <use xlink:href="{{::$root.iconPath('icon-warning', false)}}"/>
+        </svg> {{::'JOB_UPLOAD.MULTIPLE_JOB_CREATION_WARNING_MESSAGE' | translate}}
+        <div class="jobUploadErrorList" ng-show="columnsWithProblem.length > 0">
+            {{::'JOB_UPLOAD.MULTIPLE_JOB_CREATION_ERRONOUS_COLUMNS_MESSAGE' | translate}}
+            <ul>
+                <li ng-repeat="columnName in columnsWithProblem | orderBy: 'columnName' "> {{columnName}} </li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="jobUploadListTable" ng-if='misc.dataTableObj.list.length' ng-class="{'errorPresent': !misc.dataTableObj.showJobCreationBtn && misc.dataTableObj.list.length}">
+        <ts-data-table data="misc.dataTableObj"></ts-data-table>
+    </div>
+</div>

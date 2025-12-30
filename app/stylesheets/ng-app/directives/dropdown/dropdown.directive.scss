@@ -1,0 +1,216 @@
+$inputBgColor: #e2e9f0;
+$hoverColor: #fbfcfc;
+
+@use "../../../globals/animations";
+@use "../../../globals/colours";
+@use "../../../globals/icons";
+@use "../../../globals/niceScroll";
+@use "../../../globals/typography";
+
+
+.dropdownDirectiveContainer {
+    position: relative;
+    .dropdownContainer {
+        background-color: colours.$powder;
+        color: colours.$peacock;
+        cursor: pointer;
+        justify-content: space-between;
+        padding: 1rem;
+        
+        .dropdownPlaceholder {
+            max-width: 80%;
+            text-transform: uppercase;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        svg.icon-arrow {
+            fill: colours.$black;
+            width: 1.5rem;
+            height: 1rem;
+        }
+        &.zoneDropDownContainer {
+            border: 1px solid #bbb;
+            background: #fff;
+            color: #000;
+            padding: 0.6rem;
+            
+            &.disabled {
+                background-color: colours.$grey;
+                cursor: default;
+            }
+        }
+    }
+    .dropdownArea {
+        background-color: colours.$dim;
+        border-color: colours.$grayChateau;
+        border-style: solid;
+        border-width: 0 0.1rem 0.1rem;
+        position: absolute;
+        left: 0;
+        height: 7rem;
+        overflow-y: auto;
+        color: colours.$peacock;
+        transition: transform 0.3s linear;
+        transform-origin: top left;
+        width: 100%;
+        z-index: 9;
+        &.ng-hide {
+            transform: scale(1, 0);
+        }
+        .inputContainer {
+            background-color: $inputBgColor;
+            padding: 0 1rem;
+            justify-content: space-between;
+            input {
+                background-color: $inputBgColor;
+                border: none;
+                width: 98%;
+                margin: 0;
+                padding: 0;
+            }
+            input:focus {
+                outline: none;
+            }
+            svg.icon-magnifying-glass {
+                fill: colours.$darkGray;
+                margin: auto;
+            }
+        }
+
+        .listContainer {
+
+            .itemContainer {
+                background-color: colours.$powder;
+                border-bottom: 0.1rem solid colours.$silver;
+                padding: 1rem;
+                width: 100%;
+                @extend .easeInOut;
+
+                &:last-child {
+                    border-bottom: none;
+                }
+
+                &.zoneListContainer {
+                    align-items: center;
+                    max-width: 100%;
+                    padding: 0.5rem;
+                }
+
+                &:hover {
+                    background-color: colours.$peacock;
+                    color: colours.$white;
+                    cursor: pointer;
+
+                    .icon {
+                        fill: colours.$white;
+                    }
+                }
+            }
+
+            .textContainer {
+                max-width: 80%;
+                text-transform: uppercase;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+            }
+
+            .icon {
+                fill: colours.$blue;
+                height: 1.2rem;
+                margin-left: 0.5rem;
+                width: 1.2rem;
+                @extend .easeInOut;
+            }
+        }
+    }
+}
+
+.tooltipContainer, .uploadedJobTooltipContainer {
+    img {
+        max-width: 100%;
+        max-height: 5rem;
+    }
+    &[style] {
+        visibility: hidden !important;
+    }
+    &._720kb-tooltip {
+        padding: 1rem;
+        background-color: colours.$peacock;
+        width: 20rem;
+    }
+    &._720kb-tooltip._720kb-tooltip-open[style] {
+        z-index: 1000;
+        visibility: visible !important;
+    }
+    .fieldOperatorContainer {
+        width: 100%;
+        .title {
+            text-transform: uppercase;
+            font-size: 1rem;
+        }
+        .detailsContainer {
+            margin: 0.5rem 0 0 0;
+            max-width: 100%;
+            width: 100%;
+            .detailsLbls {
+                display: flex;
+                justify-content: center;
+                margin: 0 1rem;
+                text-align: left;
+                & p {
+                    text-transform: capitalize;
+                    margin: 0;
+                }
+            }
+        }
+    }
+    .mevContainer {
+        width: 100%;
+        margin: 1rem 0 0 0;
+        .title {
+            text-transform: uppercase;
+            font-size: 1rem;
+        }
+        .detailsContainer {
+            margin: 0.5rem 0 0 0;
+            max-width: 100%;
+            width: 100%;
+            .detailsLbls {
+                display: flex;
+                justify-content: center;
+                margin: 0 1rem;
+                text-align: left;
+                & p {
+                    text-transform: capitalize;
+                    margin: 0;
+                }
+            }
+        }
+    }
+    ._720kb-tooltip-caret::after {
+        border-top-color: colours.$peacock;
+    }
+    
+    .eventTooltipMapContainer {
+        height: 14rem;
+        width: 18rem;
+
+        .noLocationAlert {
+            background-color: colours.$peacock;
+            color: colours.$orange;
+            font-size: 0.85rem;
+            padding: 0.5rem;
+
+            .icon-triangle-alert {
+                height: 1.5rem;
+                margin-right: 0.2rem;
+                stroke: colours.$orange;
+                stroke-width: 0.15rem;
+                vertical-align: middle;
+                width: 1.5rem;
+            }
+        }
+    }
+}

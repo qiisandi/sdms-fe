@@ -1,0 +1,48 @@
+<div class="mainContainerWithPadding flexDown jobsViewMainContainer">
+    <div class="flexAcross searchTabsButtonsGroup">
+        <div class="flexAcross searchContainer disabled" ng-show="false">
+            <input placeholder="{{::'MISC.SEARCH_WORKBENCH_PLACEHOLDER' | translate}}" ng-model="query" ng-disabled="true">
+            <div class="iconContainer clickable">
+                <svg class="icon icon-magnifying-glass">
+                    <use xlink:href="{{::iconPath('icon-magnifying-glass', false)}}"></use>
+                </svg>
+            </div>
+        </div>
+
+        <div class="flexAcross viewmodeTabsGroup">
+            <div class="viewmodeTab listViewTabContainer" ng-click="vm.activateViewTab('listView')" tooltips tooltip-title="{{'JOBS_TABS.LIST_VIEW' | translate}}" tooltip-side="bottom" tooltip-speed="fast" tooltip-class="viewTabTooltipContainer">
+                <svg class="icon icon-list">
+                    <use xlink:href="{{::iconPath('icon-list', false)}}"></use>
+                </svg>
+            </div>
+            <div class="viewmodeTab calendarViewTabContainer" ng-click="vm.activateViewTab('calendarView')" tooltips tooltip-title="{{'JOBS_TABS.CALENDAR_VIEW' | translate}}" tooltip-side="bottom" tooltip-speed="fast" tooltip-class="viewTabTooltipContainer">
+                <svg class="icon icon-calendar-list">
+                    <use xlink:href="{{::iconPath('icon-calendar-list', false)}}"></use>
+                </svg>
+            </div>
+            <div class="viewmodeTab mapViewTabContainer viewTabContainer active" tooltips tooltip-title="{{'JOBS_TABS.MAP_VIEW' | translate}}" tooltip-side="bottom" tooltip-speed="fast" tooltip-class="viewTabTooltipContainer">
+                <svg class="icon icon-route-map">
+                    <use xlink:href="{{::iconPath('icon-route-map', false)}}"></use>
+                </svg>
+            </div>
+            <div class="viewmodeTab autoScheduleViewTabContainer viewTabContainer" ng-click="vm.activateViewTab('autoScheduleView')" tooltips tooltip-title="{{'JOBS_TABS.OPTIMISE_JOBS_VIEW' | translate}}" tooltip-side="bottom" tooltip-speed="fast" tooltip-class="viewTabTooltipContainer">
+                <svg class="icon icon-optimize">
+                    <use xlink:href="{{::iconPath('icon-optimize', false)}}"></use>
+                </svg>
+            </div>
+        </div>
+
+        <button class="btn btnPrimary addNew" ng-click="vm.newXXX(btn)" ng-if="vm.permission.isNewJobAvailable">
+            <svg class="icon icon-circle-with-plus"> <use xlink:href="{{::iconPath('icon-circle-with-plus', false)}}"/> </svg>
+            <span class="btnText">{{'JOB_FORM.NEW_JOB' | translate}}</span>
+        </button>
+    </div>
+
+    <h2 class="contentHeader activeJobsListViewHeader">{{'JOBS_TABS.MAP_VIEW' | translate}}</h2>
+
+    <!-- ng-if is used here instead of ng-show due to CSS issue with OL3 zoomslider when using ng-show.
+         Since there is no detriment performance-wise, can continue to use ng-if -->
+    <div class="mapViewContainer mapViewOnly">
+        <ts-map mode="default" map-data="vm.mapDataObj" show-route="vm.showRoute" show-track="vm.showTrack"></ts-map>
+    </div>
+</div>

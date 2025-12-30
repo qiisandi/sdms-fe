@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generator: Adobe Illustrator 22.0.1, SVG Export Plug-In . SVG Version: 6.00 Build 0)  -->
+<svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+	 width="30.5px" height="24px" viewBox="0 0 30.5 24" style="enable-background:new 0 0 30.5 24;" xml:space="preserve">
+<style type="text/css">
+	.st0{fill:#FFFFFF;}
+	.st1{fill:#8C4D0E;}
+	.st2{fill:#D8292F;}
+</style>
+<g>
+	<g>
+		<g>
+			<g>
+				<circle class="st0" cx="12.4" cy="12" r="12.2"/>
+			</g>
+		</g>
+		<g>
+			<g>
+				<circle class="st1" cx="12.4" cy="12" r="11.4"/>
+			</g>
+		</g>
+		<g>
+			<g>
+				<g>
+					<g>
+						<path class="st0" d="M18.5,7h-3V6.3c0-0.7-0.5-1.2-1.2-1.2h-3.7c-0.7,0-1.2,0.5-1.2,1.2V7h-3C5.7,7,5.1,7.5,5.1,8.2V10v1.2
+							h5.6v-0.7c0-0.2,0.2-0.5,0.5-0.5h2.5c0.2,0,0.5,0.2,0.5,0.5v0.7h5.6V10V8.2C19.8,7.5,19.2,7,18.5,7z M14.1,13.1
+							c0,0.2-0.2,0.5-0.5,0.5h-2.5c-0.2,0-0.5-0.2-0.5-0.5v-0.5H5.1V13v3c0,0.7,0.5,1.2,1.2,1.2h12.2c0.7,0,1.2-0.5,1.2-1.2v-3v-0.5
+							h-5.6V13.1z"/>
+					</g>
+				</g>
+			</g>
+		</g>
+	</g>
+	<g>
+		<circle class="st0" cx="23" cy="12" r="7.6"/>
+	</g>
+	<g>
+		<g>
+			<circle class="st2" cx="23" cy="12" r="6.9"/>
+		</g>
+	</g>
+	<g>
+		<g>
+			<path class="st0" d="M25.6,15c-0.1,0-0.2,0-0.3-0.1L20,9.6c-0.1-0.1-0.1-0.4,0-0.5s0.4-0.1,0.5,0l5.3,5.3c0.1,0.1,0.1,0.4,0,0.5
+				C25.8,15,25.7,15,25.6,15z"/>
+		</g>
+		<g>
+			<path class="st0" d="M20.3,15c-0.1,0-0.2,0-0.3-0.1c-0.1-0.1-0.1-0.4,0-0.5L25.3,9c0.1-0.1,0.4-0.1,0.5,0s0.1,0.4,0,0.5l-5.3,5.3
+				C20.5,15,20.4,15,20.3,15z"/>
+		</g>
+	</g>
+</g>
+</svg>

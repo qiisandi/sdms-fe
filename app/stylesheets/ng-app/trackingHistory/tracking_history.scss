@@ -1,0 +1,387 @@
+@use "../../globals/animations";
+@use "../../globals/colours";
+@use "../../globals/icons";
+@use "../../globals/niceScroll";
+@use "../../globals/typography";
+.loadHistory {
+    background: colours.$white;
+    margin-bottom: 1rem;
+    padding: 1rem;
+
+    .txtContainer {
+        padding: 0 0.5rem;
+        width: calc(25% - 2.5rem);
+
+        .btn-positive {
+            margin: 0.2rem;
+        }
+        .optionLbl {
+            text-transform: capitalize;
+        }
+        ._720kb-datepicker-calendar {
+            display: none;
+        }
+        ._720kb-datepicker-open {
+            display: inline-block;
+        }
+        &.required svg.requiredAlert {
+            bottom: 1.8rem;
+        }
+        &.required select {
+            margin-bottom: 0;
+        }
+        &.createNewLabel {
+            margin-top: .5rem;
+        }
+    }
+
+    .buttonContainer {
+        align-items: center;
+        display: flex;
+        justify-content: flex-end;
+        width: 10rem;
+    }
+
+    .txtContainer:first-child {
+
+        input[type=text] {
+            margin-bottom: 0;
+        }
+
+        &.required svg.requiredAlert{
+            bottom: 1.4rem;
+            right: 1rem;
+        }
+
+        .formErrorMessage {
+            bottom: 0.3rem;
+            left: 0.5rem;
+        }
+    }
+}
+
+.trackingHistoryCollapseToggle {
+    padding: 0;
+
+    .icon {
+        fill: colours.$peacock;
+
+        @extend .easeInOut;
+    }
+}
+
+.historyDetailsContainer {
+    background-color: colours.$white;
+    height: 17.25rem;
+    margin-bottom: 1rem;
+
+    @extend .easeInOut;
+
+    .currentFieldOfficer {
+        border-bottom: 0.1rem dashed colours.$powder;
+        padding: 1rem 1rem 0.5rem;
+        .historyDetailsLbl {
+            width: 6rem;
+            &::after {
+                content: ":";
+            }
+        }
+    }
+
+    .historyDetails {
+        padding: 1rem 1rem 0;
+        width: 33.33%;
+
+        .sectionHeader {
+            .infoTooltip {
+                .icon-circle-with-i {
+                    fill: colours.$sky;
+                }
+            }
+        }
+        
+        &:nth-child(2), &:nth-child(3) {
+            border-color: colours.$lightGray;
+            border-style: solid;
+            border-width: 0 0.1rem;
+        }
+    }
+
+    .historyDetailsItems {
+        border-bottom: 0.1rem dashed colours.$dim;
+        justify-content: space-between;
+        margin-bottom: 0.5rem;
+        padding-bottom: 0.5rem;
+
+        &:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+    }
+
+    .historyDetailsLbl {
+        font-weight: bold;
+        text-transform: capitalize;
+    }
+
+    &.trackingHistoryCollapsed {
+        height: 0;
+        margin: 0;
+        opacity: 0;
+        overflow: hidden;
+    }
+}
+
+.jobHistorySummaryJobList,
+.historyAlertList {
+    height: 50vh;
+    overflow: auto;
+    .jobHistorySummaryJobListHeader,
+    .jobHistorySummaryJobListItem,
+    .historyAlertListItem {
+        justify-content: space-between;
+        padding: 0.5rem;
+    }
+    .jobHistorySummaryJobListHeader {
+        background-color: colours.$powder;
+    }
+    .jobHistorySummaryJobListItem,
+    .historyAlertListItem {
+        @extend .easeInOut;
+        .clickable {
+            color: colours.$blue;
+            cursor: pointer;
+        }
+        &:nth-child(odd) {
+            background-color: colours.$mystic;
+        }
+        &:hover {
+            background-color: colours.$dim;
+        }
+        .icon-alert {
+            fill: colours.$orange;
+        }
+    }
+
+    .jobHistorySummaryJobId {
+        width: 5rem;
+    }
+
+    .jobHistorySummaryJobName, .jobHistorySummaryJobLocation {
+        width: calc(50% - 2rem);
+    }
+}
+
+.trackingTimeSpanContainer {
+    .trackingTimeSpan {
+        flex-grow: 1;
+        position: relative;
+        text-align: center;
+        width: 4.16%;
+
+        &::after {
+            background-color: colours.$powder;
+            border-radius: 50%;
+            content: " ";
+            display: inline-block;
+            height: 0.4rem;
+            position: absolute;
+            right: -0.2rem;
+            top: calc(50% - 0.2rem);
+            width: 0.4rem;
+        }
+
+        &:last-child::after {
+            display: none;
+        }
+    }
+}
+
+@keyframes trackingProgress {
+    0%   { background-color: colours.$red; }
+    100% { background-color: colours.$blue; }
+}
+
+.trackingTimePlotArea, .historyTrackingTimePlotArea {
+    background-color: colours.$dim;
+    border-radius: 0.2rem;
+    height: 0.5rem;
+    margin-top: 2rem;
+    position: relative;
+
+    .trackElement, .alertElement {
+        position: absolute;
+    }
+
+    .trackElement {
+        border-radius: 0.2rem;
+        height: 0.5rem;
+        top: 0;
+        @extend .easeInOut;
+
+        &.timelineProgress {
+            animation: trackingProgress 1s infinite;
+            box-shadow: 0 0 0.5rem #ccc;
+            height: 0.70rem;
+            top: -0.15rem;
+        }
+    }
+
+    .alertElement {
+        top: -1.7rem;
+
+        .icon {
+            height: 1.5rem;
+            width: 1.5rem;
+            
+            &.icon-pointer {
+                fill: colours.$green;
+            }
+
+            &.icon-alert {
+                fill: colours.$red;
+            }
+        }
+    }
+}
+
+.trackingTimeline {
+    background-color: colours.$white;
+    margin-bottom: 1rem;
+    padding: 1rem 1rem 0;
+    position: relative;
+    overflow: auto;
+
+    .trackingTimelineScroller {
+        margin-bottom: 1.5rem;
+        min-width: 90rem;
+        padding-right: 1rem;
+    }
+
+    .timeElement {
+        border-right: 0.1rem dashed colours.$red;
+        height: 100%;
+        position: absolute;
+        top: 0;
+        width: 0;
+
+        &::before {
+            border-color: colours.$red transparent transparent;
+            border-style: solid;
+            border-width: 0.4rem;
+            content: " ";
+            display: inline-block;
+            height: 0;
+            left: -0.3rem;
+            position: absolute;
+            top: 0;
+            width: 0;
+        }
+    }
+}
+
+#map.historyMap {
+    height: calc(100vh - 47.25rem);
+    position: relative;
+
+    @extend .easeInOut;
+
+    &.historyMapExpanded {
+        height:  calc(100vh - 29rem);
+    }
+    
+    .ol-overlay-container {
+        margin: 0.5rem;
+    }
+}
+
+.trackingHistoryMap {
+    height: calc(100vh - 32rem);   
+}
+
+.anim-marker {
+  background-color: colours.$blue;
+  border: 0.3rem solid colours.$whiteGamma;
+  border-radius: 50%;
+  left: -7px;
+  padding: 0.5rem;
+  position: absolute;
+  top: -6px;
+}
+
+.videoPlayBackToolBar {
+    align-items: center;
+    background-color: colours.$white;
+    border-top: 0.1rem solid colours.$powder;
+    height: 3.5rem;
+    padding: 0 1rem;
+
+    .videoPlayBackControlGroup {
+        margin-right: 1rem;
+    }
+
+    .icon {
+        fill: colours.$slate;
+        @extend .easeInOut;
+    }
+
+    .icon-prev, .icon-next {
+        width: 1.3rem;
+    }
+
+    .videoPlayBackInfo, .exportHistory {
+        align-items: center;
+        width: 28rem;
+    }
+
+    .videoPlayBackControlGroup {
+        align-items: center;
+        display: flex;
+        justify-content: center;
+        margin: 0 auto;
+        width: 9rem;
+    }
+
+    .videoPlayBackControl {
+        cursor: pointer;
+        margin: 0 0.5rem;
+
+        &.disabled {
+            cursor: not-allowed;
+        }
+
+        &:hover {
+            .icon {
+                fill: colours.$peacock;
+            }
+        }
+
+        &.fastBackwardPlay {
+            margin-left: 0;
+        }
+
+        &.fastForwardPlay {
+            margin-right: 0;
+        }
+    }
+
+    .videoPlayBackInfo strong {
+        margin-right: 0.5rem;
+    }
+
+    .dropdown {
+        margin-bottom: 0;
+    }
+
+    .playbackTime {
+        margin: 0 1rem;
+    }
+
+    .speedFactor {
+        align-items: center;
+    }
+
+    .exportHistory {
+        text-align: right;
+    }
+}

@@ -1,0 +1,45 @@
+#liveViewMap {
+    width: 100%;
+    height: 100%;
+}
+
+#zoneViewMap {
+    width: 100%;
+    height: 100%;
+
+    .routeProjection {
+        bottom: 5.5rem;
+    }
+
+    .ol-scale-line.ol-unselectable {
+        bottom: 1rem;
+        left: 1rem;
+        right: auto;
+    }
+
+    .ol-unselectable {
+        bottom: 1rem;
+        right: 1rem;
+    }
+}
+
+.liveView {
+    width:100%;
+    position: relative;
+    overflow: hidden;
+}
+
+div.fill {
+    width: 100%;
+    height: 100%;
+}
+
+.ol-popup {
+    background-color: #364353;
+    border-radius: 0.5em;
+    padding: 0.5em 3em 0.5em 0.5em;
+}
+
+.ol-popup:after {
+    border-top-color: #364353;
+}

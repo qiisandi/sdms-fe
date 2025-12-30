@@ -1,0 +1,265 @@
+@use "../../globals/animations";
+@use "../../globals/colours";
+@use "../../globals/icons";
+@use "../../globals/niceScroll";
+@use "../../globals/typography";
+
+.jobDetailContainer {
+    .highlight {
+        text-transform: capitalize;
+        background-color: transparent;
+        cursor: pointer;
+    }
+
+    .jobDetailTopContainer {
+        background-color: colours.$white;
+        border-right: 0.1rem solid colours.$mystic;
+        flex-shrink: 0;
+        height: 16rem;
+
+        .header {
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+
+        .jobDetailTitleBar {
+            align-items: center;
+            border-bottom: 0.1rem dashed colours.$mystic;
+            
+            .jobDetailTitle {
+                font-size: 2rem;
+                text-transform: capitalize;
+            }
+
+            .downloadDeliveryLink {
+                color: colours.$blue;
+                margin: 0.6rem 0 0 0.6rem;
+                text-decoration: underline;
+                text-transform: capitalize;
+            }
+
+            .iconContainer {
+                .icon-circle-with-i {
+                    width: 1.5rem;
+                    fill: colours.$black;
+                }
+            }
+
+            .rightSection {
+                margin: 0 1rem 0 0;
+                & span {
+                    font-style: italic;
+                }
+            }
+        }
+
+        .jobDetailSummaryContainer, .jobDetailCustFieldOperatorMevDetailContainer {
+            padding: 1rem;
+        }
+
+        .jobDetailSummaryContainer {
+            width: 29%;
+        }
+
+        .jobDetailCustFieldOperatorMevDetailContainer {
+            width: 21%;
+        }
+
+        .enforcementDetails {
+            overflow: auto;
+            width: 29%;
+
+            .enforcementDetailsItems  {
+                .importantLbl {
+                    width: 13rem;
+                }
+
+                .enforcementDetailsItemsInfo {
+                    width: calc(100% - 14rem);
+                }
+            }
+
+            .enforcementTimePeriod {
+                background-color: colours.$mystic;
+                border-radius: 0.2rem;
+                display: inline-block;
+                margin:0 0.5rem 0.5rem 0;
+                padding: 0.1rem 0.4rem;
+                white-space: nowrap;
+            }
+        }
+
+        .jobDetailSummaryContainer {
+            border-right: 0.1rem solid colours.$mystic;
+
+            .jobDetailSummary {
+                height: 5.5rem;
+                justify-content: space-between;
+                margin-top: 0.5rem;
+            }
+
+            .jobDetailSummaryLeft {
+                .itemLbl {
+                    margin-bottom: 0.5rem;
+                    min-width: 6rem;
+                    text-transform: capitalize;
+                }
+            }
+
+            .jobDetailSummaryRight {
+                text-align: right;
+                text-transform: capitalize;
+                .lastUpdatedContainer {
+                    font-style: italic;
+                    margin: 0 0 0.5rem;
+                    
+                    .lastUpdatedVal{
+                        text-transform: initial;
+                    }
+                }
+            }
+
+            .jobDetailContainerButtonGroup {
+                justify-content: flex-end;
+
+                .btn {
+                    margin-left: 1rem;
+
+                    &:first-child {
+                        margin-left: 0;
+                    }
+
+                    .icon-assign {
+                        width: 2rem;
+                    }
+                }
+            }
+        }
+
+        .enforcementDetailsContainer {
+            .textEllipsis {
+                width: 90%;
+            }
+        }
+
+        .jobDetailCustFieldOperatorMevDetailContainer {
+            border-right: 0.1rem solid colours.$mystic;
+
+            &:last-child {
+                border-right: none;
+            }
+
+            .header {
+                margin: 0 0 1rem 0;
+            }
+
+            .enforcementDetailsItems {
+                border-top: 0.1rem dashed colours.$dim;
+                padding: 0.5rem 0;
+
+                @extend .easeInOut;
+
+                &:hover {
+                    background-color: colours.$dim;
+                }
+            }
+
+            .importantLbl {
+                font-weight: bold;
+                padding-right: 1rem;
+                text-transform: capitalize;
+                width: 50%;
+            }
+        }
+
+        .jobDetailJobTagsContainer {
+            padding: 1rem;
+            width: 20%;
+            .newAssetFormTagPopupContainer {
+                ts-tag-popup {
+                    margin: 0 0.5rem;
+                }
+                .tagActionSheetContents {
+                    padding: 0;
+                }
+            }
+            .tagContainer {
+                margin-top: 1rem;
+                max-height: 10rem;
+                overflow-y: auto;
+                .tagItem {
+                    background-color: colours.$blue;
+                    white-space: nowrap;
+                    .iconContainer {
+                        width: 1rem;
+                        height: 1rem;
+                    }
+                    svg.icon-cross {
+                        stroke-width: 0.3rem;
+                    }
+                    .loadingSpinnerContainer {
+                        position: initial;
+                    }
+                }
+            }
+        }
+    }
+}
+
+.jobDetailBottomContainer {
+    .maplViewTopBar {
+        margin: 1rem 1rem 0.5rem;
+    }
+
+    .mapViewModeContainer {
+        height: calc(100vh - 23.3rem);
+        padding: 0 1rem;
+    }
+}
+
+.maplViewTopBar {
+
+    .contentHeader {
+        margin-bottom: 0;
+    }
+
+    button {
+        border-radius: 0.25rem;
+        margin-left: 1rem;
+        padding: 0.5rem 1rem;
+
+        &:hover,
+        &.displayActive {
+            background-color: colours.$gray;
+            position: relative;
+        }
+
+        &.displayActive::after {
+            border-color: colours.$gray transparent transparent;
+            border-style: solid;
+            border-width: 0.5rem 0.4rem;
+            content: " ";
+            display: inline-block;
+            height: 0;
+            margin-left: -0.5rem;
+            left: 50%;
+            position: absolute;
+            top: 100%;
+            width: 0;
+        }
+    }
+
+    .noteCollapsible {
+        padding: 0;
+
+        .noteCollapsibleContainer {
+            right: 0;
+        }
+    }
+}
+
+@media only screen and (max-width: 115em) {
+    .jobDetailJobTagsContainer .action-sheet {
+        width: 13em;
+    }
+}

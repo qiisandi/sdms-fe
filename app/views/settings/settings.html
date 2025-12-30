@@ -1,0 +1,590 @@
+<div class="flexAcross allXxxContainer settings">
+    <section class="flexDown leftContainer">
+        <h1 class="pageHeader">{{::'SIDE_MENU.SETTINGS' | translate}}</h1>
+        <section class="subSubMenuListContainer">
+            <div class="clickable subSubmenuContainer" ng-click="vm.switchView(key)" ng-class="{'isActive': vm.misc.currentTab == key}" ng-repeat="(key, val) in vm.subMenuList">
+                <span class="subSubmenuLbl flexExpand">{{:: val.title | translate}}</span>
+            </div>
+        </section>
+    </section>
+
+    <section class="rightContainer">
+        <section class="flexAcross flexExpand topContainer">
+            <h2 class="contentHeader">{{vm.misc.title | translate | uppercase}}</h2>
+
+            <div class="buttonContainer" ng-if="vm.subMenuList[vm.misc.currentTab].isEdit && ((vm.permission.isManageSettingsAllowed && vm.misc.currentTab == 'system')) || (vm.permission.isUpdatePermissionAllowed && vm.misc.currentTab == 'permissions')">
+                <span class="clickable linkText " ng-click="vm.editForm()" ng-if="!vm.isEditAllowed">
+                    <svg class="icon icon-edit">
+                        <use xlink:href="{{::iconPath('icon-edit', false)}}"></use>
+                    </svg>
+                    <span class="linkTextLbl">{{ 'COMMON.ACTIONS.EDIT' | translate}}</span>
+                </span>
+
+                <div ng-if="vm.isEditAllowed">
+                    <span class="clickable linkText" ng-click="vm.cancelEdit()" tabindex="12" tabindex-action>
+                        <svg class="icon icon-circle-with-cross">
+                            <use xlink:href="{{::iconPath('icon-circle-with-cross', false)}}"></use>
+                        </svg>
+                        <span class="linkTextLbl">{{'COMMON.ACTIONS.CANCEL' | translate}}</span>
+                    </span>
+
+                    <span class="clickable linkText" ng-click="vm.isErrorInValidation() || vm.saveForm()" ng-disabled="vm.isErrorInValidation()" ng-class="{'disabled':vm.isErrorInValidation()}" tabindex="11" tabindex-action>
+                        <svg class="icon icon-circle-with-tick"><use xlink:href="{{::iconPath('icon-circle-with-tick', false)}}"></use></svg>
+                        <span class="linkTextLbl">{{ 'COMMON.ACTIONS.SAVE' | translate}}</span>
+                    </span>
+                </div>
+            </div>
+        </section>
+
+        <section class="settingsContainer">
+            <!--Profile Settings-->
+            <div class="settingsSection" ng-if="vm.misc.currentTab == 'profile'">
+                <div class="flexDown profileSummary">
+                    <div class="txtContainer">
+                        <strong class="txtLbl">{{ 'SETTINGS.MISC.NAME_LABEL'| translate}}</strong>
+                        <span class="txtVal">{{vm.formObj.profile.username}}</span>
+                    </div>
+
+                    <div class="txtContainer">
+                        <strong class="txtLbl">{{ 'SETTINGS.MISC.ROLE_LABEL'| translate}}</strong>
+                        <span class="txtVal">{{vm.formObj.profile.role}}</span>
+                    </div>
+                </div>
+            </div>
+
+            <!--System Settings-->
+            <form novalidate ng-if="vm.misc.currentTab == 'system'" tab-index>
+                <div class="flexDown" ng-repeat="item in vm.formObj.system">
+                    <div class="settingsSection" ng-if="item.type == 'number'">
+                        <div class="headerLbl" ng-if="!!item.headerLbl">{{ item.headerLbl| translate}}</div>
+                        <div class="headerDesc" ng-if="!!item.descLbl">{{ item.descLbl| translate}}</div>
+                        <div class="headerLbl" ng-if="!!item.subHeaderLbl">{{ item.subHeaderLbl| translate}}</div>
+                        <div class="headerDesc" ng-if="!!item.subHeaderDescLbl">{{item.subHeaderDescLbl | translate}}</div>
+                        <div class="headerQuestion" ng-if="!!item.subHeaderQstnLbl">{{ item.subHeaderQstnLbl| translate}}</div>
+                        <div class="flexAcross inputBlock" ng-if="!item.costValue && item.name != 'routingSpeedFactor'">
+                            <div class="required">
+                                <input type="text" restrict-input="^[0-9]*$" minlength="{{item.min}}" maxlength="{{item.max}}" ng-model="item.val" ng-disabled="!vm.isEditAllowed" ng-class="{'requiredField':vm.isInvalid(item.name) || vm.isRequiredAttributeNotPresent(item.name)}" />
+                                <svg class="icon icon-alert requiredAlert">
+                                    <use xlink:href="{{::iconPath('icon-alert', false)}}"/>
+                                </svg>
+                                <p class="formErrorMessage" ng-if="vm.isRequiredAttributeNotPresent(item.name) || vm.isInvalid(item.name) && vm.isEditAllowed">{{'NOTIFICATIONS.INFORMATION_REQUIRED' | translate}} <span ng-show="item.range">, {{'SETTINGS.NOTIFICATION.MINIMUM_VALUE' | translate}} {{item.range}}</span></p>
+                            </div>
+                            <strong class="SettingInputBlockLbl">{{item.unit| translate}}</strong>
+                        </div>
+                        
+                        <div class="flexAcross inputBlock" ng-if="!item.costValue && item.name == 'routingSpeedFactor'">
+                            <div class="required">
+                                <input type="text" restrict-input="^(0|1|0\.|0\.[1-9])$" ng-model="item.val" ng-disabled="!vm.isEditAllowed" ng-class="{'requiredField':vm.isInvalid(item.name) || vm.isRequiredAttributeNotPresent(item.name)}" />
+                                <svg class="icon icon-alert requiredAlert">
+                                    <use xlink:href="{{::iconPath('icon-alert', false)}}"/>
+                                </svg>
+                                <p class="formErrorMessage" ng-if="vm.isRequiredAttributeNotPresent(item.name) || vm.isInvalid(item.name) && vm.isEditAllowed">{{'NOTIFICATIONS.INFORMATION_REQUIRED' | translate}} <span ng-show="item.range">, {{'SETTINGS.NOTIFICATION.MINIMUM_VALUE' | translate}} {{item.range}}</span></p>
+                            </div>
+                            <strong class="SettingInputBlockLbl">{{item.unit| translate}}</strong>
+                        </div>
+
+                        <div class="flexAcross flexStretch costFactorFields" ng-if="!!item.costValue">
+                            <div class="flexAcross inputBlock" ng-repeat="obj in item.costValue">
+                                <div class="required">
+                                    <span class="headerDesc">{{obj.lbl| translate}}</span>
+                                    <input type="text" restrict-input="^(\d+|\d+\.|\d+\.\d+)$" minlength="{{obj.min}}" maxlength="{{obj.max}}" ng-model="obj.val" ng-disabled="!vm.isEditAllowed" ng-class="{'requiredField':vm.isInvalid(obj.name)|| vm.isRequiredAttributeNotPresent(obj.name)}" />
+                                    <svg class="icon icon-alert requiredAlert">
+                                        <use xlink:href="{{::iconPath('icon-alert', false)}}"/>
+                                    </svg>
+                                    <p class="formErrorMessage" ng-if="vm.isRequiredAttributeNotPresent(obj.name) && !vm.isInvalid(obj.name) && vm.isEditAllowed">{{'NOTIFICATIONS.INFORMATION_REQUIRED' | translate}}</p>
+                                    <p class="formErrorMessage" ng-if="!vm.isRequiredAttributeNotPresent(obj.name) && vm.isInvalid(obj.name) && vm.isEditAllowed">{{'SETTINGS.NOTIFICATION.INVALID_INPUT_MSG' | translate}}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="settingsSection" ng-if="item.type == 'radio'">
+                        <div class="headerLbl" ng-if="!!item.headerLbl">{{ item.headerLbl| translate}}</div>
+                        <div class="headerDesc" ng-if="!!item.descLbl">{{ item.descLbl| translate}}</div>
+                        <div class="headerLbl" ng-if="!!item.subHeaderLbl">{{ item.subHeaderLbl| translate}}</div>
+                        <div class="headerQuestion" ng-if="!!item.subHeaderQstnLbl">{{ item.subHeaderQstnLbl| translate}}</div>
+                        <div class="flexAcross inputBlock routingModeSelect">
+                            <span class="routingModeSelectItem">
+                                <input type="radio" name="routeMode" ng-model="item.val" ng-value="{{item.valueSets[0]}}" ng-disabled="!vm.isEditAllowed" id="first"> 
+                                <label for="first" class="routingModeSelectLbl">{{ item.valueSetLabel1| translate}}</label>
+                            </span>
+                            <span class="routingModeSelectItem">
+                                <input type="radio" name="routeMode" ng-model="item.val" ng-value="{{item.valueSets[1]}}" ng-disabled="!vm.isEditAllowed" id="second"> 
+                                <label for="second" class="routingModeSelectLbl">{{ item.valueSetLabel2| translate}}</label>
+                            </span>
+                        </div>
+                    </div>
+                    <!-- This part will be uncommented when we will prepare to send Redmine#102588 -->
+                    <!-- <div class="flexAcross flexStretch settingsSection" ng-if="item.type == 'toggle'" ng-disabled="!vm.isEditAllowed">
+                        <div class="settingsSectionContent">
+                            <div class="headerLbl" ng-if="!!item.headerLbl">{{ item.headerLbl| translate}}</div>
+                            <div class="headerDesc" ng-if="!!item.descLbl">{{ item.descLbl| translate}}</div>
+                        </div>
+                        <div class="switchToggle" name="{{item.name}}" ng-class="{'on':item.val == true, 'disabled_mouse_pointer': !vm.isEditAllowed}" ng-click="vm.toggleState(item.name)"></div>
+                    </div> -->
+                </div>
+            </form>
+            
+            <!--Permission permission-->
+            <div class="permissionSettingsContainer" ng-if="vm.misc.currentTab == 'permissions'" ng-repeat="item in vm.formObj.permissions" tab-index>
+                <!--when permission view edit is not allowed show user specific permissions only-->
+                <div class="permissionSettingsItem" ng-if="!vm.permission.isUpdatePermissionAllowed && vm.userRole == item.roleName">
+                    <h3 class="sectionHeader">{{item.roleName | translate | uppercase}}</h3>
+                    <div class="flexAcross permissionCheckListGroup">
+                        <div class="permissionItem" ng-repeat="resource in item.permissions | orderBy: 'resourceName' track by $index">
+                            <div class="resourceHeader">{{resource.resourceName}}</div>
+                            <div class="permissionItemWrapper" ng-repeat="permissionItem in resource.resourcePermissions | orderBy: 'label' track by $index">
+                                <input id="permissionCheckBox{{permissionItem.id}}" type="checkbox" ng-model="permissionItem.enabled" ng-disabled="!vm.isEditAllowed || permissionItem.onlyAdmin" />
+                                <label for="permissionCheckBox{{permissionItem.id}}" class="permissionItemLabel">{{permissionItem.label| translate }}</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!--show all permissions when user has edit permission-->
+                <div class="permissionSettingsItem" ng-if="vm.permission.isUpdatePermissionAllowed">
+                    <h3 class="sectionHeader">{{item.roleName | translate | uppercase}}</h3>
+                    <div class="flexAcross permissionCheckListGroup">
+                        <div class="permissionItem" ng-repeat="resource in item.permissions | orderBy: 'resourceName' track by $index">
+                            <div class="resourceHeader">{{resource.resourceName}}</div>
+                            <div class="permissionItemWrapper" ng-repeat="permissionItem in resource.resourcePermissions | orderBy: 'label' track by $index">
+                                <input id="permissionCheckBox{{permissionItem.id}}" type="checkbox" ng-model="permissionItem.enabled" ng-disabled="!vm.isEditAllowed || permissionItem.onlyAdmin" />
+                                <label for="permissionCheckBox{{permissionItem.id}}" class="permissionItemLabel">{{permissionItem.label| translate }}</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!--Alert Settings-->
+            <div class="flexDown" ng-if="vm.misc.currentTab == 'alerts'" ng-repeat="item in vm.formObj.alerts" tab-index>
+                <div class="flexAcross flexStretch settingsSection" ng-if="item.type == 'toggle'">
+                    <div class="settingsSectionContent">
+                        <div class="headerLbl" ng-if="!!item.headerLbl">{{ item.headerLbl| translate}}</div>
+                        <div class="headerDesc" ng-if="!!item.descLbl">{{ item.descLbl| translate}}</div>
+                    </div>
+
+                    <div class="switchToggle" name="{{item.name}}" ng-class="{'on':item.val.value == true, 'disabled': !vm.permission.isUpdateAlertAllowed}" ng-click="!vm.permission.isUpdateAlertAllowed || vm.toggleState(item.name)"></div>
+                </div>
+
+                <div class="settingsSection alertSettingsContainer" ng-if="item.type == 'table'">
+                    <div class="headerLbl" ng-if="!!item.headerLbl">{{ item.headerLbl| translate}}</div>
+                    <div class="headerDesc" ng-if="!!item.descLbl">{{ item.descLbl| translate}}</div>
+                    <div class="flexAcross alertSettingsData alertDataHeader">
+                        <strong ng-repeat="header in item.headers" class="alertSettingsDataColumn {{item.class}}">{{header.label | translate | uppercase}}</strong>
+                        <strong class="alertSettingsDataColumn"> </strong>
+                    </div>
+                    <div ng-if="item.savedContents.length==0" class="noRuleExistsMessage">{{ 'SETTINGS.MISC.NO_ALERTS_DEFINED' | translate}}</div>
+                    <!-- Saved Contents -->
+                    <div ng-if="!!item.savedContents">
+                        <!-- Section For Overspeeding -->
+                        <div ng-if="item.name == 'overSpeeding'" tab-index>
+                            <div class="flexAcross alertSettingsData" ng-repeat="row in item.savedContents track by $index">
+                                <div class="alertSettingsDataColumn" ng-class="{'required':!row.isDisabled}">
+                                    <span ng-show="row.isDisabled == true">{{row.assets}}</span>
+                                    <select type="multi-dropdown" ng-class="{'requiredField':vm.isRequiredAttributeNotPresent(item.name, $index, 'edit', 'mevs') && !row.isDisabled && row.saveUpdateAlertBtnClicked}" ng-model="row.mevs" ng-options="option.id as option.name | translate for option in item.contents[0].options" multiple ng-hide="row.isDisabled == true"></select>
+                                    <p class="formErrorMessage" ng-if="vm.isRequiredAttributeNotPresent(item.name, $index, 'edit', 'mevs') && !row.isDisabled && row.saveUpdateAlertBtnClicked">{{'NOTIFICATIONS.INFORMATION_REQUIRED' | translate}}</p>
+                                </div>
+
+                                <div class="flexAcross alertSettingsDataColumn">
+                                    <div class="flexDown" ng-class="{'required':!row.isDisabled}">
+                                        <span ng-show="row.isDisabled == true">{{row.value}}</span>
+                                        <input type="text" ng-class="{'requiredField':vm.isRequiredAttributeNotPresent(item.name, $index, 'edit', 'value') && !row.isDisabled && row.saveUpdateAlertBtnClicked}" restrict-input="^[1-9][0-9]{0,5}$" ng-model="row.value" ng-hide="row.isDisabled == true" />
+                                        <svg class="icon icon-alert requiredAlert">
+                                            <use xlink:href="{{::iconPath('icon-alert', false)}}"/>
+                                        </svg>
+                                        <p class="formErrorMessage" ng-if="vm.isRequiredAttributeNotPresent(item.name, $index, 'edit', 'value') && !row.isDisabled && row.saveUpdateAlertBtnClicked">{{'NOTIFICATIONS.INFORMATION_REQUIRED' | translate}}</p>
+                                    </div>
+                                    <span class="alertSettingFiledUnit">{{'SETTINGS.UNITS.SPEED_LABEL' | translate}}</span>
+                                </div>
+                                
+                                <div class="flexAcross alertSettingsDataColumn">
+                                    <div class="flexDown" ng-class="{'required':!row.isDisabled}">
+                                        <span ng-show="row.isDisabled == true">{{row.delayDuration}}</span>
+                                        <input type="text" ng-class="{'requiredField':vm.isRequiredAttributeNotPresent(item.name, $index, 'edit', 'delayDuration') && !row.isDisabled && row.saveUpdateAlertBtnClicked}" restrict-input="^[0-9]{0,2}$" ng-model="row.delayDuration" ng-hide="row.isDisabled == true" />
+                                        <svg class="icon icon-alert requiredAlert">
+                                            <use xlink:href="{{::iconPath('icon-alert', false)}}"/>
+                                        </svg>
+                                        <p class="formErrorMessage" ng-if="vm.isRequiredAttributeNotPresent(item.name, $index, 'edit', 'delayDuration') && !row.isDisabled && row.saveUpdateAlertBtnClicked">{{'NOTIFICATIONS.INFORMATION_REQUIRED' | translate}}</p>
+                                    </div>
+                                    <span class="alertSettingFiledUnit">{{'SETTINGS.UNITS.MINUTE_LABEL' | translate}}</span>
+                                </div>
+
+                                <div class="flexAcross alertSettingsDataColumn alertRuleActionIconSet">
+                                    <span class="clickable linkText" ng-click="vm.editAlert(item.name, $index)" ng-if="row.isActive  && (!row.isEditable || row.isDisabled == true) && vm.permission.isUpdateAlertAllowed" title="{{'MISC.EDIT' | translate}}">
+                                        <svg class="icon icon-edit">
+                                            <use xlink:href="{{::iconPath('icon-edit', false)}}"></use>
+                                        </svg>
+                                    </span>
+
+                                    <span class="clickable linkText" ng-click="vm.deleteAlert(item.name, $index)" ng-if="(!row.isEditable || row.isDisabled == true) && vm.permission.isDeleteAlertAllowed" title="{{'MISC.DELETE' | translate}}">
+                                        <svg class="icon icon-trash">
+                                            <use xlink:href="{{::iconPath('icon-trash', false)}}"></use>
+                                        </svg>
+                                    </span>
+
+                                    <span class="clickable linkText" ng-click="vm.deactivateAlert(item.name, $index)" ng-if="row.isActive  && (!row.isEditable || row.isDisabled == true) && vm.permission.isUpdateAlertAllowed" title="{{'MISC.DISABLE' | translate}}">
+                                        <svg class="icon icon-circle-with-crossline">
+                                            <use xlink:href="{{::iconPath('icon-circle-with-crossline', false)}}"></use>
+                                        </svg>
+                                    </span>
+
+                                    <span class="clickable linkText" ng-click="vm.activateAlert(item.name, $index)" ng-if="!row.isActive  && vm.permission.isUpdateAlertAllowed" title="{{'MISC.ENABLE' | translate}}">
+                                        <svg class="icon icon-box-with-tick">
+                                            <use xlink:href="{{::iconPath('icon-box-with-tick', false)}}"></use>
+                                        </svg>
+                                    </span>
+
+                                    <span class="clickable linkText" ng-click="vm.updateAlert(item.name, $index)" ng-if="row.isEditable && row.isDisabled == false" title="{{ 'COMMON.ACTIONS.SAVE' | translate}}">
+                                        <svg class="icon icon-circle-with-tick">
+                                            <use xlink:href="{{::iconPath('icon-circle-with-tick', false)}}"></use>
+                                        </svg>
+                                    </span>
+
+                                    <span class="clickable linkText" ng-click="vm.cancelEditAlert(item.name, $index)" ng-if="row.isEditable && row.isDisabled == false" title="{{'COMMON.ACTIONS.CANCEL' | translate}}">
+                                        <svg class="icon icon-circle-with-cross">
+                                            <use xlink:href="{{::iconPath('icon-circle-with-cross', false)}}"></use>
+                                        </svg>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Section For Idling -->
+                        <div ng-if="item.name == 'idling'" tab-index>
+                            <div class="flexAcross alertSettingsData" ng-repeat="row in item.savedContents track by $index">
+                                <div class="alertSettingsDataColumn" ng-class="{'required':!row.isDisabled}">
+                                    <span ng-show="row.isDisabled == true">{{row.assets}}</span>
+                                    <select type="multi-dropdown" ng-class="{'requiredField':vm.isRequiredAttributeNotPresent(item.name, $index, 'edit', 'mevs') && !row.isDisabled && row.saveUpdateAlertBtnClicked}" ng-model="row.mevs" ng-options="option.id as option.name | translate for option in item.contents[0].options" multiple ng-hide="row.isDisabled == true"></select>
+                                    <p class="formErrorMessage" ng-if="vm.isRequiredAttributeNotPresent(item.name, $index, 'edit', 'mevs') && !row.isDisabled && row.saveUpdateAlertBtnClicked">{{'NOTIFICATIONS.INFORMATION_REQUIRED' | translate}}</p>
+                                </div>
+                                <div class="flexAcross alertSettingsDataColumn">
+                                    <div class="flexDown" ng-class="{'required':!row.isDisabled}">
+                                        <span ng-show="row.isDisabled == true">{{row.value}}</span>
+                                        <input type="text" ng-class="{'requiredField':vm.isRequiredAttributeNotPresent(item.name, $index, 'edit', 'value') && !row.isDisabled && row.saveUpdateAlertBtnClicked}" restrict-input="^[1-9][0-9]{0,5}$" ng-model="row.value" ng-hide="row.isDisabled == true" />
+                                        <svg class="icon icon-alert requiredAlert">
+                                            <use xlink:href="{{::iconPath('icon-alert', false)}}"/>
+                                        </svg>
+                                        <p class="formErrorMessage" ng-if="vm.isRequiredAttributeNotPresent(item.name, $index, 'edit', 'value') && !row.isDisabled && row.saveUpdateAlertBtnClicked">{{'NOTIFICATIONS.INFORMATION_REQUIRED' | translate}}</p>
+                                    </div>
+                                    <span class="alertSettingFiledUnit">{{'SETTINGS.UNITS.MINUTE_LABEL' | translate}}</span>
+                                </div>
+                                <div class="alertSettingsDataColumn alertRuleActionIconSet">
+                                    <span class="clickable linkText" ng-click="vm.editAlert(item.name, $index)" ng-if="row.isActive  && (!row.isEditable || row.isDisabled == true) && vm.permission.isUpdateAlertAllowed" title="{{'MISC.EDIT' | translate}}">
+                                        <svg class="icon icon-edit">
+                                            <use xlink:href="{{::iconPath('icon-edit', false)}}"></use>
+                                        </svg>
+                                    </span>
+
+                                    <span class="clickable linkText" ng-click="vm.deleteAlert(item.name, $index)" ng-if="(!row.isEditable || row.isDisabled == true) && vm.permission.isDeleteAlertAllowed" title="{{'MISC.DELETE' | translate}}">
+                                        <svg class="icon icon-trash">
+                                            <use xlink:href="{{::iconPath('icon-trash', false)}}"></use>
+                                        </svg>
+                                    </span>
+
+                                    <span class="clickable linkText" ng-click="vm.deactivateAlert(item.name, $index)" ng-if="row.isActive  && (!row.isEditable || row.isDisabled == true) && vm.permission.isUpdateAlertAllowed" title="{{'MISC.DISABLE' | translate}}">
+                                        <svg class="icon icon-circle-with-crossline">
+                                            <use xlink:href="{{::iconPath('icon-circle-with-crossline', false)}}"></use>
+                                        </svg>
+                                    </span>
+
+                                    <span class="clickable linkText" ng-click="vm.activateAlert(item.name, $index)" ng-if="!row.isActive  && vm.permission.isUpdateAlertAllowed" title="{{'MISC.ENABLE' | translate}}">
+                                        <svg class="icon icon-box-with-tick">
+                                            <use xlink:href="{{::iconPath('icon-box-with-tick', false)}}"></use>
+                                        </svg>
+                                    </span>
+
+                                    <span class="clickable linkText" ng-click="vm.updateAlert(item.name, $index)" ng-if="row.isEditable && row.isDisabled == false" title="{{ 'COMMON.ACTIONS.SAVE' | translate}}">
+                                        <svg class="icon icon-circle-with-tick">
+                                            <use xlink:href="{{::iconPath('icon-circle-with-tick', false)}}"></use>
+                                        </svg>
+                                    </span>
+
+                                    <span class="clickable linkText" ng-click="vm.cancelEditAlert(item.name, $index)" ng-if="row.isEditable && row.isDisabled == false" title="{{'COMMON.ACTIONS.CANCEL' | translate}}">
+                                        <svg class="icon icon-circle-with-cross">
+                                            <use xlink:href="{{::iconPath('icon-circle-with-cross', false)}}"></use>
+                                        </svg>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Section For Preventive Maintenance -->
+                        <div ng-if="item.name == 'preventiveMaintenance'" tab-index>
+                            <div class="flexAcross alertSettingsData" ng-repeat="row in item.savedContents track by $index">
+                                <div class="alertSettingsDataColumn" ng-class="{'required':!row.isDisabled}">
+                                    <span ng-show="row.isDisabled == true">{{row.assets}}</span>
+                                    <select type="multi-dropdown" ng-class="{'requiredField':vm.isRequiredAttributeNotPresent(item.name, $index, 'edit', 'mevs') && !row.isDisabled && row.saveUpdateAlertBtnClicked}" ng-model="row.mevs" ng-options="option.id as option.name | translate for option in item.contents[0].options" multiple ng-hide="row.isDisabled == true"></select>
+                                    <p class="formErrorMessage" ng-if="vm.isRequiredAttributeNotPresent(item.name, $index, 'edit', 'mevs') && !row.isDisabled && row.saveUpdateAlertBtnClicked">{{'NOTIFICATIONS.INFORMATION_REQUIRED' | translate}}</p>
+                                </div>
+                                <div class="flexAcross alertSettingsDataColumn">
+                                    <div class="flexDown" ng-class="{'required':!row.isDisabled}">
+                                        <span ng-show="row.isDisabled == true">{{row.value}}</span>
+                                        <input type="text" ng-class="{'requiredField':vm.isRequiredAttributeNotPresent(item.name, $index, 'edit', 'value') && !row.isDisabled && row.saveUpdateAlertBtnClicked}" restrict-input="^[1-9][0-9]{0,5}$" ng-model="row.value" ng-hide="row.isDisabled == true" />
+                                        <svg class="icon icon-alert requiredAlert">
+                                            <use xlink:href="{{::iconPath('icon-alert', false)}}"/>
+                                        </svg>
+                                        <p class="formErrorMessage" ng-if="vm.isRequiredAttributeNotPresent(item.name, $index, 'edit', 'value') && !row.isDisabled && row.saveUpdateAlertBtnClicked">{{'NOTIFICATIONS.INFORMATION_REQUIRED' | translate}}</p>
+                                    </div>
+                                    <span class="alertSettingFiledUnit">{{'SETTINGS.UNITS.MILEAGE_LABEL' | translate}}</span>
+                                </div>
+                                <div class="alertSettingsDataColumn alertRuleActionIconSet">
+                                    <span class="clickable linkText" ng-click="vm.editAlert(item.name, $index)" ng-if="row.isActive  && (!row.isEditable || row.isDisabled == true) && vm.permission.isUpdateAlertAllowed" title="{{'MISC.EDIT' | translate}}">
+                                        <svg class="icon icon-edit">
+                                            <use xlink:href="{{::iconPath('icon-edit', false)}}"></use>
+                                        </svg>
+                                    </span>
+
+                                    <span class="clickable linkText" ng-click="vm.deleteAlert(item.name, $index)" ng-if="(!row.isEditable || row.isDisabled == true) && vm.permission.isDeleteAlertAllowed" title="{{'MISC.DELETE' | translate}}">
+                                        <svg class="icon icon-trash">
+                                            <use xlink:href="{{::iconPath('icon-trash', false)}}"></use>
+                                        </svg>
+                                    </span>
+
+                                    <span class="clickable linkText" ng-click="vm.deactivateAlert(item.name, $index)" ng-if="row.isActive  && (!row.isEditable || row.isDisabled == true) && vm.permission.isUpdateAlertAllowed" title="{{'MISC.DISABLE' | translate}}">
+                                        <svg class="icon icon-circle-with-crossline">
+                                            <use xlink:href="{{::iconPath('icon-circle-with-crossline', false)}}"></use>
+                                        </svg>
+                                    </span>
+
+                                    <span class="clickable linkText" ng-click="vm.activateAlert(item.name, $index)" ng-if="!row.isActive  && vm.permission.isUpdateAlertAllowed" title="{{'MISC.ENABLE' | translate}}">
+                                        <svg class="icon icon-box-with-tick">
+                                            <use xlink:href="{{::iconPath('icon-box-with-tick', false)}}"></use>
+                                        </svg>
+                                    </span>
+
+                                    <span class="clickable linkText" ng-click="vm.updateAlert(item.name, $index)" ng-if="row.isEditable && row.isDisabled == false" title="{{ 'COMMON.ACTIONS.SAVE' | translate}}">
+                                        <svg class="icon icon-circle-with-tick">
+                                            <use xlink:href="{{::iconPath('icon-circle-with-tick', false)}}"></use>
+                                        </svg>
+                                    </span>
+
+                                    <span class="clickable linkText" ng-click="vm.cancelEditAlert(item.name, $index)" ng-if="row.isEditable && row.isDisabled == false" title="{{'COMMON.ACTIONS.CANCEL' | translate}}">
+                                        <svg class="icon icon-circle-with-cross">
+                                            <use xlink:href="{{::iconPath('icon-circle-with-cross', false)}}"></use>
+                                        </svg>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Section For Out of Range -->
+                        <div ng-if="item.name == 'outOfRange'" tab-index>
+                            <div class="flexAcross alertSettingsData" ng-repeat="row in item.savedContents track by $index">
+                                <div class="flexDown alertSettingsDataColumn" ng-class="{'required':!row.isDisabled}">
+                                    <span ng-show="row.isDisabled == true">{{row.allType == 0 ? 'MEV' : 'EHT'}}</span>
+                                    <select type="dropdown" class="dropdown" ng-class="{'requiredField':vm.isRequiredAttributeNotPresent(item.name, $index, 'edit', 'allType') && !row.isDisabled && row.saveUpdateAlertBtnClicked}" ng-model="row.allType" ng-options="option.id as option.name | translate for option in row.assetType" ng-change="vm.assetTypeChangeInUpdate(item.name, $index, row.allType)" ng-hide="row.isDisabled"></select>
+                                    <svg class="icon icon-alert requiredAlert">
+                                        <use xlink:href="{{::iconPath('icon-alert', false)}}"/>
+                                    </svg>
+                                    <p class="formErrorMessage" ng-if="vm.isRequiredAttributeNotPresent(item.name, $index, 'edit', 'allType') && !row.isDisabled && row.saveUpdateAlertBtnClicked">{{'NOTIFICATIONS.INFORMATION_REQUIRED' | translate}}</p>
+                                </div>
+                                <div class="alertSettingsDataColumn" ng-class="{'required':!row.isDisabled}">
+                                    <span ng-show="row.isDisabled == true">{{row.assets}}</span>
+                                    <select type="multi-dropdown" ng-class="{'requiredField':vm.isRequiredAttributeNotPresent(item.name, $index, 'edit', 'selectedAsset') && !row.isDisabled && row.saveUpdateAlertBtnClicked}" ng-model="row.selectedAsset" ng-options="option.id as option.name | translate for option in row.options" multiple ng-hide="row.isDisabled == true"></select>
+                                    <p class="formErrorMessage" ng-if="vm.isRequiredAttributeNotPresent(item.name, $index, 'edit', 'selectedAsset') && !row.isDisabled && row.saveUpdateAlertBtnClicked">{{'NOTIFICATIONS.INFORMATION_REQUIRED' | translate}}</p>
+                                </div>
+                                <div class="flexAcross alertSettingsDataColumn">
+                                    <div class="flexDown" ng-class="{'required':!row.isDisabled}">
+                                        <span ng-show="row.isDisabled == true">{{row.value}}</span>
+                                        <input type="text" ng-class="{'requiredField':vm.isRequiredAttributeNotPresent(item.name, $index, 'edit', 'value') && !row.isDisabled && row.saveUpdateAlertBtnClicked}" restrict-input="^[1-9][0-9]{0,5}$" ng-model="row.value" ng-hide="row.isDisabled == true" />
+                                        <svg class="icon icon-alert requiredAlert">
+                                            <use xlink:href="{{::iconPath('icon-alert', false)}}"/>
+                                        </svg>
+                                        <p class="formErrorMessage" ng-if="vm.isRequiredAttributeNotPresent(item.name, $index, 'edit', 'value') && !row.isDisabled && row.saveUpdateAlertBtnClicked">{{'NOTIFICATIONS.INFORMATION_REQUIRED' | translate}}</p>
+                                    </div>
+                                    <span class="alertSettingFiledUnit">{{'SETTINGS.UNITS.MINUTE_LABEL' | translate}}</span>
+                                </div>
+                                <div class="alertSettingsDataColumn alertRuleActionIconSet">
+                                    <span class="clickable linkText" ng-click="vm.editAlert(item.name, $index)" ng-if="row.isActive  && (!row.isEditable || row.isDisabled == true) && vm.permission.isUpdateAlertAllowed" title="{{'MISC.EDIT' | translate}}">
+                                        <svg class="icon icon-edit">
+                                            <use xlink:href="{{::iconPath('icon-edit', false)}}"></use>
+                                        </svg>
+                                    </span>
+
+                                    <span class="clickable linkText" ng-click="vm.deleteAlert(item.name, $index)" ng-if="(!row.isEditable || row.isDisabled == true) && vm.permission.isDeleteAlertAllowed" title="{{'MISC.DELETE' | translate}}">
+                                        <svg class="icon icon-trash">
+                                            <use xlink:href="{{::iconPath('icon-trash', false)}}"></use>
+                                        </svg>
+                                    </span>
+
+                                    <span class="clickable linkText" ng-click="vm.deactivateAlert(item.name, $index)" ng-if="row.isActive  && (!row.isEditable || row.isDisabled == true) && vm.permission.isUpdateAlertAllowed" title="{{'MISC.DISABLE' | translate}}">
+                                        <svg class="icon icon-circle-with-crossline">
+                                            <use xlink:href="{{::iconPath('icon-circle-with-crossline', false)}}"></use>
+                                        </svg>
+                                    </span>
+
+                                    <span class="clickable linkText" ng-click="vm.activateAlert(item.name, $index)" ng-if="!row.isActive  && vm.permission.isUpdateAlertAllowed" title="{{'MISC.ENABLE' | translate}}">
+                                        <svg class="icon icon-box-with-tick">
+                                            <use xlink:href="{{::iconPath('icon-box-with-tick', false)}}"></use>
+                                        </svg>
+                                    </span>
+
+                                    <span class="clickable linkText" ng-click="vm.updateAlert(item.name, $index)" ng-if="row.isEditable && row.isDisabled == false" title="{{ 'COMMON.ACTIONS.SAVE' | translate}}">
+                                        <svg class="icon icon-circle-with-tick">
+                                            <use xlink:href="{{::iconPath('icon-circle-with-tick', false)}}"></use>
+                                        </svg>
+                                    </span>
+
+                                    <span class="clickable linkText" ng-click="vm.cancelEditAlert(item.name, $index)" ng-if="row.isEditable && row.isDisabled == false" title="{{'COMMON.ACTIONS.CANCEL' | translate}}">
+                                        <svg class="icon icon-circle-with-cross">
+                                            <use xlink:href="{{::iconPath('icon-circle-with-cross', false)}}"></use>
+                                        </svg>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Section For Job delay -->
+                        <div ng-if="item.name == 'jobDelay'" tab-index>
+                            <div class="flexAcross alertSettingsData" ng-repeat="row in item.savedContents track by $index">
+                                <div class="flexDown alertSettingsDataColumn" ng-class="{'required':!row.isDisabled}">
+                                    <span class="jobDelayJobType" ng-show="row.isDisabled == true">{{row.jobTypeName}}</span>
+                                    <select type="dropdown" ng-model="row.jobType" class="dropdown" ng-options="option.id as option.name | translate for option in item.contents[0].options" ng-hide="row.isDisabled"></select>
+                                </div>
+                                <div class="alertSettingsDataColumn" ng-class="{'required':!row.isDisabled}">
+                                    <span class="jobDelayAssets" ng-show="row.isDisabled == true">{{row.assets}}</span>
+                                    <select type="multi-dropdown" ng-model="row.mevs" ng-class="{'requiredField':vm.isRequiredAttributeNotPresent(item.name, $index, 'edit', 'mevs') && !row.isDisabled && row.saveUpdateAlertBtnClicked}" ng-options="option.id as option.name | translate for option in item.contents[1].options" multiple ng-hide="row.isDisabled"></select>
+                                    <p class="formErrorMessage" ng-if="vm.isRequiredAttributeNotPresent(item.name, $index, 'edit', 'mevs') && !row.isDisabled && row.saveUpdateAlertBtnClicked">{{'NOTIFICATIONS.INFORMATION_REQUIRED' | translate}}</p>
+                                </div>
+                                <div class="flexAcross alertSettingsDataColumn">
+                                    <div class="flexDown" ng-class="{'required':!row.isDisabled}">
+                                        <span ng-show="row.isDisabled == true">{{row.geofence}}</span>
+                                        <input type="text" restrict-input="^[1-9][0-9]{0,5}$" ng-class="{'requiredField':vm.isRequiredAttributeNotPresent(item.name, $index, 'edit', 'geofence') && !row.isDisabled && row.saveUpdateAlertBtnClicked}" ng-model="row.geofence" ng-hide="row.isDisabled == true" />
+                                        <svg class="icon icon-alert requiredAlert">
+                                            <use xlink:href="{{::iconPath('icon-alert', false)}}"/>
+                                        </svg>
+                                        <p class="formErrorMessage" ng-if="vm.isRequiredAttributeNotPresent(item.name, $index, 'edit', 'geofence') && !row.isDisabled && row.saveUpdateAlertBtnClicked">{{'NOTIFICATIONS.INFORMATION_REQUIRED' | translate}}</p>
+                                    </div>
+                                    <span class="alertSettingFiledUnit">{{'SETTINGS.UNITS.DISTANCE_LABEL' | translate}}</span>
+                                </div>
+                                <div class="flexAcross alertSettingsDataColumn">
+                                    <div class="flexDown" ng-class="{'required':!row.isDisabled}">
+                                        <span ng-show="row.isDisabled == true">{{row.time}}</span>
+                                        <input type="text" restrict-input="^[1-9][0-9]{0,5}$" ng-class="{'requiredField':vm.isRequiredAttributeNotPresent(item.name, $index, 'edit', 'time') && !row.isDisabled && row.saveUpdateAlertBtnClicked}" ng-model="row.time" ng-hide="row.isDisabled == true" />
+                                        <svg class="icon icon-alert requiredAlert">
+                                            <use xlink:href="{{::iconPath('icon-alert', false)}}"/>
+                                        </svg>
+                                        <p class="formErrorMessage" ng-if="vm.isRequiredAttributeNotPresent(item.name, $index, 'edit', 'time') && !row.isDisabled && row.saveUpdateAlertBtnClicked">{{'NOTIFICATIONS.INFORMATION_REQUIRED' | translate}}</p>
+                                    </div>
+                                    <span class="alertSettingFiledUnit">{{'SETTINGS.UNITS.MINUTE_LABEL' | translate}}</span>
+                                </div>
+                                <div class="alertSettingsDataColumn alertRuleActionIconSet">
+                                    <span class="clickable linkText" ng-click="vm.editAlert(item.name, $index)" ng-if="row.isActive  && (!row.isEditable || row.isDisabled == true) && vm.permission.isUpdateAlertAllowed" title="{{'MISC.EDIT' | translate}}">
+                                        <svg class="icon icon-edit">
+                                            <use xlink:href="{{::iconPath('icon-edit', false)}}"></use>
+                                        </svg>
+                                    </span>
+
+                                    <span class="clickable linkText" ng-click="vm.deleteAlert(item.name, $index)" ng-if="(!row.isEditable || row.isDisabled == true) && vm.permission.isDeleteAlertAllowed" title="{{'MISC.DELETE' | translate}}">
+                                        <svg class="icon icon-trash">
+                                            <use xlink:href="{{::iconPath('icon-trash', false)}}"></use>
+                                        </svg>
+                                    </span>
+
+                                    <span class="clickable linkText" ng-click="vm.deactivateAlert(item.name, $index)" ng-if="row.isActive  && (!row.isEditable || row.isDisabled == true) && vm.permission.isUpdateAlertAllowed" title="{{'MISC.DISABLE' | translate}}">
+                                        <svg class="icon icon-circle-with-crossline">
+                                            <use xlink:href="{{::iconPath('icon-circle-with-crossline', false)}}"></use>
+                                        </svg>
+                                    </span>
+
+                                    <span class="clickable linkText" ng-click="vm.activateAlert(item.name, $index)" ng-if="!row.isActive  && vm.permission.isUpdateAlertAllowed" title="{{'MISC.ENABLE' | translate}}">
+                                        <svg class="icon icon-box-with-tick">
+                                            <use xlink:href="{{::iconPath('icon-box-with-tick', false)}}"></use>
+                                        </svg>
+                                    </span>
+
+                                    <span class="clickable linkText" ng-click="vm.updateAlert(item.name, $index)" ng-if="row.isEditable && row.isDisabled == false" title="{{ 'COMMON.ACTIONS.SAVE' | translate}}">
+                                        <svg class="icon icon-circle-with-tick">
+                                            <use xlink:href="{{::iconPath('icon-circle-with-tick', false)}}"></use>
+                                        </svg>
+                                    </span>
+
+                                    <span class="clickable linkText" ng-click="vm.cancelEditAlert(item.name, $index)" ng-if="row.isEditable && row.isDisabled == false" title="{{'COMMON.ACTIONS.CANCEL' | translate}}">
+                                        <svg class="icon icon-circle-with-cross">
+                                            <use xlink:href="{{::iconPath('icon-circle-with-cross', false)}}"></use>
+                                        </svg>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Add New Rule Section -->
+                    <strong class="addAlertRule" ng-if="!!item.newRuleLbl && vm.permission.isCreateAlertAllowed" ng-click="vm.addNewRule(item.name)">
+                        <svg class="icon icon-circle-with-plus" ng-if="!item.isNewSectionVisible">
+                            <use xlink:href="{{::iconPath('icon-circle-with-plus', false)}}"></use>
+                        </svg>
+                        <svg class="icon icon-circle-with-minus" ng-if="item.isNewSectionVisible">
+                            <use xlink:href="{{::iconPath('icon-circle-with-minus', false)}}"></use>
+                        </svg>
+                        <span class="linkText">{{ item.newRuleLbl| translate}}</span>
+                    </strong>
+
+                    <div class="flexAcross addNewAlertRule alertSettingsData" ng-if="item.isNewSectionVisible">
+                        <div class="flexAcross alertSettingsDataColumn" ng-repeat="row in item.contents">
+                            <div class="required alertSettingsDataColumn" ng-if="row.type == 'dropdown'">
+                                <select type="dropdown" class="dropdown" ng-model="row.val" ng-options="option.id as option.name | translate for option in row.options" ng-change="vm.selectionChange(item.name, row.val)" ng-class="{'requiredField':vm.isRequiredAttributeNotPresent(item.name, $index)}"></select>
+                                <svg class="icon icon-alert requiredAlert">
+                                    <use xlink:href="{{::iconPath('icon-alert', false)}}"/>
+                                </svg>
+                                <p class="formErrorMessage" ng-if="vm.isRequiredAttributeNotPresent(item.name, $index)">{{'NOTIFICATIONS.INFORMATION_REQUIRED' | translate}}</p>
+                            </div>
+
+                            <div class="required" ng-if="row.type == 'multi-dropdown'">
+                                <select type="multi-dropdown" ng-model="row.val" ng-options="option.id as option.name | translate for option in row.options" multiple ng-class="{'requiredField':vm.isRequiredAttributeNotPresent(item.name, $index)}"></select>
+                                <p class="formErrorMessage" ng-if="vm.isRequiredAttributeNotPresent(item.name, $index)">{{'NOTIFICATIONS.INFORMATION_REQUIRED' | translate}}</p>
+                            </div>
+
+                            <div class="flexDown required" ng-if="row.type == 'timeperiod'">
+                                <div class="flexAcross alertOverSpeedingTimeset" ng-class="{'requiredField':vm.isRequiredAttributeNotPresent(item.name, $index) || vm.isInvalidTimeFormat(item.name, $index) || vm.isInvalidTimeRange(item.name, $index)}">
+                                    <input type="text" placeholder="HH:mm" ng-model="row.startTime" />
+                                    <span class="alertOverSpeedingTimesetTo"> TO </span>
+                                    <input type="text" placeholder="HH:mm" ng-model="row.endTime" ng-class="{'requiredField':vm.isRequiredAttributeNotPresent(item.name, $index) || vm.isInvalidTimeFormat(item.name, $index) || vm.isInvalidTimeRange(item.name, $index)}" />
+                                </div>
+                                <svg class="icon icon-alert requiredAlert">
+                                    <use xlink:href="{{::iconPath('icon-alert', false)}}"/>
+                                </svg>
+                                <p class="formErrorMessage" ng-if="vm.isRequiredAttributeNotPresent(item.name, $index)">{{'NOTIFICATIONS.INFORMATION_REQUIRED' | translate}}</p>
+                                <p class="formErrorMessage" ng-if="vm.isInvalidTimeFormat(item.name, $index)">{{'NOTIFICATIONS.INVALID_TIME_FORMAT' | translate}}</p>
+                                <p class="formErrorMessage" ng-if="vm.isInvalidTimeRange(item.name, $index)">{{'NOTIFICATIONS.INVALID_TIME_RANGE' | translate}}</p>
+                            </div>
+
+                            <div class="flexDown required" ng-if="row.type == 'number'">
+                                <input type="text" restrict-input="^[1-9][0-9]{0,5}$" ng-model="row.val" ng-class="{'requiredField':vm.isRequiredAttributeNotPresent(item.name, $index)}" />
+                                <svg class="icon icon-alert requiredAlert">
+                                    <use xlink:href="{{::iconPath('icon-alert', false)}}"/>
+                                </svg>
+                                <p class="formErrorMessage" ng-if="vm.isRequiredAttributeNotPresent(item.name, $index)">{{'NOTIFICATIONS.INFORMATION_REQUIRED' | translate}}</p>
+                            </div>
+                            
+                            <div class="flexDown required" ng-if="row.type == 'inclusive-zero-numbers'">
+                                <input type="text" restrict-input="^[0-9]{0,2}$" ng-model="row.val" ng-class="{'requiredField':vm.isRequiredAttributeNotPresent(item.name, $index)}" />
+                                <svg class="icon icon-alert requiredAlert">
+                                    <use xlink:href="{{::iconPath('icon-alert', false)}}"/>
+                                </svg>
+                                <p class="formErrorMessage" ng-if="vm.isRequiredAttributeNotPresent(item.name, $index)">{{'NOTIFICATIONS.INFORMATION_REQUIRED' | translate}}</p>
+                            </div>
+                            <span class="alertSettingFiledUnit" ng-if="!!row.unit && row.unit=='speed'">{{'SETTINGS.UNITS.SPEED_LABEL' | translate}}</span>
+                            <span class="alertSettingFiledUnit" ng-if="!!row.unit && row.unit=='time'">{{'SETTINGS.UNITS.MINUTE_LABEL' | translate}}</span>
+                            <span class="alertSettingFiledUnit" ng-if="!!row.unit && row.unit=='mileage'">{{'SETTINGS.UNITS.MILEAGE_LABEL' | translate}}</span>
+                            <span class="alertSettingFiledUnit" ng-if="!!row.unit && row.unit=='distance'">{{'SETTINGS.UNITS.DISTANCE_LABEL' | translate}}</span>
+                        </div>
+
+                        <div class="alertSettingsDataColumn alertRuleActionIconSet">
+                            <span class="clickable linkText" ng-click="vm.saveNewAlert(item.name)" title="{{ 'COMMON.ACTIONS.SAVE' | translate}}">
+                                <svg class="icon icon-circle-with-tick">
+                                    <use xlink:href="{{::iconPath('icon-circle-with-tick', false)}}"></use>
+                                </svg>
+                            </span>
+
+                            <span class="clickable linkText" ng-click="vm.cancelNewAlert(item.name)" title="{{'COMMON.ACTIONS.CANCEL' | translate}}">
+                                <svg class="icon icon-circle-with-cross">
+                                    <use xlink:href="{{::iconPath('icon-circle-with-cross', false)}}"></use>
+                                </svg>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="" ng-if="vm.misc.currentTab == 'auditLog'">
+                <div class="" ui-view=""></div>
+            </div>
+        </section>
+    </section>
+</div>

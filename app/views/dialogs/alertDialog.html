@@ -1,0 +1,35 @@
+<div class="dialogContainer successDialogContainer">
+    <div class="iconContainerCrossIcon" title="{{'MISC.CLOSE' | translate}}">
+        <svg class="icon icon-cross" ng-click="close()">
+			<use xlink:href="{{::iconPath('icon-cross', false)}}"></use>
+		</svg>
+    </div>
+
+    <section class="innerContainer">
+        <div class="alighCenter iconContainer">
+            <svg class="icon big orange icon-circle-with-crossline">
+    	        <use xlink:href="{{::iconPath('icon-circle-with-crossline', false)}}"></use>
+    	    </svg>
+        </div>
+
+        <p class="dialogMsgContainer" ng-repeat="msg in obj.msgList">{{msg}}</p>
+
+        <hr class="shortHorizontalLine">
+
+        <section class="flexAcross alighCenter modalBtnGroup middle">
+            <div class="btn btnSecondary" ng-click="obj.noBtn.fn()" tabindex="41" tabindex-action>
+                <svg class="icon {{'icon-'+obj.noBtn.icon}}">
+    		        <use xlink:href="" ng-attr-xlink:href="{{::iconPath(obj.noBtn.icon, true)}}"></use>
+    		    </svg>
+                <span>{{obj.noBtn.label}}</span>
+            </div>
+
+            <div class="btn btnPrimary" ng-click="obj.yesBtn.fn()" tabindex="40" focus-on="1" tabindex-action>
+                <svg class="icon {{'icon-'+obj.yesBtn.icon}}">
+		          <use xlink:href="" ng-attr-xlink:href="{{::iconPath(obj.yesBtn.icon, true)}}"></use>
+		    	</svg>
+                 {{obj.yesBtn.label}}
+            </div>
+        </section>
+    </section>
+</div>

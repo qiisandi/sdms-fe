@@ -1,0 +1,70 @@
+
+@use "../../globals/animations";
+@use "../../globals/colours";
+@use "../../globals/icons";
+@use "../../globals/niceScroll";
+@use "../../globals/typography";
+
+.login-wrapper {
+    background-color: #192a34;
+    height: 100vh;
+}
+
+.alr {
+    float: right;
+}
+
+.clearfix::after {
+    content: " ";
+    display: block;
+    clear: both;
+    height: 0;
+}
+
+.loginContainer {    
+    box-shadow: 0 0 1rem black;
+    margin: 0 auto;
+    position: relative;
+    top: calc(50% - 20rem);
+    width: 430px;
+}
+
+.loginContainerForm {
+    background-color: #f5f5ef;
+    border-radius: 10px;
+    padding: 30px;
+
+    label {
+        color: #3b3b3b;
+        font-weight: bold;
+    }
+
+    button {
+        display: inline-block;
+        padding: 5px 15px;
+    }
+
+    p {
+        margin-top: 15px;
+        font-weight: bold;
+    }
+
+    .fonrgot-back-link {
+        display: inline-block;
+        margin-top: 8px;
+    }
+
+    .required {
+        .requiredField {
+            margin-bottom: 0;
+        }
+
+        p {
+            margin: 0;
+        }
+
+        .icon-alert {
+            bottom: 1.7em;
+        }
+    }
+}

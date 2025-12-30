@@ -1,0 +1,141 @@
+<div class="newReportDialogContainer">
+    <div class="modalTitleBar">
+        <h2 class="modalHeader">{{::'REPORT.GENERATE_NEW_REPORT.TITLE' | translate}}</h2>
+        <span title="{{::'MISC.CLOSE' | translate}}">
+            <svg class="newReportDialogCloseIcon icon icon-cross" ng-click="close()">
+                <use xlink:href="{{::iconPath('icon-cross', false)}}"></use>
+            </svg>
+        </span>
+    </div>
+
+    <div class="reportTabsContentContainer" tab-index>
+        <div class="flexAcross fieldOperatorProductivityForm">
+            <div class="reportType required">
+                <div class="inputLbl disableTxtSelect"> {{::'REPORT.GENERATE_NEW_REPORT.REPORT_TYPE_LABEL' | translate}}</div>
+            </div>
+            <div class="reportTypeSelection required">
+                <select type="dropdown" ng-model="obj.reportType" class="dropdown" ng-class="{'requiredField': obj.isEmptyValidation(obj.reportType)}" ng-options="option.id as option.name for option in obj.reportTypeList| orderBy:'name'" ng-change='obj.resetCriterions(obj.reportType)'>
+                    <option value="">{{::'REPORT.GENERATE_NEW_REPORT.DROPDOWN.REPORT_TYPE_MSG' | translate}}</option>
+                </select>
+                <svg class="icon icon-alert requiredAlert">
+                    <use xlink:href="{{::iconPath('icon-alert', false)}}"/>
+                </svg>
+                <p class="formErrorMessage">{{'NOTIFICATIONS.INFORMATION_REQUIRED' | translate}}</p>
+            </div>
+        </div>
+
+        <div class="flexAcross fieldOperatorProductivityForm" ng-show="obj.selectionCriterionList.length>0">
+            <div class="selectionCriterion required">
+                <div class="inputLbl disableTxtSelect"> {{::'REPORT.GENERATE_NEW_REPORT.SELECTION_CRITERION_LABEL' | translate}}</div>
+            </div>
+            <div class="selectionCriterionSelection required">
+                <select type="dropdown" ng-model="obj.selectionCriterion" ng-disabled="!obj.reportType" class="dropdown" ng-class="{'requiredField': obj.isEmptyValidation(obj.selectionCriterion)}" ng-options="option.id as option.name for option in obj.selectionCriterionList" ng-change="obj.populateLists(obj.selectionCriterion)">
+                    <option value="">{{::'REPORT.GENERATE_NEW_REPORT.DROPDOWN.SELECTION_CRITERION_MSG' | translate}}</option>
+                </select>
+                <svg class="icon icon-alert requiredAlert">
+                    <use xlink:href="{{::iconPath('icon-alert', false)}}"/>
+                </svg>
+                <p class="formErrorMessage">{{'NOTIFICATIONS.INFORMATION_REQUIRED' | translate}}</p>
+            </div>
+            <div class="selectionCriterionSelection required" ng-hide="!obj.selectionCriterion" id="selectionCriterionBlock">
+                <select type="multi-dropdown" class="multipleSelection" on-press-ctrl-a ng-class="{'requiredField': obj.isEmptyValidation(obj.selectedIds)}" ng-model="obj.selectedIds" ng-options="option.id as option.name for option in obj.multiSelectOptions| orderBy:'name'" multiple></select>
+                <svg class="icon icon-alert requiredAlert">
+                    <use xlink:href="{{::iconPath('icon-alert', false)}}"/>
+                </svg>
+                <p class="formErrorMessage">{{'NOTIFICATIONS.INFORMATION_REQUIRED' | translate}}</p>
+            </div>
+        </div>
+
+        <div class="flexAcross fieldOperatorProductivityForm">
+            <div class="reportType required">
+                <div class="inputLbl disableTxtSelect"> {{::'REPORT.GENERATE_NEW_REPORT.DATE_RANGE_LABEL' | translate}}</div>
+            </div>
+            <div class="reportTypeSelection required">
+                <datepicker date-format="yyyy-MM-dd" date-max-limit="{{obj.today}}" ng-class="{'requiredField': obj.isEmptyValidation(obj.fromDateSelected) || obj.isFutureDate(obj.fromDateSelected) || !obj.isValidDate(obj.fromDateSelected)}">
+                    <input type="text" class="fromDateInput" ng-model="obj.fromDateSelected" placeholder="YYYY-MM-DD" ng-change="obj.resetToDate()" />
+                </datepicker>
+                <svg class="icon icon-alert requiredAlert">
+                    <use xlink:href="{{::iconPath('icon-alert', false)}}"/>
+                </svg>
+                <p class="formErrorMessage" ng-show="obj.isEmptyValidation(obj.fromDateSelected)">{{'NOTIFICATIONS.INFORMATION_REQUIRED' | translate}}</p>
+                <p class="formErrorMessage" ng-show="obj.isFutureDate(obj.fromDateSelected)">{{'NOTIFICATIONS.FUTURE_DATE_SELECTION' | translate}}</p>
+                <p class="formErrorMessage" ng-show="!obj.isValidDate(obj.fromDateSelected)">{{'NOTIFICATIONS.INVALID_DATE_FORMAT' | translate}}</p>
+            </div>
+            <span class="daterangeTo">{{::'REPORT.GENERATE_NEW_REPORT.TO_LABEL' | translate}}</span>
+            <div class="reportTypeSelection required">
+                <datepicker date-format="yyyy-MM-dd" date-set="{{obj.defaultDatepickerMonth}}" date-set-hidden="true" date-min-limit="{{obj.toDateMinLimit}}" date-max-limit="{{obj.toDateMaxLimit}}" class="flexDown" ng-class="{'requiredField': obj.isEmptyValidation(obj.toDateSelected) || obj.isFutureDate(obj.toDateSelected) || !obj.isValidDate(obj.toDateSelected)}">
+                    <input type="text" class="toDateInput" ng-model="obj.toDateSelected" placeholder="YYYY-MM-DD" ng-disabled="!obj.fromDateSelected" />
+                </datepicker>
+                <svg class="icon icon-alert requiredAlert">
+                    <use xlink:href="{{::iconPath('icon-alert', false)}}"/>
+                </svg>
+                <p class="formErrorMessage" ng-show="obj.isEmptyValidation(obj.toDateSelected)">{{'NOTIFICATIONS.INFORMATION_REQUIRED' | translate}}</p>
+                <p class="formErrorMessage" ng-show="obj.isFutureDate(obj.toDateSelected)">{{'NOTIFICATIONS.FUTURE_DATE_SELECTION' | translate}}</p>
+                <p class="formErrorMessage" ng-show="!obj.isValidDate(obj.toDateSelected)">{{'NOTIFICATIONS.INVALID_DATE_FORMAT' | translate}}</p>
+            </div>
+        </div>
+
+        <div class="flexAcross fieldOperatorProductivityForm" ng-show="obj.sortingCriterionList.length>0">
+            <div class="sortingCrition">
+                <div class="inputLbl disableTxtSelect"> {{::'REPORT.GENERATE_NEW_REPORT.SORTING_CRITERION_LABEL' | translate}}</div>
+            </div>
+            <div class="sortingCritionSelection required">
+                <select type="dropdown" ng-model="obj.sortingCriterion" ng-disabled="!obj.reportType" ng-class="{'requiredField': obj.isEmptyValidationForOptionalFields('sortingCriterion', obj.sortingCriterion)}" class="dropdown" ng-options="option.id as option.name for option in obj.sortingCriterionList">
+                    <!--Default selection message. Not required #59446
+                    <option value="">{{::'REPORT.GENERATE_NEW_REPORT.DROPDOWN.SORTING_CRITERION_MSG' | translate}}</option>-->
+                </select>
+                <svg class="icon icon-alert requiredAlert">
+                    <use xlink:href="{{::iconPath('icon-alert', false)}}"/>
+                </svg>
+                <p class="formErrorMessage">{{'NOTIFICATIONS.INFORMATION_REQUIRED' | translate}}</p>
+            </div>
+            <div class="sortingSelection sortOptions required" ng-hide="!obj.sortingCriterion">
+                <span ng-repeat="options in obj.sortType">
+                    <input type="radio" ng-model="obj.sortOptn" name="options.name" ng-value="options.id" id="{{options.id}}"/> 
+                    <label for="{{options.id}}">{{options.name}}</label>
+                </span>
+                <svg class="icon icon-alert requiredAlert">
+                    <use xlink:href="{{::iconPath('icon-alert', false)}}"/>
+                </svg>
+                <p class="formErrorMessage">{{'NOTIFICATIONS.INFORMATION_REQUIRED' | translate}}</p>
+            </div>
+        </div>
+
+        <div class="flexAcross fieldOperatorProductivityForm" ng-show="obj.showAdditionalSelectionBlock">
+            <div class="sortingCrition">
+                <div class="inputLbl disableTxtSelect"> {{::'REPORT.GENERATE_NEW_REPORT.ADDITIONAL_SELECTION_CRITERION_LABEL' | translate}}</div>
+            </div>
+            <div class="sortingCritionSelection required">
+                <select type="dropdown" ng-model="obj.additionalCriterion" ng-disabled="!obj.reportType" class="dropdown" ng-options="option.id as option.name for option in obj.additionalSelectionList" ng-change="obj.resetAddSelectionCriterion()">
+                    <option value="">{{::'REPORT.GENERATE_NEW_REPORT.DROPDOWN.ADD_SELECTION_CRITERION_MSG' | translate}}</option>
+                </select>
+                <svg class="icon icon-alert requiredAlert">
+                    <use xlink:href="{{::iconPath('icon-alert', false)}}"/>
+                </svg>
+                <p class="formErrorMessage">{{'NOTIFICATIONS.INFORMATION_REQUIRED' | translate}}</p>
+            </div>
+            <div class="sortingSelection required" ng-hide="!obj.additionalCriterion">
+                <select type="multi-dropdown" class="multipleSelection" on-press-ctrl-a multiple ng-model="obj.selectedAdditionalCriterionList" ng-disabled="!obj.reportType" ng-class="{'requiredField': obj.isEmptyValidationForOptionalFields('selectedAdditionalCriterionList', obj.selectedAdditionalCriterionList)}" class="dropdown" ng-options="option.id as option.name for option in obj.additionalSelectionList[0].values| orderBy:'name'"></select>
+                <svg class="icon icon-alert requiredAlert">
+                    <use xlink:href="{{::iconPath('icon-alert', false)}}"/>
+                </svg>
+                <p class="formErrorMessage">{{'NOTIFICATIONS.INFORMATION_REQUIRED' | translate}}</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="flexAcross newReportActionBtnsContainer">
+        <div class="btn btnSecondary" ng-click="close()" tabindex-action tabindex="13">
+            <svg class="icon icon-circle-with-cross">
+                <use xlink:href="{{::iconPath('icon-circle-with-cross', false)}}"></use>
+            </svg>
+            <span class="">{{::'COMMON.ACTIONS.CANCEL' | translate | uppercase}}</span>
+        </div>
+        <div class="btn btnPrimary" ng-click="obj.generateReport()" tabindex-action tabindex="12">
+            <svg class="icon icon-submit-new-job">
+                <use xlink:href="{{::iconPath('icon-submit-new-job', false)}}"></use>
+            </svg>
+            <span class="">{{::'REPORT.GENERATE_NEW_REPORT.BUTTONS.GENERATE' | translate | uppercase}}</span>
+        </div>
+    </div>
+</div>

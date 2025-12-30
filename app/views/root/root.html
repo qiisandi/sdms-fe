@@ -1,0 +1,393 @@
+<div class="rootContainer flexAcross" zf-esc-close>
+  <!-- Left Navigation Bar -->
+  <div class="flexDown" id="leftNavBar">
+    <!-- Logo Container -->
+    <div class="logoContainer"></div>
+    <!-- End: Logo Container -->
+    <!-- Side Menu -->
+    <div
+      ng-repeat="item in vm.misc.pages | orderBy: 'weight'"
+      ng-click="vm.goToPage(item.name)"
+      class="itemContainer flexAcross"
+      ng-class="{'isActive': item.isActive}"
+    >
+      <div class="iconContainer">
+        <svg class="icon icon-{{ item.icon }}">
+          <use
+            xlink:href=""
+            ng-attr-xlink:href="{{:: iconPath(item.icon, true)}}"
+          ></use>
+        </svg>
+      </div>
+      <div class="stateName" ng-show="!vm.misc.isLeftSideBarClosed" translate>
+        {{ item.label | translate }}
+      </div>
+    </div>
+    <!-- End: Side Menu -->
+  </div>
+  <!-- End: Left Navigation Bar -->
+  <!-- Top Nav & Right Side Bar -->
+  <div class="flexDown rightBarContainer">
+    <!-- Top Navigation Bar -->
+    <header class="flexAcross topNavBar">
+      <!-- Container for Tabs -->
+      <div class="flexAcross" id="tabsContainer">
+        <div
+          ng-repeat="item in vm.misc.shownTab"
+          class="flexAcross"
+          id="tabContainer"
+          ng-class="{'isActiveTab':item.isActive, 'isMev': item.stateName.indexOf('mev') > -1, 'isFieldOperator': item.stateName.indexOf('fieldOperator') > -1, 'isJob': item.stateName.indexOf('job') > -1}"
+        >
+          <span
+            ng-mousedown="vm.goToPage(item.stateName, 0, item.dataId, false, true, item.isUpdateRequired, $event)"
+            title="{{ item.title }}"
+          >
+            <svg class="icon icon-{{ item.icon }}">
+              <use
+                xlink:href=""
+                ng-attr-xlink:href="{{::iconPath(item.icon, true)}}"
+              ></use>
+            </svg>
+            {{ item.title }}
+          </span>
+          <span title="{{ 'MISC.CLOSE' | translate }}">
+            <svg class="icon icon-cross" ng-click="vm.closeTab($index)">
+              <use xlink:href="{{::iconPath('icon-cross', false)}}"></use>
+            </svg>
+          </span>
+        </div>
+        <zf-action-sheet
+          id="moreTabActionSheet"
+          class="clickable"
+          ng-show="vm.misc.hasHiddenTabs"
+          zf-hard-toggle="moreTabActionSheet"
+        >
+          <div href="#" id="moreTabContainerBtn">
+            <svg class="icon icon-double-arrow">
+              <use
+                xlink:href="{{::iconPath('icon-double-arrow', false)}}"
+              ></use>
+            </svg>
+          </div>
+          <zf-as-content position="bottom" class="moreTabContainer">
+            <div
+              ng-repeat="item in vm.misc.hiddenTab"
+              class="tabContainerItem clickable flexAcross"
+              ng-click="vm.switchHiddenTabToShow($index, $event)"
+            >
+              <svg class="icon icon-{{ item.icon }}">
+                <use
+                  xlink:href=""
+                  ng-attr-xlink:href="{{::iconPath(item.icon, true)}}"
+                ></use>
+              </svg>
+              <div class="itemLbl">{{ item.title }}</div>
+            </div>
+            <div class="flexAcross tabContainerItem clickable closeAll" ng-click="vm.closeAllTab()">
+              <svg class="icon icon-cross">
+                <use xlink:href="" ng-attr-xlink:href="{{::iconPath('cross', true)}}"></use>
+              </svg>
+
+              <div class="itemLbl">{{ "MISC.CLOSE_ALL" | translate }}</div>
+            </div>
+          </zf-as-content>
+        </zf-action-sheet>
+      </div>
+      <!-- End: Container for Tabs -->
+      <!-- Right Container -->
+      <div class="flexAcross" id="topNavRightContainer">
+        <span class="lastUpdatedTimeStamp" ng-show="vm.lastUpdatedTime != ''">
+          {{ 'MISC.LAST_UPDATE' | translate }} : {{vm.lastUpdatedTime}}
+        </span>
+        <!-- (Non Alerts) Notification Container -->
+        <zf-action-sheet id="nonAlertNotificationActionSheet">
+          <div
+            href="#"
+            zf-hard-toggle="nonAlertNotificationActionSheet"
+            class="notificationContainer"
+          >
+            <div
+              class="notificationCounter"
+              ng-show="vm.nonAlertsNotifications.notificationCount > 0"
+            >
+              {{
+                vm.nonAlertsNotifications.notificationCount > 99
+                  ? "99+"
+                  : vm.nonAlertsNotifications.notificationCount
+              }}
+            </div>
+            <span title="{{ 'NOTIFICATIONS.NOTIFICATIONS_LABEL' | translate }}">
+              <svg class="icon icon-bell">
+                <use xlink:href="{{::iconPath('icon-bell', false)}}"></use>
+              </svg>
+            </span>
+          </div>
+          <zf-as-content position="bottom" class="notificationsContainer">
+            <div class="flexDown">
+              <div
+                class="allNotificationContainer"
+                ng-if="vm.nonAlertsNotifications.notifications.length != 0"
+              >
+                <div
+                  ng-repeat="item in vm.nonAlertsNotifications.notifications | orderBy: '-createdAt'"
+                  class="flexDown allNotificationItem actionableNotification"
+                  ng-class="{'isUnread': !item.isRead}"
+                  zf-hard-toggle="nonAlertNotificationActionSheet"
+                  ng-click="vm.gotoNotificationDetails(item)"
+                >
+                  <div class="allNotificationLbl message">
+                    {{ item.message }}
+                  </div>
+                  <div class="allNotificationLbl timestamp">
+                    {{ item.createdAt | date: "yyyy-MM-dd HH:mm" }}
+                  </div>
+                </div>
+              </div>
+              <div
+                class="allNotificationContainer"
+                ng-show="vm.nonAlertsNotifications.notifications.length == 0"
+              >
+                <div
+                  class="flexDown allNotificationItem"
+                  zf-hard-toggle="nonAlertNotificationActionSheet"
+                >
+                  <div class="allNotificationLbl defaultMessage message">
+                    {{ "NOTIFICATIONS.NO_NOTIFICATION_MSG" | translate }}
+                  </div>
+                </div>
+              </div>
+              <div
+                class="loadMoreNotificationsContainer"
+                ng-click="vm.loadMoreNonAlertsNotifications()"
+              >
+                <svg
+                  class="icon icon-refresh-two-arrows loadingIcon"
+                  ng-class="{'isLoading': vm.nonAlertsNotifications.isLoadingMoreAlerts}"
+                >
+                  <use
+                    xlink:href="{{::iconPath('icon-refresh-two-arrows', false)}}"
+                  ></use>
+                </svg>
+                <span>{{
+                  vm.nonAlertsNotifications.notificationsLoadMoreLbl | uppercase
+                }}</span>
+              </div>
+            </div>
+          </zf-as-content>
+        </zf-action-sheet>
+        <!-- End: Notification Container -->
+        <!-- Alerts Notification Container -->
+        <zf-action-sheet id="notificationActionSheet">
+          <div
+            href="#"
+            zf-hard-toggle="notificationActionSheet"
+            class="notificationContainer"
+          >
+            <div
+              class="notificationCounter"
+              ng-show="vm.alertNotifications.openAlertsCount > 0"
+            >
+              {{
+                vm.alertNotifications.openAlertsCount > 99
+                  ? "99+"
+                  : vm.alertNotifications.openAlertsCount
+              }}
+            </div>
+            <span
+              title="{{
+                'NOTIFICATIONS.ALERT_NOTIFICATIONS_LABEL' | translate
+              }}"
+            >
+              <svg class="icon icon-alert">
+                <use xlink:href="{{::iconPath('icon-alert', false)}}"></use>
+              </svg>
+            </span>
+          </div>
+          <zf-as-content position="bottom" class="notificationsContainer">
+            <div class="flexDown">
+              <div class="allNotificationContainer">
+                <div
+                  ng-repeat="item in vm.alertNotifications.alerts| orderBy: '-startedAt'"
+                  class="flexAcross allNotificationItem"
+                  ng-class="{'openAlert': !item.isClosed}"
+                  zf-hard-toggle="notificationActionSheet"
+                >
+                  <span class="alertIconContainer">
+                    <img
+                      ng-src="{{
+                        SDMS.basePath +
+                          '/ng-assets/mapIcons/alertIcons/' +
+                          vm.getAlertIconForNotificationDropdown(
+                            item.ruleName
+                          ) +
+                          '.svg'
+                      }}"
+                    />
+                  </span>
+
+                  <div class="flexDown notificationItem">
+                    <strong class="allNotificationLbl ruleName">{{
+                      item.ruleName
+                    }}</strong>
+                    <div class="allNotificationLbl message">
+                      {{ item.name }}
+                    </div>
+                    <div class="allNotificationLbl timestamp">
+                      {{ item.startedAt | date: "yyyy-MM-dd HH:mm" }}
+                      <span ng-show="item.endedAt"> - {{ item.endedAt | date: "yyyy-MM-dd HH:mm" }}</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div
+                class="loadMoreNotificationsContainer"
+                ng-click="vm.loadMoreAlerts()"
+              >
+                <svg
+                  class="icon icon-refresh-two-arrows loadingIcon"
+                  ng-class="{'isLoading': vm.alertNotifications.isLoadingMoreAlerts}"
+                >
+                  <use
+                    xlink:href="{{::iconPath('icon-refresh-two-arrows', false)}}"
+                  ></use>
+                </svg>
+                <span>{{
+                  vm.alertNotifications.notificationsLoadMoreLbl | uppercase
+                }}</span>
+              </div>
+            </div>
+          </zf-as-content>
+        </zf-action-sheet>
+        <!-- End: Alerts Notification Container -->
+        <!-- Profile Pic Container -->
+        <zf-action-sheet id="profileActionSheet">
+          <a
+            href="#"
+            zf-hard-toggle="profileActionSheet"
+            class="profileContainerBtns flexAcross"
+          >
+            <img
+              ng-src="{{ vm.loggedInUser.profile_pic }}"
+              ng-if="!(vm.loggedInUser.profile_pic === undefined || vm.loggedInUser.profile_pic === null || vm.loggedInUser.profile_pic === 'null')"
+            />
+            <div
+              class="iconContainer"
+              ng-if="(vm.loggedInUser.profile_pic === undefined || vm.loggedInUser.profile_pic === null || vm.loggedInUser.profile_pic === 'null')"
+            >
+              <svg class="icon icon-user">
+                <use xlink:href="{{::iconPath('icon-user', false)}}"></use>
+              </svg>
+            </div>
+            <svg class="icon icon-arrow">
+              <use xlink:href="{{::iconPath('icon-arrow', false)}}"></use>
+            </svg>
+          </a>
+          <zf-as-content position="bottom" class="profileContainer">
+            <div class="topPart">
+              <div class="flexDown infoContainer">
+                <div class="nameLbl">{{ vm.loggedInUser.username }}</div>
+                <div class="roleLbl">{{ vm.loggedInUser.role }}</div>
+              </div>
+            </div>
+            <div class="btmPart">
+              <div class="btn btnReverse clickable" ng-click="vm.logout()">
+                {{ "PROFILE.LOGOUT" | translate }}
+              </div>
+            </div>
+          </zf-as-content>
+        </zf-action-sheet>
+        <!-- End: Profile Pic Container -->
+      </div>
+      <!-- End: Right Container -->
+    </header>
+    <!-- End: Top Navigation Bar -->
+    <div
+      class="flexAcross innerViewContainer"
+      ng-class="{'collapsingRight' : vm.misc.isRightSideBarClosed}"
+    >
+      <div ui-view="body" id="bodyContainer" class="primaryContainer"></div>
+      <!-- Right Navigation Bar -->
+      <div class="newsFeedBar">
+        <span
+          class="openRightBarIcon"
+          ng-click="vm.switchRightSideBar()"
+          title="{{
+            !vm.misc.isRightSideBarClosed
+              ? ('JOB_UPDATES.HIDE_NEWSFEEDS' | translate)
+              : ('JOB_UPDATES.SHOW_NEWSFEEDS' | translate)
+          }}"
+        >
+          <svg
+            class="icon icon-hamburger-right-arrow"
+            ng-class="{'rotate180':vm.misc.isRightSideBarClosed}"
+          >
+            <use
+              xlink:href="{{::iconPath('icon-hamburger-right-arrow', false)}}"
+            ></use>
+          </svg>
+        </span>
+
+        <div id="jobUpdatesContainer">
+          <div class="flexAcross flexStretch titleContainer">
+            <h3 class="sectionHeader">
+              {{ "JOB_UPDATES.JOB_NEWSFEEDS" | translate }}
+            </h3>
+            <div
+              class="loadMoreContainer"
+              ng-click="vm.loadMoreNewsfeed()"
+              title="{{ vm.newsfeedNotifications.newsfeedLoadMoreLbl }}"
+            >
+              <svg
+                class="icon icon-refresh-two-arrows loadingIcon"
+                ng-class="{'isLoading': vm.newsfeedNotifications.isloadingMoreFeed}"
+              >
+                <use
+                  xlink:href="{{::iconPath('icon-refresh-two-arrows', false)}}"
+                ></use>
+              </svg>
+            </div>
+          </div>
+          <div class="jobUpdateContainer">
+            <div class="jobUpdateItems scrollbar-inner" ng-nicescroll>
+              <div
+                ng-repeat="item in vm.newsfeedNotifications.jobUpdates | orderBy: 'updatedAt': true"
+                class="jobUpdateItem flexDown clickable"
+                ng-click="vm.gotoNotificationDetails(item)"
+              >
+                <div class="innerJobUpdateItem">
+                  <div class="outerCircleDot">
+                    <div class="innerCircleDot"></div>
+                  </div>
+                  <div class="jobUpdateTitle">{{ item.title }}</div>
+                  <div class="message">{{ item.content }}</div>
+                  <div class="time">
+                    {{ item.updatedAt | date: "yyyy-MM-dd HH:mm" }}
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div
+              class="flexAcross loadMoreContainer loadMoreUpdatedJobs"
+              ng-click="vm.loadMoreNewsfeed()"
+            >
+              <svg
+                class="icon icon-refresh-two-arrows loadingIcon"
+                ng-class="{'isLoading': vm.newsfeedNotifications.isloadingMoreFeed}"
+              >
+                <use
+                  xlink:href="{{::iconPath('icon-refresh-two-arrows', false)}}"
+                ></use>
+              </svg>
+              <div class="loadMoreLbl">
+                {{ vm.newsfeedNotifications.newsfeedLoadMoreLbl | uppercase}}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- End: Right Navigation Bar -->
+    </div>
+  </div>
+  <!-- End: Top Nav & Right Side Bar -->
+</div>

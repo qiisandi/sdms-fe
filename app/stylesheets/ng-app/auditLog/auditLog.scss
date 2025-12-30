@@ -1,0 +1,161 @@
+@use "../../globals/animations";
+@use "../../globals/colours";
+@use "../../globals/icons";
+@use "../../globals/niceScroll";
+@use "../../globals/typography";
+
+
+.auditLogSearchContainer, .auditLogDetailsSummary {
+    background: colours.$white;
+    margin-bottom: 1rem;
+    padding: 1rem;
+
+    .txtContainer {
+        padding: 0 0.5rem;
+        width: calc(20% - 2.5rem);
+
+        .btn-positive {
+            margin: 0.2rem;
+        }
+        .optionLbl {
+            text-transform: capitalize;
+        }
+        ._720kb-datepicker-calendar {
+            display: none;
+        }
+        ._720kb-datepicker-open {
+            display: inline-block;
+        }
+        &.required svg.requiredAlert {
+            bottom: 1.8rem;
+        }
+        &.required select {
+            margin-bottom: 0;
+        }
+        &.createNewLabel {
+            margin-top: .5rem;
+        }
+    }
+
+    .buttonContainer {
+        align-items: center;
+        display: flex;
+        justify-content: flex-end;
+        width: 13rem;
+    }
+}
+
+.auditLogSearchContainer {
+    .txtContainer.required {
+        position: relative;
+
+        input[type=text] {
+            margin-bottom: 0;
+        }
+
+        .requiredAlert, .formErrorMessage {
+            position: absolute;
+        }
+
+        .icon.requiredAlert {
+            bottom: 1.4rem;
+            right: 1rem;
+        }
+
+        .formErrorMessage {
+            left: auto;
+            line-height: 0.9rem;
+            right: 0.5rem;
+            top: 4rem;
+        }
+    }
+}
+
+.auditLogDetails {
+    padding: 1rem;
+
+    .tableHeader {
+        .fieldNameColumn, .prevValueColumn, .newValueColumn {
+            text-transform: capitalize;
+        }        
+    }
+
+    .fieldNameColumn, .prevValueColumn, .newValueColumn {
+        box-sizing: border-box;
+        padding-right: 4rem;
+        word-wrap: break-word;
+        width: 33.33%;
+    }
+
+    .auditLogDetailsTableContainer .tableContents {
+        height: calc(100vh - 20rem);
+    }
+}
+
+.auditLogs {
+    .noLogsAvailableMessage {
+        background-color: white;
+        margin-top: 1rem;
+        padding: 1.5rem;
+        text-align: center;
+        text-transform: capitalize;
+
+        .icon {
+            fill: colours.$mango;
+            margin-right: 1rem;
+        }
+    }
+
+    .auditLogTblCell {
+        text-transform: capitalize;
+    }
+
+    .auditLogTblContainer {
+
+        .tableContents.scrollbar-inner {
+            height: calc(100vh - 22.5rem);
+        }
+
+        .recordIdColumn, .createdDateTimeColumn, .eventTypeColumn {
+            width: calc((100% - 50rem) / 3);
+        }
+
+        .tableNameColumn, .createdByColumn {
+            width: 25rem;
+        }
+    }
+}
+
+.auditLogChangeDetails {
+    margin-top: 1rem;
+
+    .auditLogDetailsTableContainer {
+
+        .headerLbl {
+            background-color: colours.$powder;
+            font-weight: bold;
+            text-transform: capitalize;
+
+            div {
+                text-align: center;
+                width: 33.33%;
+            }
+        }
+
+        .valueLbl {
+            text-transform: capitalize;
+
+            div {
+                text-align: center;
+                width: 33.33%;
+                border: 1px solid #ccc;
+            }
+        }
+    }
+
+    .tableView .tblRow {
+        height: auto;
+        padding-bottom: 0.8rem;
+        padding-top: 0.8rem;
+    }
+}

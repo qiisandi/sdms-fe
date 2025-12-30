@@ -1,0 +1,20 @@
+<div class="modalTitleBar">
+    <h2 class="modalHeader">{{'HISTORY.JOB_LIST.JOB_LIST' | translate | uppercase}}</h2>
+    <svg class="icon icon-cross" ng-click="close()">
+        <use xlink:href="{{::$root.iconPath('icon-cross', false)}}"></use>
+    </svg>
+</div>
+
+<section class="jobHistorySummaryJobList">
+    <div class="flexAcross jobHistorySummaryJobListHeader">
+        <strong class="jobHistorySummaryJobId" ng-click="goToPage('job',o.id)">{{'HISTORY.JOB_LIST.JOB_ID_LABEL' | translate | uppercase}}</strong>
+        <strong class="jobHistorySummaryJobName">{{'HISTORY.JOB_LIST.JOB_NAME_LABEL' | translate | uppercase}}</strong>
+        <strong class="jobHistorySummaryJobLocation">{{'HISTORY.JOB_LIST.LOCATION_LABEL' | translate | uppercase}}</strong>
+    </div>
+
+    <div class="flexAcross jobHistorySummaryJobListItem" ng-repeat="o in joblist">
+        <span class="clickable jobHistorySummaryJobId" ng-click="goToPage('job',o.id)">{{o.id}}</span>
+        <span class="jobHistorySummaryJobName">{{o.name}}</span>
+        <span class="jobHistorySummaryJobLocation">{{o.location_name}}</span>
+    </div>
+</section>

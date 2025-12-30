@@ -1,0 +1,42 @@
+<div class="dialogContainer confirmationDialogContainer">
+    <div class="iconContainerCrossIcon" title="{{'MISC.CLOSE' | translate}}">
+        <svg class="icon icon-cross" ng-click="cancelLogout()">
+	        <use xlink:href="{{::$root.iconPath('icon-cross', false)}}"></use>
+	    </svg>
+    </div>
+
+    <section class="innerContainer">
+        <div class="alighCenter">
+            <svg class="icon icon-alert big changeModeIcon confirmationDialogIcon">
+                <use xlink:href="{{::$root.iconPath('icon-alert', false)}}"></use>
+            </svg>
+        </div>
+
+        <div class="confirmationDialogMsgContainer">
+            <div class="confirmationDialogMsgHeader">
+                <p class="uppercase">{{::'PROFILE.LOGOUT_CONFIRMATION_HEADER' | translate}} </p>
+            </div>
+            <div class="flexDown confirmationDialogMsgBody">
+                <p>{{::'PROFILE.LOGOUT_CONFIRMATION_MSG' | translate}}</p>
+                <div class="flexAcross sessionTimeOutTimer"><span class="sessionTimer">{{timeLeftValue}}</span> <span>Second(s)</span></div>
+            </div>
+
+            <hr class="shortHorizontalLine">
+            
+            <div class="flexAcross alighCenter  modalBtnGroup middle confirmationDialogBtnListContainer">
+                <div class="btn btnSecondary" ng-click="cancelLogout()" tabindex="40" focus-on="1" tabindex-action>
+                    <svg class="icon icon-circle-with-cross">
+                        <use xlink:href="{{::$root.iconPath('icon-circle-with-cross', false)}}"></use>
+                    </svg>
+                      {{'MISC.CANCEL' | translate}}
+                </div>
+                <div class="btn btnPrimary" ng-click="proceedLogout()" tabindex="41" tabindex-action>
+                    <svg class="icon icon-circle-with-tick">
+                        <use xlink:href="{{::$root.iconPath('icon-circle-with-tick', false)}}"></use>
+                    </svg>
+                      {{'MISC.OK' | translate}}
+                </div>
+            </div>
+        </div>
+    </section>
+</div>

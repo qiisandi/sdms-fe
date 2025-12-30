@@ -1,0 +1,169 @@
+<div class="flexAcross assetDetailContainer pairDetails">
+    <div class="assetsDetailLeftPanel detailLeftSide">
+        <div class="flexAcross flexStretch assetsDetailLeftPanelHeader">
+            <h1 class="pageHeader" ng-if="!vm.isEdit">{{'ASSETS.PAIR.PAIR_LABEL' | translate}}</h1>
+            <h1 class="pageHeader" ng-if="vm.isEdit">{{'ASSETS.PAIR.EDIT_PAIR_LABEL' | translate}}</h1>
+
+            <span class="linkText clickable editItemLink" ng-click="vm.editPair()" ng-if="!vm.isEdit && vm.permission">
+                <svg class="icon icon-edit"> <use xlink:href="{{::$root.iconPath('icon-edit', false)}}"></use> </svg>
+                {{'COMMON.ACTIONS.EDIT' | translate}}
+            </span>
+        </div>
+
+        <div class="flexAcross detailProfileContainer">
+            <div class="picContainer" ng-class="vm.pairDetail.status==1 ? 'ok' : (vm.pairDetail.status==2 ? 'idle' : (vm.pairDetail.status==3 ? 'nok' : 'unavailable'))">
+                <img ngf-thumbnail="vm.pairDetail.imageUrl || vm.defaultImageUrl" ng-class="{'potrait':vm.isPotrait,'landscape':!vm.isPotrait}">
+            </div>
+
+            <div class="detailProfileInfoContainer">
+                <div class="detailProfileInfoAttrContainer">
+                    <h3 class="detailProfileInfoPrimaryAttr linkText" ng-click="vm.gotoPage('mev', vm.pairDetail.mev.id)">{{vm.pairDetail.mev.name}}</h3>
+                    <h3 class="detailProfileInfoPrimaryAttr linkText" ng-click="vm.gotoPage('fo', vm.pairDetail.fieldOperator.id)">{{vm.pairDetail.fieldOperator.name}}</h3>
+                    <h3 class="detailProfileInfoPrimaryAttr linkText" ng-click="vm.gotoPage('eht', vm.pairDetail.eht.id)">{{vm.pairDetail.eht.name}}</h3>
+                </div>
+
+                <div class="detailProfileInfoStatusContainer">
+                    <span class="detailProfileInfoStatusText">{{vm.pairDetail.statusString | translate}}</span>
+                </div>
+            </div>
+        </div>
+
+        <hr class="dottedHorizontalLine">
+
+        <div class="detailInfoContainer">
+            <div class="flexAcross detailInfoRowContainer">
+                <span class="detailInfoRowLbl">{{::'ASSETS.MISC.CREATION_DATE_LABEL' | translate}}</span>
+                <span class="detailInfoRowVal" ng-if="!vm.isEdit">{{vm.pairDetail.createdAt | date:'yyyy-MM-dd'}}</span>
+                <datepicker date-format="yyyy-MM-dd" ng-if="vm.isEdit" class="detailInfoRowValInput">
+                    <input type="text" ng-model="vm.misc.updatePairObj.createdAt" ng-disabled="true" placeholder="YYYY-MM-DD" />
+                </datepicker>
+            </div>
+
+            <div class="flexAcross detailInfoRowContainer required">
+                <span class="detailInfoRowLbl">{{::'ASSETS.MISC.START_DATE_LABEL' | translate}}</span>
+                <span class="detailInfoRowVal" ng-if="!vm.isEdit">{{vm.pairDetail.startDate | date:'yyyy-MM-dd'}}</span>
+                <datepicker date-format="yyyy-MM-dd" date-set="{{vm.datepickerStartMonth}}" date-set-hidden="true" ng-if="vm.isEdit" ng-class="{'requiredField':vm.isEmptyValidation(vm.misc.updatePairObj.startDate) || !vm.isStartDateFormatValid || vm.isStartDateInPast}" class="detailInfoRowValInput" date-min-limit="{{vm.minDateTimeLimit}}">
+                    <input type="text" ng-model="vm.misc.updatePairObj.startDate" ng-disabled="" placeholder="YYYY-MM-DD" ng-change="vm.isValidStartDate()"/>
+                    <svg class="icon icon-alert requiredAlert"> 
+                        <use xlink:href="{{::iconPath('icon-alert', false)}}">
+                        </use> 
+                    </svg>
+                    <p class="formErrorMessage" ng-if="vm.isEmptyValidation(vm.misc.updatePairObj.startDate)">{{'NOTIFICATIONS.INFORMATION_REQUIRED' | translate}}</p>
+                    <p class="formErrorMessage" ng-if="!vm.isEmptyValidation(vm.misc.updatePairObj.startDate) && !vm.isStartDateFormatValid && vm.isEdit">{{'NOTIFICATIONS.INVALID_DATE_FORMAT' | translate}}</p>
+                    <p class="formErrorMessage" ng-if="!vm.isEmptyValidation(vm.misc.updatePairObj.startDate) && vm.isStartDateInPast && vm.isEdit">{{'NOTIFICATIONS.PAST_DATE_SELECTION' | translate}}</p>
+                </datepicker>
+            </div>
+
+            <div class="flexAcross detailInfoRowContainer required">
+                <span class="detailInfoRowLbl">{{::'ASSETS.MISC.END_DATE_LABEL' | translate}}</span>
+                <span class="detailInfoRowVal" ng-if="!vm.isEdit">{{vm.pairDetail.endDate | date:'yyyy-MM-dd'}}</span>
+                <datepicker date-format="yyyy-MM-dd" date-set="{{vm.datepickerEndMonth}}" date-set-hidden="true" ng-if="vm.isEdit" ng-class="{'requiredField':vm.isEmptyValidation(vm.misc.updatePairObj.endDate) || vm.isInvalidDateRange || !vm.isEndDateFormatValid || vm.isEndDateInPast}" class="detailInfoRowValInput" date-min-limit="{{vm.minDateTimeLimit}}">
+                    <input type="text" ng-model="vm.misc.updatePairObj.endDate" ng-disabled="" placeholder="YYYY-MM-DD" ng-change="vm.isValidEndDate()"/>
+                    <svg class="icon icon-alert requiredAlert"> 
+                        <use xlink:href="{{::iconPath('icon-alert', false)}}">
+                        </use> 
+                    </svg>
+                    <p class="formErrorMessage" ng-if="vm.isEmptyValidation(vm.misc.updatePairObj.endDate)">{{'NOTIFICATIONS.INFORMATION_REQUIRED' | translate}}</p>
+                    <p class="formErrorMessage" ng-if="!vm.isEmptyValidation(vm.misc.updatePairObj.endDate) && vm.isInvalidDateRange && vm.isEdit">{{'NOTIFICATIONS.INVALID_DATE_RANGE' | translate}}</p>
+                    <p class="formErrorMessage" ng-if="!vm.isEmptyValidation(vm.misc.updatePairObj.endDate) && !vm.isEndDateFormatValid && vm.isEdit">{{'NOTIFICATIONS.INVALID_DATE_FORMAT' | translate}}</p>
+                    <p class="formErrorMessage" ng-if="!vm.isEmptyValidation(vm.misc.updatePairObj.endDate) && vm.isEndDateInPast && vm.isEdit">{{'NOTIFICATIONS.PAST_DATE_SELECTION' | translate}}</p>
+                </datepicker>
+            </div>
+
+            <div class="flexAcross detailInfoUpdateContainer" ng-if="vm.isEdit">
+                <div class="detailInfoCancel btnLbl" ng-click="vm.cancelPair()">{{'COMMON.ACTIONS.CANCEL' | translate}}</div>
+                <div class="detailInfoUpdate btnLbl" ng-click="vm.updatePair()">{{'COMMON.ACTIONS.UPDATE' | translate}}</div>
+            </div>
+        </div>
+
+        <hr class="dottedHorizontalLine">
+
+        <div class="detailNotesContainer">
+            <div class="flexAcross">
+                <div class="inputLbl flexExpand">{{::'ASSETS.MISC.NOTES_LABEL' | translate}}</div>
+
+                <a zf-open="dialogModal" class="" ng-click="vm.clearNote()" ng-if="vm.isEdit" title="{{::'ASSETS.MISC.ADD_NEW_NOTES_LABEL' |  translate}}">
+                    <svg class="icon icon-circle-with-plus blackIcon">
+                        <use xlink:href="{{::iconPath('icon-circle-with-plus', false)}}"></use>
+                    </svg>
+                </a>
+
+                <div zf-modal="" id="dialogModal" class="medium dialog">
+                    <form name="newNotesForm" novalidate>
+                        <div class="flexAcross alignMiddle withMaxChar">
+                            <div class="addNewNotesLbl">{{::'ASSETS.MISC.ADD_NEW_NOTES_LABEL' | translate}}</div>
+                            <div class="maxCharContainer">( Maximum character limit {{500 - vm.misc.noteObj.notes.length}} )</div>
+                        </div>
+                        <textarea class="newNoteField" autofocus type="text" name="note" ng-model="vm.misc.noteObj.notes" required maxlength="500"></textarea>
+                    </form>
+
+                    <div class="flexAcross btnContainer notesBtnContainer">
+                        <a zf-close="" class="cancelBtn btn btnSecondary">
+                            <svg class="icon icon-circle-with-cross"> <use xlink:href="{{::$root.iconPath('icon-circle-with-cross', false)}}"></use> </svg>
+                             {{::'ASSETS.MISC.CANCEL_LABEL' | translate}}
+                        </a>
+                        <div class="addNotesBtnContainer">
+                            <a zf-close="" class="btn btnPrimary" ng-click="vm.addNote()" ng-disabled="newNotesForm.$invalid || newNotesForm.$pristine" ng-class="{'btnDisabled': ((newNotesForm.$invalid || newNotesForm.$pristine))}">
+                                <svg class="icon icon-circle-with-plus"> <use xlink:href="{{::$root.iconPath('icon-circle-with-plus', false)}}"></use> </svg>
+                                 {{::'ASSETS.MISC.ADD_NOTE_LABEL' | translate}}
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="noteListContainer">
+                <div ng-repeat="itemObj in vm.pairDetail.notes.notesList | orderBy: '-createdAt'" class="flexAcross noteContainer">
+                    <!--Note in view mode-->
+                    <div class="flexDown noteDetail" ng-if="!itemObj.isUpdateNote">
+                        <span>{{itemObj.message}}</span>
+                        <span class="disabled">{{itemObj.createdBy}} - {{itemObj.createdAt | date: 'dd MMM yyyy HH:mm'}}</span>
+                    </div>
+                    <div class="flexAcross" ng-if="!itemObj.isUpdateNote">
+                        <span class="removeNote" ng-click="vm.removeNote(itemObj, $index)" ng-if="vm.isEdit" title="{{::'MISC.DELETE' | translate}}">
+                            <svg class="icon icon-trash clickable">
+                                <use xlink:href="{{::iconPath('icon-trash', false)}}"></use>
+                            </svg>
+                        </span>
+                        <span class="editNote" ng-click="vm.updateNote(itemObj, $index)" ng-if="vm.isEdit" title="{{::'MISC.EDIT' | translate}}">
+                            <svg class="icon icon-edit closeLbl clickable">
+                                <use xlink:href="{{::iconPath('icon-edit', false)}}"></use>
+                            </svg>
+                        </span>
+                    </div>
+                    <!--Note in edit mode-->
+                    <div class="flexDown noteDetail withMaxChar" ng-if="itemObj.isUpdateNote">
+                        <textarea class="newNoteField" type="text" autofocus name="note" ng-model="itemObj.message" required maxlength="500"></textarea>
+                        <div class="maxCharContainer">( Maximum character limit {{500 - itemObj.message.length}} )</div>
+                    </div>
+                    <div class="flexAcross" ng-if="itemObj.isUpdateNote">
+                        <div class="editNotesBtn clickable" ng-click="vm.cancelEditNote(itemObj, $index)" title="{{::'MISC.CANCEL' | translate}}">
+                            <svg class="icon icon-circle-with-cross closeLbl clickable">
+                                <use xlink:href="{{::$root.iconPath('icon-circle-with-cross', false)}}"></use>
+                            </svg>
+                        </div>
+                        <div class="updateNotesBtn clickable" ng-click="vm.saveUpdateNote(itemObj, $index)" title="{{::'MISC.UPDATE' | translate}}">
+                            <svg class="icon icon-circle-with-tick clickable">
+                                <use xlink:href="{{::$root.iconPath('icon-circle-with-tick', false)}}"></use>
+                            </svg>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="assetsDetailMainPanel">
+        <div class="assetsJobListContainer">
+            <ts-asset-job-list data="vm.assetJobListDataObj"></ts-asset-job-list>
+        </div>
+
+        <div class="assetsMapViewContainer">
+            <div class="maplViewTopBar">
+                <h2 class="contentHeader">Map View</h2>
+            </div>
+            <ts-map mode="assetDetails" map-data="vm.mapData"></ts-map>
+        </div>
+    </div>
+</div>

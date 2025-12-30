@@ -1,0 +1,137 @@
+<div class="tagModalDirectiveContainer">
+    <a class="manageTagLbl" href="#" zf-open="manageTagModal" ng-if="tagList.showTitle">{{'TAGS.MANAGE_LABEL' | translate}} {{tagList.label | translate}}</a>
+
+    <div zf-modal="manageTagModal1{{uuid}}" ng-if="tagList.typeCode==1" id="manageTagModal1{{uuid}}" overlay-close="false" class="collapse default dialog">
+        <div class="grid-block vertical">
+            <div class="title-bar">
+                <h2 class="modalHeader">{{'TAGS.MANAGE_LABEL' | translate}} {{tagList.label | translate}}</h2>
+                <a zf-close="manageTagModal1{{uuid}}" class="close-button" ng-click="closeTagModal()">
+                    <svg class="icon icon-cross dark closeLbl clickable">
+                        <use xlink:href="{{::$root.iconPath('icon-cross', false)}}"></use>
+                    </svg>
+                </a>
+            </div>
+
+            <div class="grid-content contentContainer">
+                <div ng-repeat="tag in tagList.newList" class="tagContainer grid-block" ng-class="{'isEdit':tag.toEdit, 'applyBgColor': $even }">
+                    <div class="tagItemContainer grid-block">
+                        <div ng-hide="tag.toEdit" class="tagLbl">{{tag.name}}</div>
+                        <input type="text" ng-model="tag.name" ng-show="tag.toEdit" value="tag.name" class="tagInput" />
+                    </div>
+
+                    <div class="btnsContainer">
+                        <div class="flexAcross" ng-hide="tag.toEdit">
+                            <div class="iconContainer editBtn clickable" ng-click="editTag($index)">
+                                <svg class="icon icon-edit">
+                                    <use xlink:href="{{::$root.iconPath('icon-edit', false)}}"></use>
+                                </svg>
+                            </div>
+
+                            <div class="iconContainer deleteBtn clickable" ng-click="deleteTag($index)">
+                                <svg class="icon icon-trash">
+                                    <use xlink:href="{{::$root.iconPath('icon-trash', false)}}"></use>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <div class="flexAcross" ng-show="tag.toEdit">
+                            <div class="iconContainer saveBtn clickable" ng-click="saveEditTag($index)">
+                                <svg class="icon icon-tick">
+                                    <use xlink:href="{{::$root.iconPath('icon-tick', false)}}"></use>
+                                </svg>
+                            </div>
+
+                            <div class="iconContainer cancelBtn clickable" ng-click="cancelEditTag($index)">
+                                <svg class="icon icon-cross">
+                                    <use xlink:href="{{::$root.iconPath('icon-cross', false)}}"></use>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="newTagFormWrapper">
+                <form name="misc.newTagForm" class="flexAcross newTagForm" novalidate>
+                    <strong class="lbl">{{'TAGS.ENTER_NAME_LABEL' | translate}}</strong>
+                    <input name="newTagInput" type="text" ng-model="newTag.tag" required class="newTagInput" />
+
+                    <button class="btn btnPrimary" ng-click="addNewTag()" ng-disabled="((misc.newTagForm.newTagInput.$pristine || misc.newTagForm.newTagInput.$invalid))" ng-class="{'disabled': ((misc.newTagForm.newTagInput.$pristine || misc.newTagForm.newTagInput.$invalid))}">
+                        <svg class="icon icon-circle-with-plus">
+                            <use xlink:href="{{::$root.iconPath('icon-circle-with-plus', false)}}"></use>
+                        </svg>
+                        {{'TAGS.ADD_NEW_TAG_LABEL' | translate}}
+                    </button>
+                </form>
+            </div>
+            <div class="groupCreateMessage">
+                <span class="success">{{successMsg}}</span>
+            </div>
+        </div>
+    </div>
+
+    <div zf-modal="manageTagModal2{{uuid}}" ng-if="tagList.typeCode==2" id="manageTagModal2{{uuid}}" overlay-close="false" class="collapse default dialog">
+        <div class="grid-block vertical">
+            <div class="title-bar">
+                <h2 class="modalHeader">{{'TAGS.MANAGE_LABEL' | translate}} {{tagList.label | translate}}</h2>
+                <a zf-close="manageTagModal2{{uuid}}" class="close-button" ng-click="closeTagModal()">
+                    <svg class="icon icon-cross dark closeLbl clickable">
+                        <use xlink:href="{{::$root.iconPath('icon-cross', false)}}"></use>
+                    </svg>
+                </a>
+            </div>
+
+            <div class="grid-content contentContainer">
+                <div ng-repeat="tag in tagList.newList" class="tagContainer grid-block" ng-class="{'isEdit':tag.toEdit, 'applyBgColor': $even }">
+                    <div class="tagItemContainer grid-block">
+                        <div ng-hide="tag.toEdit" class="tagLbl">{{tag.name}}</div>
+                        <input type="text" ng-model="tag.name" ng-show="tag.toEdit" value="tag.name" class="tagInput" />
+                    </div>
+                    <div class="btnsContainer grid-block shrink">
+                        <div class="flexAcross" ng-hide="tag.toEdit">
+                            <div class="iconContainer editBtn clickable" ng-click="editTag($index)">
+                                <svg width="1.5em" height="1.5em" class="icon icon-edit">
+                                    <use xlink:href="{{::$root.iconPath('icon-edit', false)}}"></use>
+                                </svg>
+                            </div>
+                            <div class="iconContainer deleteBtn clickable" ng-click="deleteTag($index)">
+                                <svg width="1.5em" height="1.5em" class="icon icon-trash">
+                                    <use xlink:href="{{::$root.iconPath('icon-trash', false)}}"></use>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="flexAcross" ng-show="tag.toEdit">
+                            <div class="iconContainer saveBtn clickable" ng-click="saveEditTag($index)">
+                                <svg width="1.5em" height="1.5em" class="icon icon-tick">
+                                    <use xlink:href="{{::$root.iconPath('icon-tick', false)}}"></use>
+                                </svg>
+                            </div>
+                            <div class="iconContainer cancelBtn clickable" ng-click="cancelEditTag($index)">
+                                <svg width="1.5em" height="1.5em" class="icon icon-cross">
+                                    <use xlink:href="{{::$root.iconPath('icon-cross', false)}}"></use>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="newTagFormWrapper">
+                <form name="misc.newTagForm" class="flexAcross newTagForm" novalidate>
+                    <strong class="lbl">{{'TAGS.ENTER_NAME_LABEL' | translate}}</strong>
+                    <input name="newTagInput" type="text" ng-model="newTag.tag" required class="newTagInput" />
+
+                    <button class="btn btnPrimary" ng-click="addNewTag()" ng-disabled="((misc.newTagForm.newTagInput.$pristine || misc.newTagForm.newTagInput.$invalid))" ng-class="{'disabled': ((misc.newTagForm.newTagInput.$pristine || misc.newTagForm.newTagInput.$invalid))}">
+                        <svg class="icon icon-add">
+                            <use xlink:href="{{::$root.iconPath('icon-add', false)}}"></use>
+                        </svg>
+                    {{'TAGS.ADD_NEW_TAG_LABEL' | translate}}
+                    </button>
+                </form>
+            </div>
+            <div class="groupCreateMessage">
+                <span class="success">{{successMsg}}</span>
+            </div>
+        </div>
+    </div>
+</div>

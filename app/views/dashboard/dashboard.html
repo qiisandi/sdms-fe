@@ -1,0 +1,184 @@
+<article class="mainContainerWithPadding">
+    <h1 class="pageHeader">{{'DASHBOARD.DASHBOARD' | translate}}</h1>
+
+    <div class="dashboardCharts">
+        <div class="flexAcross flexStretch dashboardChartsRow">
+            <section class="dashboardChartContainer dashboardJobStatus">
+                <h3 class="sectionHeader">{{'DASHBOARD.TODAYS_ENFORCEMENT_JOBS' | translate}}</h3>
+                <div class="flexAcross flexStretch">
+                    <div class="dashboardJobChart">
+                        <h6>{{'DASHBOARD.ASSIGNMENT' | translate}}</h6>
+                        <div ng-show="vm.overviewDonutChartTotalCount>0" id="overviewDonutChart"></div>
+                        <div ng-hide="vm.overviewDonutChartTotalCount>0" class="flexDown pieChartNoData">
+                            <svg class="icon orange icon-clock">
+                                <use xlink:href="{{::iconPath('icon-alert', false)}}"></use>
+                            </svg>
+                            <span>{{'DASHBOARD.NO_DATA_PRESENT' | translate}}</span>
+                        </div>
+                    </div>
+
+                    <div class="dashboardJobChart">
+                        <h6>{{'DASHBOARD.OPERATION' | translate}}</h6>
+                        <div ng-show="vm.inprogressDonutChartTotalCount>0" id="inprogressDonutChart"></div>
+                        <div ng-hide="vm.inprogressDonutChartTotalCount>0" class="flexDown pieChartNoData">
+                            <svg class="icon orange icon-clock">
+                                <use xlink:href="{{::iconPath('icon-alert', false)}}"></use>
+                            </svg>
+                            <span>{{'DASHBOARD.NO_DATA_PRESENT' | translate}}</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="dashboardChartContainer">
+                <h3 class="sectionHeader">{{'DASHBOARD.TODAYS_SCHEDULE' | translate}}</h3>
+                <div id="scheduleBarChart"></div>
+            </section>
+        </div>
+
+        <div class="flexAcross flexStretch dashboardChartsRow">
+            <section class="dashboardChartContainer">
+                <h3 class="sectionHeader">{{'DASHBOARD.FLEET_STATUS' | translate}}</h3>
+
+                <div class="flexAcross fleetStaus">
+                    <div class="fleetStausInfo">
+                        <h6>{{'DASHBOARD.DRIVE_SUMMARY' | translate}}</h6>
+
+                        <div class="flexAcross fleetStausItem" title="{{'DASHBOARD.DISTANCE' | translate}} - {{vm.alert.distance | number : 3}} KM">
+                            <span class="fleetStausIconContainer">
+                                <svg class="icon icon-distance">
+                                    <use xlink:href="{{::iconPath('icon-distance', false)}}"></use>
+                                </svg>
+                            </span>
+                            <strong class="fleetStausItemValue">{{vm.alert.distance | number : 0}} KM</strong>
+                        </div>
+
+                        <div class="flexAcross fleetStausItem" title="{{'DASHBOARD.TIME_TAKEN' | translate}} - {{vm.alert.duration<1 ? ((vm.alert.duration * 60| number : 0))+' MIN':((vm.alert.duration| number : 0)+' HR')}}">
+                            <span class="fleetStausIconContainer">
+                                <svg class="icon icon-clock">
+                                    <use xlink:href="{{::iconPath('icon-clock', false)}}"></use>
+                                </svg>
+                            </span>
+                            <strong class="fleetStausItemValue">{{vm.alert.duration<1 ? ((vm.alert.duration * 60| number : 0))+' MIN':((vm.alert.duration| number : 0)+' HR')}}</strong>
+                        </div>
+                    </div>
+
+                    <div class="fleetAlertsStaus">
+                        <h6>{{'DASHBOARD.FLEET_ALERTS' | translate}}</h6>
+
+                        <div class="flexAcross fleetAlertsStausSet">
+                            <div class="flexAcross fleetAlertsStausItem">
+                                <span class="fleetStausIconContainer">
+                                    <svg class="icon icon-idle-alert">
+                                        <use xlink:href="{{::iconPath('icon-idle-alert', false)}}"></use>
+                                    </svg>
+                                </span>
+                                <span class="textEllipsis fleetAlertsType" title="{{'DASHBOARD.IDLING' | translate}}">{{'DASHBOARD.IDLING' | translate}}</span>
+                                <strong class="textEllipsis fleetStausItemValue" title="{{vm.alert.idle}}">{{vm.alert.idle}}</strong>
+                            </div>
+
+                            <div class="flexAcross fleetAlertsStausItem">
+                                <span class="fleetStausIconContainer">
+                                    <svg class="icon icon-overspeeding-alert">
+                                        <use xlink:href="{{::iconPath('icon-overspeeding-alert', false)}}"></use>
+                                    </svg>
+                                </span>
+                                <span class="textEllipsis fleetAlertsType" title="{{'DASHBOARD.OVERSPEEDING' | translate}}">{{'DASHBOARD.OVERSPEEDING' | translate}}</span>
+                                <strong class="textEllipsis fleetStausItemValue" title="{{vm.alert.overSpeed}}">{{vm.alert.overSpeed}}</strong>
+                            </div>
+
+                            <div class="flexAcross fleetAlertsStausItem">
+                                <span class="fleetStausIconContainer">
+                                    <svg class="icon icon-faulty-equipment-alert">
+                                        <use xlink:href="{{::iconPath('icon-faulty-equipment-alert', false)}}"></use>
+                                    </svg>
+                                </span>
+                                <span class="textEllipsis fleetAlertsType" title="{{'DASHBOARD.FAULTY_EQUIPMENT' | translate}}">{{'DASHBOARD.FAULTY_EQUIPMENT' | translate}}</span>
+                                <strong class="textEllipsis fleetStausItemValue" title="{{vm.alert.faulty}}">{{vm.alert.faulty}}</strong>
+                            </div>
+
+                            <div class="flexAcross fleetAlertsStausItem">
+                                <span class="fleetStausIconContainer">
+                                    <svg class="icon icon-emergency-alert">
+                                        <use xlink:href="{{::iconPath('icon-emergency-alert', false)}}"></use>
+                                    </svg>
+                                </span>
+                                <span class="textEllipsis fleetAlertsType" title="{{'DASHBOARD.EMERGENCY' | translate}}">{{'DASHBOARD.EMERGENCY' | translate}}</span>
+                                <strong class="textEllipsis fleetStausItemValue" title="{{vm.alert.emergency}}">{{vm.alert.emergency}}</strong>
+                            </div>
+
+                            <div class="flexAcross fleetAlertsStausItem">
+                                <span class="fleetStausIconContainer">
+                                    <svg class="icon icon-engine-on-off-alert">
+                                        <use xlink:href="{{::iconPath('icon-engine-on-off-alert', false)}}"></use>
+                                    </svg>
+                                </span>
+                                <span class="textEllipsis fleetAlertsType" title="{{'DASHBOARD.ENGINE_ON_OFF' | translate}}">{{'DASHBOARD.ENGINE_ON_OFF' | translate}}</span>
+                                <strong class="textEllipsis fleetStausItemValue" title="{{vm.alert.engineOnOff}}">{{vm.alert.engineOnOff}}</strong>
+                            </div>
+
+                            <div class="flexAcross fleetAlertsStausItem">
+                                <span class="fleetStausIconContainer">
+                                    <svg class="icon icon-maintenance-alert">
+                                        <use xlink:href="{{::iconPath('icon-maintenance-alert', false)}}"></use>
+                                    </svg>
+                                </span>
+                                <span class="textEllipsis fleetAlertsType" title="{{'DASHBOARD.MAINTENANCE' | translate}}">{{'DASHBOARD.MAINTENANCE' | translate}}</span>
+                                <strong class="textEllipsis fleetStausItemValue" title="{{vm.alert.maintenance}}">{{vm.alert.maintenance}}</strong>
+                            </div>
+
+                            <div class="flexAcross fleetAlertsStausItem">
+                                <span class="fleetStausIconContainer">
+                                    <svg class="icon icon-out-of-range-alert">
+                                        <use xlink:href="{{::iconPath('icon-out-of-range-alert', false)}}"></use>
+                                    </svg>
+                                </span>
+                                <span class="textEllipsis fleetAlertsType" title="{{'DASHBOARD.OUT_OF_RANGE' | translate}}">{{'DASHBOARD.OUT_OF_RANGE' | translate}}</span>
+                                <strong class="textEllipsis fleetStausItemValue" title="{{vm.alert.outOfRange}}">{{vm.alert.outOfRange}}</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="fleetBarChart"></div>
+
+                <div class="fleetBarChartControll">
+                    <span class="fleetBarChartControllLeft" ng-click="vm.fleetBarDetails.previous()" ng-show="vm.fleetBarDetails.showPrevious">
+                        <svg class="icon icon-double-arrow">
+                            <use xlink:href="{{::iconPath('icon-double-arrow', false)}}"></use>
+                        </svg>
+                    </span>
+                    <span class="fleetBarChartControlRight" ng-click="vm.fleetBarDetails.next()" ng-show="vm.fleetBarDetails.showNext">
+                        <svg class="icon icon-double-arrow">
+                            <use xlink:href="{{::iconPath('icon-double-arrow', false)}}"></use>
+                        </svg>
+                    </span>
+                </div>
+            </section>
+
+            <section class="dashboardChartContainer">
+                <h3 class="sectionHeader">{{'DASHBOARD.TODAYS_URGENT_JOBS' | translate}}</h3>
+                <div class="flexStretch averageResponseTime">
+                    <div class="flexDown urgentJobsCount">
+                        <h6 class="urgentJobsCountLabel">{{'DASHBOARD.URGENT_JOBS' | translate}}</h6>
+                        <div class="urgentJobsCountNumber">{{vm.urgentJobCount}}</div>
+                    </div>
+
+                    <div class="flexAcross flexStretch averageResponseTimeChartAndMap">
+                        <div class="responseTimeChart">
+                            <h6>{{'DASHBOARD.RESPONSE_TIME' | translate}}</h6>
+                            <div id="responseGuageChart"></div>
+                        </div>
+
+                        <div class="dashboardHeatMap">
+                            <h6>{{'DASHBOARD.URGENT_JOB_LOCATIONS' | translate}}</h6>
+                            <div id="map"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="responseBarsChart"></div>
+            </section>
+        </div>
+    </div>
+</article>

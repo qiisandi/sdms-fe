@@ -1,0 +1,101 @@
+<article class="auditLogs">
+    <section class="flexAcross auditLogSearchContainer" tab-index>
+        <div class="txtContainer required">
+            <div class="inputLbl">{{::'AUDIT_LOG.FROM_DATE_LABEL' | translate}}</div>
+            <datepicker date-format="yyyy-MM-dd" date-max-limit="{{vm.filterObj.fromDate.maxLimit}}" ng-class="{'requiredField': !vm.filterObj.fromDate.isPresent || vm.filterObj.fromDate.isDateInvalid || vm.filterObj.fromDate.isFutureDate}">
+                <input type="text" ng-model="vm.filterObj.fromDate.val" placeholder="YYYY-MM-DD" ng-disabled="vm.filterObj.fromDate.isDisabled" format-date/>
+            </datepicker>
+            <svg class="icon icon-alert requiredAlert">
+    	        <use xlink:href="{{::iconPath('icon-alert', false)}}"/>
+    	    </svg>
+            <p class="formErrorMessage" ng-if="!vm.filterObj.fromDate.isPresent">{{'NOTIFICATIONS.INFORMATION_REQUIRED' | translate}}</p>
+            <p class="formErrorMessage" ng-if="vm.filterObj.fromDate.isPresent && vm.filterObj.fromDate.isDateInvalid">{{'NOTIFICATIONS.INVALID_DATE_FORMAT' | translate}}</p>
+            <p class="formErrorMessage" ng-if="vm.filterObj.fromDate.isPresent && !vm.filterObj.fromDate.isDateInvalid && vm.filterObj.fromDate.isFutureDate">{{'NOTIFICATIONS.FUTURE_DATE_SELECTION' | translate}}</p>
+        </div>
+
+        <div class="txtContainer required">
+            <div class="inputLbl">{{::'AUDIT_LOG.TO_DATE_LABEL' | translate}}</div>
+            <datepicker date-format="yyyy-MM-dd" date-max-limit="{{vm.filterObj.toDate.maxLimit}}" ng-class="{'requiredField':!vm.filterObj.toDate.isPresent || vm.filterObj.toDate.isDateInvalid || vm.filterObj.toDate.isFutureDate || vm.filterObj.toDate.isToDateBeforeFromDate}">
+                <input type="text" ng-model="vm.filterObj.toDate.val" placeholder="YYYY-MM-DD" ng-disabled="vm.filterObj.toDate.isDisabled" format-date/>
+            </datepicker>
+            <svg class="icon icon-alert requiredAlert">
+    	        <use xlink:href="{{::iconPath('icon-alert', false)}}"/>
+    	    </svg>
+            <p class="formErrorMessage" ng-if="!vm.filterObj.toDate.isPresent">{{'NOTIFICATIONS.INFORMATION_REQUIRED' | translate}}</p>
+            <p class="formErrorMessage" ng-if="vm.filterObj.toDate.isPresent && vm.filterObj.toDate.isDateInvalid">{{'NOTIFICATIONS.INVALID_DATE_FORMAT' | translate}}</p>
+            <p class="formErrorMessage" ng-if="vm.filterObj.toDate.isPresent && !vm.filterObj.toDate.isDateInvalid && vm.filterObj.toDate.isFutureDate">{{'NOTIFICATIONS.FUTURE_DATE_SELECTION' | translate}}</p>
+            <p class="formErrorMessage" ng-if="vm.filterObj.toDate.isPresent && !vm.filterObj.toDate.isDateInvalid && !vm.filterObj.toDate.isFutureDate && vm.filterObj.toDate.isToDateBeforeFromDate">{{'NOTIFICATIONS.TO_DATE_CANT_BE_EARLIER_THAN_FROM_DATE' | translate}}</p>
+        </div>
+
+        <div class="txtContainer">
+            <div class="inputLbl">{{::'AUDIT_LOG.LOG_ID_LABEL' | translate}}</div>
+            <input type="number" value="" ng-model="vm.filterObj.recordId.val" min="0" ng-disabled="vm.filterObj.recordId.isDisabled">
+        </div>
+           
+        <div class="txtContainer">
+            <div class="inputLbl">{{::'AUDIT_LOG.JOB_ID_LABEL' | translate}}</div>
+            <input type="number" value="" ng-model="vm.filterObj.jobId.val" min="0" ng-disabled="vm.filterObj.jobId.isDisabled">
+        </div>
+
+        <div class="txtContainer">
+            <div class="inputLbl">{{::'AUDIT_LOG.UPDATED_BY_LABEL' | translate}}</div>
+            <select ng-class="{'requiredField':isEmptyValidation(vm.filterObj.updatedBy.val)}" ng-disabled="vm.filterObj.updatedBy.isDisabled" ng-options="obj.id as obj.name for obj in vm.filterObj.updatedBy.list | orderBy:'name'" ng-model="vm.filterObj.updatedBy.val" class="capitalize">
+                <option value=""></option>
+            </select>
+        </div>
+
+        <div class="txtContainer">
+            <div class="inputLbl">{{::'AUDIT_LOG.EVENT_TYPE_LABEL' | translate}}</div>
+            <select ng-class="{'requiredField':isEmptyValidation(vm.filterObj.eventType.val)}" ng-disabled="vm.filterObj.eventType.isDisabled" ng-options="obj.value as obj.text for obj in vm.filterObj.eventType.list" ng-model="vm.filterObj.eventType.val" class="capitalize">
+                <option value=""></option>
+            </select>
+        </div>
+
+        <div class="buttonContainer">
+            <button class="btn btnPrimary clickable loadAuditLogHistoryBtn" ng-click="vm.searchAuditLog()" ng-class="{'btnDisabled': vm.filterObj.loadAuditBtn.isDisabled}" ng-disabled="vm.filterObj.loadAuditBtn.isDisabled" tabindex="7">{{'AUDIT_LOG.LOAD_AUDIT_HISTORY_LABEL' | translate}}</button>
+        </div>
+    </section>
+    
+    <section class="noLogsAvailableMessage" ng-if="vm.loadAuditBtnClicked && vm.isOngoingRequestCompleted && vm.auditLogList.length == 0">
+        <svg class="icon icon-alert">
+            <use xlink:href="{{::iconPath('icon-alert', false)}}"></use>
+        </svg>
+         {{::'AUDIT_LOG.NO_LOG_AVAILABLE_MSG' | translate}}
+    </section>
+    
+    <section class="tableView  auditLogTblContainer" ng-if="vm.loadAuditBtnClicked && vm.auditLogList.length > 0">
+        <div class="tblRow flexStretch tableHeader">
+            <div ng-repeat="header in vm.misc.headerList" ng-class="{'searchOpen':header.isSearchOpen}" class="headerContainer headerLbl {{header.class}}">
+                <div class="nonSearchColContainer" ng-hide="header.isSearchOpen">
+                    <svg class="icon icon-magnifying-glass clickable" ng-if="header.hasSearch" ng-click="vm.openSearchCol(header)">
+                        <use xlink:href="{{::iconPath('icon-magnifying-glass', false)}}"></use>
+                    </svg>
+                    <span class="lbl {{header.lblClass}}" title="{{header.lbl | translate}}">{{::header.lbl | translate}}</span>
+                    <svg class="icon icon-fill-arrow clickable" ng-if="header.hasAscendingDescending" ng-class="{'currentSortCol':vm.misc.sortCol.colName==header.attrName, 'sortDesc':vm.misc.sortCol.order}" ng-click="vm.sortRecordsByCol(header.attrName)">
+                        <use xlink:href="{{::iconPath('icon-fill-arrow', false)}}"></use>
+                    </svg>
+                </div>
+                <input ng-model="header.searchTerm" ng-model-options="{ debounce: 300 }" ng-if="header.hasSearch" ng-show="header.isSearchOpen" ng-blur="vm.closeSearchCol(header)" focus-on="header.isSearchOpen">
+            </div>
+        </div>
+
+        <div class="tableContents scrollbar-inner" ng-nicescroll>
+            <div ng-repeat="log in vm.auditLogList | filter:vm.misc.searchFilterQuery | orderBy:vm.misc.sortCol.colName:vm.misc.sortCol.order" class="tblRow flexStretch" ng-class="{'tableHighlight': $odd}">
+                <div class="auditLogTblCell recordIdColumn clickable" title="{{log.recordId}}" ng-click="vm.fetchLogDetails(log)">{{log.recordId}}</div>
+                <div class="auditLogTblCell tableNameColumn" title="{{log.tableName}}">{{log.tableName}}</div>
+                <div class="auditLogTblCell createdDateTimeColumn" title="{{log.createdDateTime | date: 'yyyy-MM-dd HH:mm'}}">{{log.createdDateTime | date: 'yyyy-MM-dd HH:mm'}}</div>
+                <div class="auditLogTblCell createdByColumn" title="{{log.createdBy}}">{{log.createdBy}}</div>
+                <div class="auditLogTblCell eventTypeColumn" title="{{log.eventType}}">{{log.eventType}}</div>                
+            </div>
+        </div>
+
+        <div class="flexAcross loadMoreContainer" ng-click="vm.loadMoreAuditLogs()">
+            <div class="flexAcross loadMoreSubContainer">
+                <svg class="icon icon-refresh-two-arrows loadingIcon" ng-class="{'isLoading': vm.misc.loadMoreAuditLogs.isLoadingMoreLogs}">
+                    <use xlink:href="{{::iconPath('icon-refresh-two-arrows', false)}}"></use>
+                </svg>
+                <div class="loadMoreLbl">{{vm.misc.loadMoreAuditLogs.loadMoreAuditLogsLbl | translate | uppercase}}</div>
+            </div>
+        </div>
+    </section>
+</article>

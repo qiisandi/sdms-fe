@@ -1,0 +1,431 @@
+<section class="newAssetFormContainer">
+    <div class="allFormContainer" ng-class="{'flexAcross':formObj.type != 'job', 'editFieldOperator': formObj.type == 'fieldOperator'}">
+        <div class="formContainer" ng-repeat="item in formObj.formList" ng-hide="item.length == 0" ng-init="outerIndex=$index" ng-class="{'fullWidth flexAcross' : formObj.type == 'job', 'reduceWidth':formObj.type != 'job' }" >
+            <div ng-repeat="obj in item" ng-init="innerIndex=$index" class="formItemContainer {{obj.class}}" ng-class="{'jobFormItemContainer':formObj.type == 'job'}">
+                
+                <!-- picture -->
+                <div class="flexAcross upload-picture pictureObjContainer" ng-if="obj.type=== 'picture'">
+                   <div class="flexAcross" ng-class="misc.errorUpload == true ? 'errorUploadForm' : '' "> 
+                      <div class="pictureContainer" ng-class="vm.misc.mevDetail.status==1 ? 'active' : 'inactive'">
+                          <img ngf-thumbnail="obj.val || defaultImageUrl" ng-class="{'potrait':isPotrait,'landscape':!isPotrait,'watch':imageOrientation(obj.val)}">
+                      </div>
+
+                      <div class="flexDown pictureObjRightContainer" ng-class="{'disabled': !obj.isMutable}">
+                          <div class="innerContainer">
+                              <div class="flexAcross btn btnPrimary imageUploadBtn" ng-class="{'btnDisabled': !obj.isMutable}" ngf-select-disabled="!obj.isMutable" ngf-select="checkFileType($event.target.files)" ngf-model-options="{updateOn: 'change', allowInvalid: true}" ngf-model-invalid="invalidFiles" ng-model="obj.val" name="file" ngf-pattern="'image/jpg,image/jpeg'" ngf-accept="'image/jpg,image/jpeg'" ngf-max-size="10MB" ngf-resize="{width: 150px, height: 150px}" focus-on="1" tabindex-action  >
+
+                                  <svg class="icon icon-upload-arrow">
+                                      <use xlink:href="{{::$root.iconPath('icon-upload-arrow', false)}}"></use>
+                                  </svg>
+                                  <div class="btnLbl">
+                                      {{'NON_JOB_FORM.PICTURE.UPLOAD_LABEL' | translate}}
+                                  </div>
+                              </div>
+
+                              <div class="lbl">{{'NON_JOB_FORM.PICTURE.IDEAL_SIZE_LABEL' | translate}}
+                              </div>
+                              <div class="lbl">{{'NON_JOB_FORM.PICTURE.TYPE_LABEL' | translate}}
+                              </div>
+                          </div>
+                      </div>
+                    </div>
+
+                    <div ng-if="misc.errorUpload" class="errorMessage UploadErrorMessage" > {{'NOTIFICATIONS.INVALID_FILETYPE' | translate}} </div>
+                </div>
+                
+                <!-- text / email -->
+                <div class="txtContainer" ng-if="(obj.type=== 'text'||obj.type=== 'email')" ng-class="{'required':obj.isRequired}">
+                    <div class="inputLbl">{{obj.label | translate}}</div>
+                    <input type="{{obj.type}}" value="" placeholder="{{obj.placeholder | translate}}" ng-model="obj.val" ng-disabled="obj.isMutable==false" ng-class="{'requiredField':isEmptyValidation(obj.val)}">
+                    <svg class="icon icon-alert requiredAlert">
+                        <use xlink:href="{{::$root.iconPath('icon-alert', false)}}"/>
+                    </svg>
+                    <p class="formErrorMessage">{{'NOTIFICATIONS.INFORMATION_REQUIRED' | translate}}</p>
+                </div>
+                
+                <!-- number -->
+                <div class="txtContainer" ng-if="obj.type=== 'number'" ng-class="{'required':obj.isRequired}">
+                    <div class="inputLbl">{{obj.label | translate}}</div>
+                    <input type="{{obj.type}}" value="" ng-model="obj.val" min="0" max="{{obj.maxValue}}" ng-disabled="obj.isMutable==false" ng-class="{'requiredField':isEmptyValidation(obj.name)}">
+                    <svg class="icon icon-alert requiredAlert">
+                        <use xlink:href="{{::$root.iconPath('icon-alert', false)}}"/>
+                    </svg>
+                    <p class="formErrorMessage">{{'NOTIFICATIONS.INFORMATION_REQUIRED' | translate}}</p>
+                </div>
+                
+                <!-- mobile number -->
+                <div class="txtContainer" ng-if="obj.type=== 'phoneNumber'" ng-class="{'required':obj.isRequired}">
+                    <div class="inputLbl">{{obj.label | translate}}</div>
+                    <div class="flexAcross mobileNumberInputContainer" ng-class="{'requiredField':(isEmptyValidation(misc.phoneNumber[obj.name].number)||isEmptyValidation(misc.phoneNumber[obj.name].countryCode)||isValidMobile(misc.phoneNumber[obj.name].number))}">
+                        <input type="text" value="" placeholder="00" class="countryCode" restrict-input="^[0-9]*$" ng-model="misc.phoneNumber[obj.name].countryCode" ng-disabled="obj.isMutable==false">
+                        <input type="text" value="" placeholder="Phone number" class=" no-spinner" restrict-input="^[0-9]*$" ng-model="misc.phoneNumber[obj.name].number" ng-disabled="obj.isMutable==false">
+                    </div>
+                    <svg class="icon icon-alert requiredAlert" ng-show="!isEmptyValidation(misc.phoneNumber[obj.name].number)">
+                        <use xlink:href="{{::$root.iconPath('icon-alert', false)}}"/>
+                    </svg>
+                    <p class="formErrorMessage" ng-if="!((!isEmptyValidation(misc.phoneNumber[obj.name].number))&&isValidMobile(misc.phoneNumber[obj.name].number))">{{'NOTIFICATIONS.INFORMATION_REQUIRED' | translate}}</p>
+                    <p class="formErrorMessage" ng-if="((!isEmptyValidation(misc.phoneNumber[obj.name].number))&&isValidMobile(misc.phoneNumber[obj.name].number))">{{'NOTIFICATIONS.INSUFFICIENT_DIGITS' | translate}}</p>
+                </div>
+                
+                <!-- address -->
+                <div class="dropdownDirectiveContainer locationSearchWrapper" ng-if="obj.type=== 'address'" ng-class="{'required':obj.isRequired}">
+                    <div class="inputLbl">{{obj.label | translate}}</div>
+                    <div class="flexAcross inputContainer" ng-class="{'requiredField':(isEmptyValidation(misc.locationObj.locationSearch))}">
+                        <input type="text" name="filterTxt" autocomplete="off" placeholder="{{misc.locationObj.placeholder}}" ng-model="misc.locationObj.locationSearch" ng-click="openDropdown()" ng-disabled="obj.isMutable==false" tabindex="1">
+                    </div>
+                    <svg class="icon icon-alert requiredAlert">
+                        <use xlink:href="{{::$root.iconPath('icon-alert', false)}}"/>
+                    </svg>
+                    <p class="formErrorMessage">{{'NOTIFICATIONS.INFORMATION_REQUIRED' | translate}}</p>
+
+                    <div class="dropdownArea" ng-hide="isDropdownAreaHidden">
+                        <div class="listContainer">
+                            <div ng-repeat="location in misc.locationObj.locationList | orderBy:'name' |filter:search" class="itemContainer flexAcross" ng-click="selectLocation(location, $index)">
+                                <div class="flexExpand" title="{{location.name}}">
+                                    {{location.name}}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="txtContainer createNewLabel" ng-if="obj.type=== 'address' && obj.isCreateNewAllowed" ng-click="addNewLocation()">
+                    <a class="createNewLink linkText">{{'ASSETS.MISC.NEW_LOCATION'| translate | uppercase}}</a>
+                </div>
+                                
+                <!-- date -->
+                <div class="txtContainer clearfix" ng-if="obj.type=== 'date'" ng-class="{'required':obj.isRequired}">
+                    <div class="inputLbl">{{obj.label | translate}}</div>
+                    <datepicker date-format="yyyy-MM-dd" date-min-limit="{{obj.minLimit}}" date-max-limit="{{obj.maxLimit}}" ng-class="{'requiredField':isEmptyValidation(obj.val)||isDateInvalid||isPastDate}">
+                        <input type="text" ng-model="obj.val" placeholder="YYYY-MM-DD" ng-disabled="obj.isMutable==false" format-date/>
+                    </datepicker>
+                    <svg class="icon icon-alert requiredAlert">
+                        <use xlink:href="{{::$root.iconPath('icon-alert', false)}}"/>
+                    </svg>
+                    <p class="formErrorMessage" ng-if="isEmptyValidation(obj.val)">{{'NOTIFICATIONS.INFORMATION_REQUIRED' | translate}}</p>
+                    <!--**Job Module Related Error Message**-->
+                    <p class="formErrorMessage" ng-if="!isEmptyValidation(obj.val) && isDateInvalid">{{'NOTIFICATIONS.INVALID_DATE_FORMAT' | translate}}</p>
+                    <p class="formErrorMessage" ng-if="!isEmptyValidation(obj.val) && !isDateInvalid && isPastDate">{{'NOTIFICATIONS.PAST_DATE_SELECTION_NOT_ALLOWED' | translate}}</p>
+                </div>
+                
+                <!-- date & dropdown -->
+                <div class="txtContainer dateNDropdown" ng-if="obj.type=== 'dateNDropdown'" ng-class="{'required':obj.isRequired}">
+                    <div class="inputLbl">{{obj.label | translate}}</div>
+                    <div class="flexAcross" ng-class="{'requiredField':(isEmptyValidation(obj.selected)||isEmptyValidation(obj.val))}">
+                        <datepicker date-format="dd MMM yyyy">
+                            <input type="text" ng-model="obj.val" ng-disabled="obj.isMutable==false" />
+                        </datepicker>
+                        <select ng-model="obj.selected" ng-disabled="obj.isMutable==false">
+                            <option class="optionLbl" ng-repeat="item in obj.list" value="{{item}}">{{item |
+                                translate}}
+                            </option>
+                        </select>
+                    </div>
+                    <svg class="icon icon-alert requiredAlert">
+                        <use xlink:href="{{::$root.iconPath('icon-alert', false)}}"/>
+                    </svg>
+                    <p class="formErrorMessage">{{'NOTIFICATIONS.INFORMATION_REQUIRED' | translate}}</p>
+                </div>
+                
+                <!-- dropdown -->
+                <div class="txtContainer" ng-if="obj.type=== 'dropdown'" ng-class="{'required':obj.isRequired}">
+                    <div class="inputLbl">{{obj.label | translate}}</div>
+                    <select ng-if="obj.name!='zone'" ng-class="{'requiredField':isEmptyValidation(obj.selected)}" ng-disabled="obj.isMutable==false" ng-options="item.name for item in obj.list | orderBy:'name' track by item.id" ng-model="obj.selected">
+                        <option value="{}"></option>
+                    </select>
+                    <ts-dropdown ng-if="obj.name =='zone'" ng-class="{'requiredField':isEmptyValidation(obj.selected)}" obj-type="{{obj.name}}" selected-obj="obj.selected" ng-disabled="obj.isMutable==false" list="obj.list" pre-selected-obj="obj.selected" edit-feature="true"></ts-dropdown>
+                    <svg class="icon icon-alert requiredAlert">
+                        <use xlink:href="{{::$root.iconPath('icon-alert', false)}}"/>
+                    </svg>
+                    <p class="formErrorMessage">{{'NOTIFICATIONS.INFORMATION_REQUIRED' | translate}}</p>
+                    <!--Modal for new zone creation-->
+                    <div class="txtContainer createNewLabel" ng-if="obj.modalObj.newZoneModal">
+                        <a zf-open="dialogModalCreateZone" zf-closable='false' class="linkText" ng-click="clearZoneInfo()">
+                            <span class="inputLbl">{{obj.modalObj.newZoneModalLabel | translate}}</span>
+                        </a>
+                        <div zf-modal="" id="dialogModalCreateZone" class="large dialog">
+                            <div class="dialogContainer flexDown">
+                                <section class="flexAcross">
+                                    <h2 class="modalHeader" ng-if="!editZoneMode">{{::'ASSETS.ZONES.NEW_ZONE_LABEL' |translate}}</h2>
+                                    <h2 class="modalHeader" ng-if="editZoneMode">{{::'ASSETS.ZONES.UPDATE_ZONE' |translate}}</h2>
+                                    <div class="iconContainerCrossIcon" zf-close="" title="{{::'MISC.CLOSE' |translate}}">
+                                        <svg class="icon icon-cross"> 
+                                            <use xlink:href="{{::$root.iconPath('icon-cross', false)}}"></use>
+                                        </svg>
+                                    </div>
+                                </section>
+                            </div>
+                            <form name="createZoneModule" class="createZone" novalidate>
+                                <div class="formItemContainer">
+                                    <div class="required txtContainer ">
+                                        <div class="inputLbl">{{:: 'ASSETS.ZONES.NAME_LABEL' | translate}}</div>
+                                        <input type="text" ng-model="misc.zoneModalObj.name" name="zone_name" ng-class="{'requiredField': isEmptyZoneInfo(misc.zoneModalObj.name)}" required tabindex="1"/>
+                                        <svg class="icon icon-alert requiredAlert">
+                                            <use xlink:href="{{::$root.iconPath('icon-alert', false)}}"/>
+                                        </svg>
+                                        <p class="formErrorMessage" ng-if="isEmptyZoneInfo(misc.zoneModalObj.name)">{{'ASSETS.ZONES.ENTER_ZONE_NAME'| translate}}</p>
+                                    </div>
+
+                                    <div class="required txtContainer ">
+                                        <div class="inputLbl">{{:: 'ASSETS.ZONES.DESCRIPTION_LABEL' | translate}}</div>
+                                        <input type="text" ng-model="misc.zoneModalObj.description" name="zone_desc" ng-class="{'requiredField': isEmptyZoneInfo(misc.zoneModalObj.description)}" tabindex="2" required/>
+                                        <svg class="icon icon-alert requiredAlert">
+                                            <use xlink:href="{{::$root.iconPath('icon-alert', false)}}"/>
+                                        </svg>
+                                        <p class="formErrorMessage" ng-if="isEmptyZoneInfo(misc.zoneModalObj.description)">{{'ASSETS.ZONES.ENTER_ZONE_DESC'| translate}}</p>
+                                    </div>
+                                    <div class="required txtContainer ">
+                                        <div class="inputLbl">{{:: 'ASSETS.ZONES.DRAW_ZONE_LABEL' | translate}}</div>
+                                    </div>
+                                    <p class="errorMessage" ng-if="drawZone">
+                                        <span>{{:: 'ASSETS.ZONES.DRAW_ZONE_SHAPE_ON_THE_MAP' | translate}}</span>
+                                    </p>
+                                </div>
+                                <div class="liveView">
+                                    <div id="liveViewMap" class="map" ts-map-polygon zoom-in="true" draw-feature-enabled="true" geometry-obj="misc.zoneModalObj.geometry">
+                                    </div>
+                                    <div class="mapActionContainer flexDown" ng-if="!editZoneMode">
+                                        <div class="actionBtns">
+                                            <button ng-click="resetDraw()" class="btn btnPrimary">
+                                                <svg class="icon icon-revert">
+                                                    <use xlink:href="{{::$root.iconPath('icon-revert', false)}}"/>
+                                                </svg>
+                                                 {{:: 'COMMON.ACTIONS.RESET' | translate}}
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+                            <div class="flexAcross modalBtnGroup right">
+                                <div zf-close="" class="btn btnSecondary">
+                                    <svg class="icon icon-circle-with-cross">
+                                        <use xlink:href="{{::$root.iconPath('icon-circle-with-cross', false)}}"></use>
+                                    </svg>
+
+                                    <span>{{:: 'COMMON.ACTIONS.CANCEL' | translate}}</span>
+                                </div>
+
+                                <button class="btn btnPrimary" ng-click="saveZoneData()" tabindex="3">
+                                    <svg class="icon icon-circle-with-tick">
+                                        <use xlink:href="{{::$root.iconPath('icon-circle-with-tick', false)}}"></use>
+                                    </svg>
+
+                                    <span>{{:: 'COMMON.ACTIONS.CONFIRM_AND_SAVE' | translate}}</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="flexAcross" ng-if="obj.name === 'zoneMap'">
+                    <div class="liveView">
+                        <div id="zoneViewMap" class="map" ts-map-multiple-shapes zoom-in="false" geometry-obj-poly="misc.zoneObj.geometry" geometry-obj-point="misc.addressObj">
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 2 radio button -->
+                <div class="txtContainer" ng-if="obj.type=== 'twoRadioBtn'">
+                    <div class="inputLbl">{{obj.label | translate}}</div>
+                    <div class="flexAcross radioBtnBoxContainer">
+                        <div class="radioBtnBox clickable" ng-repeat="item in obj.contents | limitTo:2" ng-class="{'selectedRadioBtnBox':item.isSelected}" ng-click="selectRadioBtn(obj.name, item.val)">{{item.label | translate}}
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Tags -->
+                <div class="txtContainer" ng-if="obj.type=== 'tag'">
+                    <div class="flexAcross newAssetFormTagPopupContainer">
+                        <div class="inputLbl flexExpand">{{obj.label | translate}}</div>
+                        <ts-tag-popup tag-obj="obj.tagList" select-tag-fn="tagSelectedFromPopup" update-tag-fn="tagInfoUpdated" index="{{$index}}" parent-index="{{outerIndex}}"></ts-tag-popup>
+                    </div>
+                    <div class="tagContainer flowAcross">
+                        <div ng-repeat="tag in obj.tagList.list" class="flexAcross tagItem">
+                            <div class="tagLbl" title="{{tag.name}}">{{tag.name}}</div>
+                            <svg ng-click="removeTagFromList(tag, innerIndex, outerIndex)" class="icon icon-cross closeLbl clickable">
+                                <use xlink:href="{{::$root.iconPath('icon-cross', false)}}"></use>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Table (FO Work Hour) -->
+                <div class="tableContainer" ng-if="obj.type === 'table' && obj.name === 'workingHours'">
+                    <div class="inputLbl flexExpand">{{obj.label | translate}}</div>
+                    <div class="workingHoursTableContainer" tab-index>
+                        <div class="flexAcross tableHeaderContainer">
+                            <div ng-repeat="header in obj.headers" class="flexDown tableHeader tableRowCell {{header.class}}" title="{{header.label | translate}}">
+                                <span>{{header.label | translate | uppercase}}</span>
+                                <span ng-if="!!header.second_level_label">{{header.second_level_label | translate | uppercase}}</span>
+                            </div>
+                        </div>
+
+                        <div class="tableContentsContainer flexDown">
+                            <div ng-repeat="row in obj.contents" class="flexAcross tableRowContainer">
+                                <strong class="tableRowCell dayColContainer">{{row.day | translate}}</strong>
+                                <div class="flexAcross tableRowCell timeFieldsContainer">
+                                    <input type="text" placeholder="HH" restrict-input="^[0-9]*$" ng-model="row.startTimeHour" ng-model-options="{ debounce: 500 }" auto-next maxlength="2" />
+                                    <span class="special">:</span>
+                                    <input type="text" placeholder="MM" restrict-input="^[0-9]*$" ng-model="row.startTimeMins" ng-model-options="{ debounce: 500 }" maxlength="2" />
+                                </div>
+
+                                <div class="flexAcross tableRowCell timeFieldsContainer">
+                                    <input type="text" placeholder="HH" restrict-input="^[0-9]*$" ng-model="row.endTimeHour" ng-model-options="{ debounce: 500 }" auto-next maxlength="2" />
+                                    <span class="special">:</span>
+                                    <input type="text" placeholder="MM" restrict-input="^[0-9]*$" ng-model="row.endTimeMins" ng-model-options="{ debounce: 500 }" maxlength="2" />
+                                </div>
+
+                                <div class="flexAcross tableRowCell timeFieldsContainer">
+                                    <input type="text" placeholder="HH" restrict-input="^[0-9]*$" ng-model="row.breakStartHour" ng-model-options="{ debounce: 500 }" auto-next maxlength="2" />
+                                    <span class="special">:</span>
+                                    <input type="text" placeholder="MM" restrict-input="^[0-9]*$" ng-model="row.breakStartMins" ng-model-options="{ debounce: 500 }" maxlength="2" />
+                                </div>
+
+                                <div class="flexAcross tableRowCell timeFieldsContainer">
+                                    <input type="text" placeholder="HH" restrict-input="^[0-9]*$" ng-model="row.breakEndHour" ng-model-options="{ debounce: 500 }" auto-next maxlength="2" />
+                                    <span class="special">:</span>
+                                    <input type="text" placeholder="MM" restrict-input="^[0-9]*$" ng-model="row.breakEndMins" ng-model-options="{ debounce: 500 }" maxlength="2" />
+                                </div>
+                                
+                                <div class="flexAcross tableRowCell timeFieldsContainer">
+                                    <input type="text" placeholder="HH" restrict-input="^[0-9]*$" ng-model="row.breakDurationHour" ng-model-options="{ debounce: 500 }" auto-next maxlength="2" />
+                                    <div class="special">:</div>
+                                    <input type="text" placeholder="MM" restrict-input="^[0-9]*$" ng-model="row.breakDurationMins" ng-model-options="{ debounce: 500 }" maxlength="2" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Time -->
+                <div ng-class="{'flexDown':obj.additionalSlot, 'required':obj.isRequired}" ng-if="obj.type=== 'time'">
+                    <div class="inputLbl">{{obj.label | translate}}</div>
+
+                    <div class="flexAcross">
+                        <div class="timePicker" ng-class="{'required':obj.isRequired}">
+                            <div class="timeFieldsContainer flexAcross" ng-if="obj.type=== 'time'" ng-class="{'requiredField':(isEmptyValidation(obj.timeHr) && isEmptyValidation(obj.timeMin) || (isInvalidTimeSlotRange && obj.name != 'duration') || isInvalidDuration || checkInvalidDuration()), 
+                                                                                                             'errorField':((isInvalidTimeSlotRange && obj.name != 'duration' && (obj.name == 'enforcementStartTime' || obj.name == 'enforcementEndTime'))||(isInvalidRangeForNewTimeSlot1 && obj.name != 'duration' && (obj.name == 'enforcementStartTime1' || obj.name == 'enforcementEndTime1'))||(isInvalidRangeForNewTimeSlot2 && obj.name != 'duration' && (obj.name == 'enforcementStartTime2' || obj.name == 'enforcementEndTime2'))|| (isOverlappedTimeWindows && obj.name != 'duration') || isRequiredCheck(obj.name) || isInvalidTime(obj.timeHr,obj.timeMin)) || 
+                                                                                                             ((isTimeslotInPastTime(obj.timeHr,obj.timeMin, obj.name) && obj.name != 'duration' && (obj.name == 'enforcementStartTime' || obj.name == 'enforcementEndTime'))|| (isTimeslotInPastTime(obj.timeHr,obj.timeMin, obj.name) && obj.name != 'duration' && (obj.name == 'enforcementStartTime1' || obj.name == 'enforcementEndTime1')) || (isTimeslotInPastTime(obj.timeHr,obj.timeMin, obj.name) && obj.name != 'duration' && (obj.name == 'enforcementStartTime2' || obj.name == 'enforcementEndTime2')))}">
+                                <input type="text" placeholder="HH" ng-model="obj.timeHr" ng-disabled="obj.isMutable==false" restrict-input="^[0-9]*$" maxlength="2" auto-next/>
+                                <div class="special">:</div>
+                                <input type="text" placeholder="MM" ng-model="obj.timeMin" ng-disabled="obj.isMutable==false" restrict-input="^[0-9]*$" maxlength="2"/>
+                            </div>
+                            <p class="formErrorMessage" ng-if="isEmptyValidation(obj.timeHr) && isEmptyValidation(obj.timeMin)">{{'NOTIFICATIONS.INFORMATION_REQUIRED' | translate}}</p>
+                            <!--**Job Module Related Error Message**-->
+                            <p class="errorMessage" ng-if="isInvalidTimeSlotRange && obj.name != 'duration' && (obj.name == 'enforcementStartTime' || obj.name == 'enforcementEndTime')">{{'NOTIFICATIONS.INVALID_TIME_RANGE' | translate}}</p>
+                            <p class="errorMessage" ng-if="isInvalidRangeForNewTimeSlot1 && (obj.name == 'enforcementStartTime1' || obj.name == 'enforcementEndTime1')">{{'NOTIFICATIONS.INVALID_TIME_RANGE' | translate}}</p>
+                            <p class="errorMessage" ng-if="isInvalidRangeForNewTimeSlot2 && (obj.name == 'enforcementStartTime2' || obj.name == 'enforcementEndTime2')">{{'NOTIFICATIONS.INVALID_TIME_RANGE' | translate}}</p>
+                            <p class="errorMessage" ng-if="isTimeslotInPastTime(obj.timeHr,obj.timeMin, obj.name) && obj.name != 'duration' && (obj.name == 'enforcementStartTime' || obj.name == 'enforcementEndTime')">{{'NOTIFICATIONS.TIME_CANNOT_BE_LESS_THAN_CURRENT_TIME' | translate}}</p>
+                            <p class="errorMessage" ng-if="isTimeslotInPastTime(obj.timeHr,obj.timeMin, obj.name) && (obj.name == 'enforcementStartTime1' || obj.name == 'enforcementEndTime1')">{{'NOTIFICATIONS.TIME_CANNOT_BE_LESS_THAN_CURRENT_TIME' | translate}}</p>
+                            <p class="errorMessage" ng-if="isTimeslotInPastTime(obj.timeHr,obj.timeMin, obj.name) && (obj.name == 'enforcementStartTime2' || obj.name == 'enforcementEndTime2')">{{'NOTIFICATIONS.TIME_CANNOT_BE_LESS_THAN_CURRENT_TIME' | translate}}</p>
+                            <p class="errorMessage" ng-if="isInvalidTime(obj.timeHr,obj.timeMin)">{{'NOTIFICATIONS.INVALID_TIME_FORMAT' | translate}}</p>
+                            <p class="errorMessage" ng-if="isRequiredCheck(obj.name) && !isInvalidTime(obj.timeHr,obj.timeMin)">{{'NOTIFICATIONS.INFORMATION_REQUIRED' | translate}}</p>
+                            <p class="formErrorMessage" ng-if="!isEmptyValidation(obj.timeHr) && !isEmptyValidation(obj.timeMin) && !isInvalidTimeSlotRange && !isInvalidTime(obj.timeHr,obj.timeMin) && isInvalidDuration && checkInvalidDuration() && obj.name == 'duration'">{{'NOTIFICATIONS.INVALID_TIME_DURATION' | translate}}</p>
+                        </div>
+
+                        <div ng-if="obj.additionalSlot && (obj.name == 'enforcementEndTime1' || obj.name == 'enforcementEndTime2')" class="removeIcon clickable" ng-click="removeTimeSlots(obj.name)" title="{{'MISC.REMOVE' | translate}}">
+                            <svg class="icon icon-trash redIcon">
+                                <use xlink:href="{{::$root.iconPath('icon-trash', false)}}"></use>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Notes -->
+                <div class="txtContainer" ng-if="obj.type=== 'notes'">
+                    <div class="flexAcross">
+                        <div class="inputLbl flexExpand">{{obj.label | translate}}</div>
+                        <a zf-open="dialogModal" class="" ng-click="clearNote()" title="{{::'ASSETS.MISC.ADD_NEW_NOTES_LABEL' |  translate}}">
+                            <svg class="icon icon-circle-with-plus dark">
+                                <use xlink:href="{{::$root.iconPath('icon-circle-with-plus', false)}}"></use>
+                            </svg>
+                        </a>
+                        <div zf-modal="" id="dialogModal" class="medium dialog">
+                            <form name="newNotesForm" novalidate>
+                                <div class="flexAcross alignMiddle withMaxChar">
+                                    <div class="addNewNotesLbl">{{::'ASSETS.MISC.ADD_NEW_NOTES_LABEL' | translate}}</div>
+                                    <div class="maxCharContainer">( Maximum character limit {{500 - misc.noteObj.notes.length}} )</div>
+                                </div>
+                                <textarea class="newNoteField" autofocus type="text" name="note" ng-model="misc.noteObj.notes" required maxlength="500"></textarea>
+                            </form>
+                            <div class="flexAcross btnContainer notesBtnContainer">
+                                <a zf-close="" class="cancelBtn btn btnSecondary">
+                                    <svg class="icon icon-circle-with-cross"> <use xlink:href="{{::$root.iconPath('icon-circle-with-cross', false)}}"></use> </svg>
+                                     {{::'ASSETS.MISC.CANCEL_LABEL' | translate}}
+                                </a>
+                                <div class="addNotesBtnContainer">
+                                    <a zf-close="" class="btn btnPrimary" ng-click="addNotes()" ng-disabled="newNotesForm.$invalid || newNotesForm.$pristine" ng-class="{'btnDisabled': ((newNotesForm.$invalid || newNotesForm.$pristine))}">
+                                        <svg class="icon icon-circle-with-plus"> <use xlink:href="{{::$root.iconPath('icon-circle-with-plus', false)}}"></use> </svg>
+                                         {{::'ASSETS.MISC.ADD_NEW_NOTES_LABEL' | translate}}
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flexDown noteListContainer">
+                        <div ng-repeat="item in misc.notesList" class="flexAcross noteContainer">
+                            <!--Note in view only mode-->
+                            <div class="noteDetail flexDown" ng-if="!item.isEditMode">
+                                <span>{{item.message}}</span>
+                                <span class="disabled">{{item.createdBy}} - {{item.createdAt | date: 'dd MMM yyyy HH:mm'}}</span>
+                            </div>
+                            <div class="flexAcross" ng-if="!item.isEditMode">
+                                <span class="removeNotesBtn clickable" ng-click="removeNotes($index)" title="{{::'MISC.REMOVE' | translate}}">
+                                    <svg class="icon icon-trash closeLbl clickable">
+                                        <use xlink:href="{{::$root.iconPath('icon-trash', false)}}"></use>
+                                    </svg>
+                                </span>
+                                <span class="editNotesBtn clickable" ng-click="editNote($index)" title="{{::'MISC.EDIT' | translate}}">
+                                    <svg class="icon icon-edit clickable">
+                                        <use xlink:href="{{::$root.iconPath('icon-edit', false)}}"></use>
+                                    </svg>
+                                </span>
+                            </div>
+                            <!--Note in edit mode-->
+                            <div class="noteDetail flexDown withMaxChar" ng-if="item.isEditMode">
+                                <textarea class="newNoteField" autofocus type="text" name="note" ng-model="item.message" required maxlength="500"></textarea>
+                                <div class="maxCharContainer">( Maximum character limit {{500 - item.message.length}} )</div>
+                            </div>
+                            <div class="flexAcross" ng-if="item.isEditMode">
+                                <div class="editNotesBtn clickable" ng-click="cancelEditNote($index)" title="{{::'MISC.CANCEL' | translate}}">
+                                    <svg class="icon icon-circle-with-cross closeLbl clickable">
+                                        <use xlink:href="{{::$root.iconPath('icon-circle-with-cross', false)}}"></use>
+                                    </svg>
+                                </div>
+                                <div class="updateNotesBtn clickable" ng-click="updateNote($index)" title="{{::'MISC.UPDATE' | translate}}">
+                                    <svg class="icon icon-circle-with-tick clickable">
+                                        <use xlink:href="{{::$root.iconPath('icon-circle-with-tick', false)}}"></use>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="addNewTimeSlotBtnContainer" ng-show="formObj.type == 'job'" ng-disabled="{{disableUpdate}}">
+            <p class="errorMessage overlapWindowErrorLabel" ng-if="isOverlappedTimeWindows">{{'NOTIFICATIONS.OVERLAPPED_TIME_WINDOWS' | translate}}</p>
+            <a class="addNewTimeSlotBtn linkText" ng-click="disableUpdate || addNewTimeSlots()" ng-class="{'disabled': disableUpdate}">+ {{::'JOB_FORM.TEXT.NEW_TIMEWINDOW' | translate}}</a>
+        </div>
+    </div>
+    
+    <div class="flexAcross btnGroup" ng-class="{'newAssetFormBtnContainer':formObj.type == 'job'}">
+        <div class="btnContainer">
+            <div class="submitFormBtn btn btnSecondary" ng-click="cancelEdit()" tabindex="81" tabindex-action>
+                <svg class="icon icon-circle-with-cross">
+                    <use xlink:href="{{::$root.iconPath('icon-circle-with-cross', false)}}"></use>
+                </svg>
+                <span class="btnLbl">{{::'ASSETS.MISC.CANCEL_LABEL' |  translate}}</span>
+            </div>
+        </div>
+
+        <div class="btnContainer">
+            <button class="submitFormBtn btn btnPrimary" ng-click="disableUpdate || submitFormCreated()" ng-disabled="{{disableUpdate}}" ng-class="{'btnDisabled': disableUpdate}" ng-show="isUpdateActionAllowed" tabindex="80">
+                <svg class="icon icon-circle-with-tick">
+                    <use xlink:href="{{::$root.iconPath('icon-circle-with-tick', false)}}"></use>
+                </svg>
+                <span class="btnLbl">{{formObj.submitFormBtnLbl | translate}}</span>
+            </button>
+        </div>
+    </div>
+</section>

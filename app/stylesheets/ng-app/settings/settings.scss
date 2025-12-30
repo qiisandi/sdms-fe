@@ -1,0 +1,359 @@
+@use "../../globals/animations";
+@use "../../globals/colours";
+@use "../../globals/icons";
+@use "../../globals/niceScroll";
+@use "../../globals/typography";
+.settings {
+    .topContainer {
+        .icon {
+            fill: colours.$blue;
+            height: 1.5rem;
+            width: 1.5rem;
+        }
+    }
+
+    .settingsContainer {
+        height: calc(100vh - 8.5rem);
+        overflow: auto;
+    }
+    
+    .picContainer {
+        margin: 0 1rem 0 0;
+
+        .iconContainer {
+            background-color: colours.$powder;
+            height: 8rem;
+            width: 8rem;
+
+            .icon {
+                height: 100%;
+                width: 100%;
+            }
+        }
+    }
+
+    .settingsSection {
+        align-items: center;
+        background-color: colours.$white;
+        margin-bottom: 1rem;
+        padding: 1rem;
+
+        .settingsSectionContent {
+            max-width: calc(100% - 4rem);
+        }
+
+        .required svg.requiredAlert {
+            bottom: 1.4rem;
+        }
+
+        .formErrorMessage {
+            display: block;
+            line-height: 0.9rem;
+            top: 2.6rem;
+        }
+
+        .costFactorFields {
+            .formErrorMessage {
+                bottom: 0.4rem;
+            }
+        }
+    }
+
+    .profileSummary {
+        .txtContainer {
+            margin-bottom: 1rem;
+        }
+
+        .txtLbl {
+            display: inline-block;
+            width: 7rem;
+        }
+    }
+
+    .txtContainer {
+        margin-right: 1rem;
+
+        .txtLbl {
+            font-weight: bold;
+            text-transform: capitalize;
+        }
+    }
+
+    .headerLbl {
+        font-weight: bold;
+        margin-top: 1rem;
+        padding: 0 0 .5rem;
+        text-transform: uppercase;
+    }
+
+    .SettingInputBlockLbl {
+        margin: 0.5rem 0 0 0.5rem;
+    }
+
+    .headerQuestion {
+        font-weight: bold;
+        margin: 0.5rem 0 1rem;
+    }
+
+    .headerDesc:first-letter, .headerQuestion:first-letter {
+        text-transform: capitalize;
+    }
+
+    .costFactorFields {
+        .headerDesc {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            text-transform: capitalize;
+        }
+
+        .SettingInputBlockLbl {
+            margin-top: 2.25rem;
+        }
+    }
+
+    .routingModeSelectItem {
+        margin-right: 1.5rem;
+
+        input {
+            vertical-align: middle;
+        }
+
+        .routingModeSelectLbl {
+            display: inline-block;
+            font-size: 1rem;
+            text-transform: capitalize;
+            vertical-align: middle;
+        }
+    }
+
+    .permissionSettingsContainer {
+        background-color: colours.$white;
+
+        .permissionSettingsContainerHeading {
+            background-color: colours.$powder;
+            padding: 1rem;
+
+            .alertSettingsDataColumn {
+                width: calc(33.33% - 1rem);
+            }
+        }
+
+        .permissionSettingsItem {
+            margin-bottom: 1rem;
+            padding: 1rem;
+
+            .sectionTitle {
+                margin-bottom: 1rem;
+            }
+
+            .dropdown, .subHeaderTitle {
+                width: calc(33.33% - 1rem);
+            }
+
+            .subHeaderTitle {
+                text-transform: uppercase;
+                padding-top: 0.5rem;
+            }
+
+            .dropdown {
+                text-transform: capitalize;
+            }
+
+            .permissionCheckListGroup {
+                flex-wrap: wrap;
+            }
+
+            .permissionItem {
+                margin-bottom: 0.5rem;
+                width: 20%;
+                padding: 0 0.3rem 0 0.3rem;
+                
+                .resourceHeader {
+                    color: colours.$midnight;
+                    text-transform: uppercase;
+                    font-size: 1rem;
+                    font-weight: 500;
+                    margin-bottom: .5rem;
+                    border-bottom: 0.1rem dashed colours.$powder;
+                    padding-top: .5rem;
+                    padding-bottom: .5rem;
+                }
+
+                .permissionItemWrapper {
+                    margin: 5px 0;
+                }
+                
+                input {
+                    vertical-align: top;
+                }
+
+                .permissionItemLabel {
+                    display: inline-block;
+                    line-height: 1.3rem;
+                    margin-right: 0;
+                    text-transform: capitalize;
+                    vertical-align: top;
+                    width: calc(100% - 3rem);
+                }
+            }
+        }
+    }
+
+    .alertSettingsContainer {
+        select {
+            background-image: none;
+            height: 8rem;
+            margin-bottom: 0;
+            padding: 0;
+            text-transform: capitalize;
+
+            option {
+                border-bottom: 0.1rem dashed colours.$powder;
+                padding: 0.3rem 0.5rem;
+
+                &:focus {
+                    background-color: blue;
+                }
+            }
+
+            &.dropdown {
+                height: 2.4em;
+                padding: 0.5rem;
+
+                option {
+                    border-bottom: 0.1rem dashed colours.$powder;
+                    padding: 0.3rem 0.5rem;
+                }
+            }
+
+            &:hover {
+                background-color: colours.$white;
+            }
+
+            & + .formErrorMessage {
+                top: 8.2rem;
+            }
+        }
+
+        .icon {
+            fill: colours.$slate;
+            height: 1.5rem;
+            width: 1.5rem;
+            @extend .easeInOut;
+
+            &:hover {
+                fill: colours.$peacock;
+            }
+        }
+        
+        .icon-trash,
+        .icon-circle-with-cross {
+            &:hover {
+                fill: colours.$red;
+            }
+        }
+
+        .icon-edit:hover {
+            fill: colours.$blue;
+        }
+
+        .icon-circle-with-tick:hover {
+            fill: colours.$green;
+        }
+    }
+
+    .noRuleExistsMessage {
+        display: inline-block;
+        padding: 1rem 0;
+
+        &:first-letter {
+            text-transform: uppercase;
+        }
+    }
+
+    .alertSettingsData {
+        border-bottom: 0.1rem dashed colours.$powder;
+        margin: 0 -1rem;
+        padding: 1rem 0;
+
+        .alertSettingsDataColumn {
+            align-self: flex-start;
+            line-height: 1.3rem;
+            margin: 0 1rem;
+            width: 18%;
+
+            .required {
+                align-self: flex-start;
+                width: 100%;
+
+                .requiredAlert {
+                    bottom: 0.3rem;
+                    fill: colours.$red;
+                }
+
+                .formErrorMessage {
+                    bottom: -0.6rem;
+                    white-space: nowrap;
+                }
+            }
+
+            input {
+                margin-bottom: 0;
+            }
+
+            &.required {
+                .requiredAlert {
+                    fill: colours.$red;
+                }
+            }
+
+            .jobDelayJobType {
+                text-transform: capitalize;
+            }
+        }
+
+        .alertOverSpeedingTimeset {
+            input {
+                width: calc((100% - 2rem) / 2);
+            }
+        }
+
+        .alertOverSpeedingTimesetTo {
+            margin: 0.75rem 0.5rem 0;
+            text-align: center;
+            width: 2rem;
+        }
+
+        &:last-child {
+            border-bottom: none;
+        }
+    }
+
+    .alertDataHeader {
+        background-color: colours.$powder;
+        border-bottom: none;
+        margin-top: 1.5rem;
+    }
+
+    .alertSettingFiledUnit {
+        align-items: center;
+        display: flex;
+        margin: 0 0.5rem;
+    }
+
+    .addAlertRule {
+        display: inline-block;
+        cursor: pointer;
+        padding-top: 1rem;
+
+        .icon {
+            fill: colours.$blue;
+        }
+
+        span {
+            display: inline-block;
+            vertical-align: middle;
+        }
+    }
+}

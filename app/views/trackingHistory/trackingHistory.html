@@ -1,0 +1,240 @@
+<h2 class="contentHeader historyContentHeader">
+    {{'HISTORY.TRACKING.TRACKING_HISTORY' | translate}}</h2>
+
+<section class="loadHistory">
+    <form class="flexAcross" tab-index>
+        <div class="txtContainer clearfix required">
+            <div class="inputLbl">{{::'HISTORY.TRACKING.DATE_LABEL' | translate}}</div>
+            <datepicker date-format="yyyy-MM-dd" date-max-limit="{{vm.filterObj.date.maxLimit}}" ng-class="{'requiredField':vm.isDateInvalid || vm.isFutureDate}">
+                <input type="text" ng-model="vm.filterObj.date.val" placeholder="YYYY-MM-DD" ng-disabled="vm.filterObj.date.isDisable==true" tabindex="1" format-date/>
+            </datepicker>
+            <svg class="icon icon-alert requiredAlert">
+    	        <use xlink:href="{{::iconPath('icon-alert', false)}}"/>
+    	    </svg>
+            <p class="formErrorMessage" ng-if="isEmptyValidation(obj.val)">{{'NOTIFICATIONS.INFORMATION_REQUIRED' | translate}}</p>
+            <!--**Job Module Related Error Message** -->
+            <p class="formErrorMessage" ng-if="!isEmptyValidation(obj.val) && vm.isDateInvalid">{{'NOTIFICATIONS.INVALID_DATE_FORMAT' | translate}}</p>
+            <p class="formErrorMessage" ng-if="!isEmptyValidation(obj.val) && !vm.isDateInvalid && vm.isFutureDate">{{'NOTIFICATIONS.FUTURE_DATE_SELECTION' | translate}}</p>
+        </div>
+
+        <div class="txtContainer clearfix required">
+            <div class="inputLbl">{{::'HISTORY.TRACKING.ASSET_TYPE_LABEL' | translate}}</div>
+            <select ng-class="{'requiredField':isEmptyValidation(vm.filterObj.assetType.val)}" ng-disabled="vm.filterObj.assetType.isDisable==true" ng-options="obj.value as obj.text for obj in vm.filterObj.assetType.list" ng-model="vm.filterObj.assetType.val" class="capitalize" tabindex="2">
+    	       <option value=""></option>
+    	    </select>
+            <svg class="icon icon-alert requiredAlert">
+    	        <use xlink:href="{{::iconPath('icon-alert', false)}}"></use>
+    	    </svg>
+            <p class="formErrorMessage">{{'NOTIFICATIONS.INFORMATION_REQUIRED' | translate}}</p>
+        </div>
+
+        <div class="txtContainer clearfix">
+            <div class="inputLbl">{{::'HISTORY.TRACKING.GROUP_LABEL' | translate}}</div>
+            <select ng-class="{'requiredField':isEmptyValidation(vm.filterObj.assetGroup.val)}" ng-disabled="vm.filterObj.assetGroup.isDisable==true" ng-options="obj.value as obj.text for obj in vm.filterObj.assetGroup.list" ng-model="vm.filterObj.assetGroup.val" class="capitalize" tabindex="3">
+                <option value=""></option>
+    	    </select>
+            <svg class="icon icon-alert requiredAlert">
+    	        <use xlink:href="{{::iconPath('icon-alert', false)}}"></use>
+    	    </svg>
+            <p class="formErrorMessage">{{'NOTIFICATIONS.INFORMATION_REQUIRED' | translate}}</p>
+        </div>
+
+        <div class="txtContainer clearfix required">
+            <div class="inputLbl">{{::'HISTORY.TRACKING.ASSET_LABEL' | translate}}</div>
+            <select ng-class="{'requiredField':isEmptyValidation(vm.filterObj.asset.val)}" ng-disabled="vm.filterObj.asset.isDisable==true" ng-options="obj.value as obj.text for obj in vm.filterObj.asset.list| orderBy:'text'" ng-model="vm.filterObj.asset.val" class="capitalize" tabindex="4">
+    	        <option value=""></option>
+    	    </select>
+            <svg class="icon icon-alert requiredAlert">
+    	        <use xlink:href="{{::iconPath('icon-alert', false)}}"></use>
+    	    </svg>
+            <p class="formErrorMessage">{{'NOTIFICATIONS.INFORMATION_REQUIRED' | translate}}</p>
+        </div>
+
+        <div class="buttonContainer">
+            <button class="btn btnPrimary clickable loadHistoryBtn" ng-click="vm.getTrackHistory()" ng-class="{'btnDisabled':!vm.filterObj.asset.val}" ng-disabled="!vm.filterObj.asset.val" tabindex="5">{{'HISTORY.TRACKING.LOAD_HISTORY' | translate}}</button>
+        </div>
+    </form>
+</section>
+
+<div class="flexAcross flexStretch">
+    <h2 class="contentHeader">{{::'HISTORY.TRACKING.TRACKING_HISTORY_DETAILS_LABEL' | translate}}</h2>
+    <button class="btn-transparent trackingHistoryCollapseToggle" ng-click="vm.changeTrackSummaryStatus()" tooltips tooltip-title="{{::'HISTORY.TRACKING.TOGGLE_TRACKING_SUMMARY_LABEL' | translate}}" tooltip-bottom="bottom" tooltip-speed="fast" tooltip-class="viewTabTooltipContainer">
+        <svg class="icon icon-arrow" ng-class="{'rotate180':vm.showTrackSummary}"><use xlink:href="{{::iconPath('icon-arrow', false)}}"></use></svg>
+    </button>
+</div>
+
+<section class="flexAcross historyDetailsContainer trackingHistory" ng-class="{trackingHistoryCollapsed : !vm.showTrackSummary}">
+    <div class="flexDown historyDetails trackHistorySummary">
+        <h3 class="sectionHeader">{{::'HISTORY.TRACKING.EFFECTIVE_TRACK_SUMMARY_LABEL' | translate}}</h3>
+        <div class="flexAcross historyDetailsItems">
+            <div class="historyDetailsLbl">{{'HISTORY.TRACKING.ASSET_TRACK_START_TIME_LABEL' | translate}}</div>
+            <div class="historyDetailsValue">{{vm.details.assetTrackStartTime}}</div>
+        </div>
+        <div class="flexAcross historyDetailsItems">
+            <div class="historyDetailsLbl">{{'HISTORY.TRACKING.ASSET_TRACK_END_TIME_LABEL' | translate}}</div>
+            <div class="historyDetailsValue">{{vm.details.assetTrackEndTime}}</div>
+        </div>
+        <div class="flexAcross historyDetailsItems">
+            <div class="historyDetailsLbl">{{'HISTORY.TRACKING.TOTAL_EFFECTIVE_DURATION_LABEL' | translate}}</div>
+            <div class="historyDetailsValue">{{vm.details.totalEffectiveDuration}}</div>
+        </div>
+        <div class="flexAcross historyDetailsItems">
+            <div class="historyDetailsLbl">{{'HISTORY.TRACKING.TOTAL_DISTANCE_LABEL' | translate}}</div>
+            <div class="historyDetailsValue">{{vm.details.totalDistance| number : 2}} {{vm.details.totalDistance ? 'KM': ''}} </div>
+        </div>
+        <div class="flexAcross historyDetailsItems">
+            <div class="historyDetailsLbl">{{'HISTORY.TRACKING.SPEED_LABEL' | translate}}</div>
+            <div class="historyDetailsValue">{{vm.details.averageSpeed}}</div>
+        </div>
+        <div class="flexAcross historyDetailsItems">
+            <div class="historyDetailsLbl">{{'HISTORY.TRACKING.ALERTS_GENERATED_LABEL' | translate}}</div>
+            <div class="historyDetailsValue">{{vm.details.alertsGenerated}}</div>
+        </div>
+        <div class="flexAcross historyDetailsItems" ng-show="vm.details.alerts.length>0">
+            <a class="linkText jobsSummaryItemsLbl clickable" ng-click="vm.openAlertListModal()">{{'HISTORY.TRACKING.VIEW_ALERT_LIST' | translate}}</a>
+        </div>
+    </div>
+
+    <div class="flexDown historyDetails jobHistorySummary">
+        <h3 class="sectionHeader">{{'HISTORY.TRACKING.JOBS_SUMMARY_LABEL' | translate}}</h3>
+        <div class="flexAcross historyDetailsItems">
+            <div class="historyDetailsLbl">{{'HISTORY.TRACKING.TOTAL_JOBS_LABEL' | translate}}</div>
+            <div class="historyDetailsValue">{{vm.details.totalJobsCount}}</div>
+        </div>
+        <!--<div class="flexAcross historyDetailsItems">
+            <div class="historyDetailsLbl">{{'HISTORY.TRACKING.IN_PROGRESS_JOBS_LABEL' | translate}}</div>
+            <div class="historyDetailsValue">{{vm.details.inpogressJobsCount}}</div>
+        </div>-->
+        <div class="flexAcross historyDetailsItems">
+            <div class="historyDetailsLbl">{{'HISTORY.TRACKING.COMPLETED_JOBS_LABEL' | translate}}</div>
+            <div class="historyDetailsValue">{{vm.details.completedJobsCount}}</div>
+        </div>
+        <div class="flexAcross historyDetailsItems">
+            <div class="historyDetailsLbl">{{'HISTORY.TRACKING.MISSED_JOBS_LABEL' | translate}}</div>
+            <div class="historyDetailsValue">{{vm.details.missedJobsCount}}</div>
+        </div>
+        <a class="linkText jobsSummaryItemsLbl clickable" ng-click="vm.openJobListModal()" ng-show="vm.details.jobList.length>0">{{'HISTORY.TRACKING.VIEW_JOBS_LIST' | translate}}</a>
+    </div>
+    <div class="flexDown historyDetails fOList">
+        <h3 class="sectionHeader">{{'HISTORY.TRACKING.FO_LISTS_LABEL' | translate}}</h3>
+        <div class="flexAcross historyDetailsItems" ng-repeat="fo in vm.foLists">
+            <div class="historyDetailsLbl">{{fo.name}}</div>
+            <div class="historyDetailsValue"><span ng-style="{'background-color': fo.color}" style="width: 1rem;display: block;height: 1rem;"></span></div>
+        </div>
+    </div>
+    <div class="flexDown historyDetails trackHistoryDetails">
+        <h3 class="sectionHeader">
+            {{'HISTORY.TRACKING.TRACK_DETAILS_LABEL' | translate}}
+            <span class="infoTooltip" title="{{'HISTORY.TRACKING.TRACK_DETAILS_INFO_MSG' | translate}}">
+                <svg class="icon icon-circle-with-i">
+                    <use xlink:href="{{::iconPath('icon-circle-with-i', false)}}"></use>
+                </svg>
+            </span>
+        </h3>
+        <div class="flexAcross historyDetailsItems">
+            <div class="historyDetailsLbl">{{'HISTORY.TRACKING.TRACK_ID_LABEL' | translate}}</div>
+            <div class="historyDetailsValue">{{vm.trackDetails.trackId}}</div>
+        </div>
+        <div class="flexAcross historyDetailsItems">
+            <div class="historyDetailsLbl">{{'HISTORY.TRACKING.START_LABEL' | translate}}</div>
+            <div class="historyDetailsValue">{{vm.trackDetails.start}}</div>
+        </div>
+        <div class="flexAcross historyDetailsItems">
+            <div class="historyDetailsLbl">{{'HISTORY.TRACKING.END_LABEL' | translate}}</div>
+            <div class="historyDetailsValue">{{vm.trackDetails.end}}</div>
+        </div>
+        <div class="flexAcross historyDetailsItems">
+            <div class="historyDetailsLbl">{{'HISTORY.TRACKING.DURATION_LABEL' | translate}}</div>
+            <div class="historyDetailsValue">{{vm.trackDetails.duration}}</div>
+        </div>
+        <div class="flexAcross historyDetailsItems">
+            <div class="historyDetailsLbl">{{'HISTORY.TRACKING.DISTANCE_LABEL' | translate}}</div>
+            <div class="historyDetailsValue">{{vm.trackDetails.distance | number : 2}} {{vm.trackDetails.distance ? 'KM' : ''}}</div>
+        </div>
+    </div>
+</section>
+
+<section class="trackingTimeline">
+    <div class="scrollbar-inner" ng-nicescroll>
+        <div id='timelinePlot' class="trackingTimelineScroller" data-role="content"></div>
+    </div>
+</section>
+
+<section id="map" class="historyMap map" data-role="map" ng-class="{historyMapExpanded : !vm.showTrackSummary, 'night':vm.baseLayerMode=='night'}">
+    <div data-role="map" ng-class="{historyMapExpanded : !vm.showTrackSummary}">
+        <div id = "tooltip" class="tooltip"></div>
+    </div>
+    <div class="routeProjection">
+<!--         <span class="routeProjectionOption mapViewMode" ng-class="{'active':vm.baseLayerMode=='night'}" ng-click="vm.baseLayerMode=='day'?vm.baseLayerMode='night':vm.baseLayerMode='day'">
+            <svg class="icon icon-night-mode"><use xlink:href="{{::$root.iconPath('icon-night-mode', false)}}"></use></svg>
+        </span>
+ -->    </div>
+</section>
+
+<section id="videoPlayBack" class="flexAcross flexStretch videoPlayBackToolBar">
+    <div class="flexAcross videoPlayBackInfo">
+        <div class="flexAcross speedFactor" ng-show="vm.details.assetTrackStartTime && vm.isPlayEnabled">
+            <strong>{{'HISTORY.TRACKING.SPEED_LABEL' | translate | uppercase}}</strong>
+            <select type="dropdown" class="dropdown" ng-model="vm.speedOptn" ng-options="option.id as option.name | translate |uppercase for option in vm.playbackSpeedOptn" ng-change="vm.playbackSpeedChange()"></select>
+        </div>
+
+        <div class="playbackTime" ng-show="vm.details.assetTrackStartTime && vm.isPlayEnabled">
+            <strong>{{'HISTORY.TRACKING.TIME_LABEL' | translate | uppercase}}</strong>
+            <span>{{vm.playback.time}}</span>
+        </div>
+
+        <div>
+            <div class="pointerPosition" ng-show="vm.details.assetTrackStartTime && vm.isPlayEnabled">
+                <strong>{{'HISTORY.TRACKING.LAT_LABEL' | translate | uppercase}}</strong>
+                <span>{{vm.playback.lat}}</span>
+            </div>
+
+            <div class="pointerPosition" ng-show="vm.details.assetTrackStartTime && vm.isPlayEnabled">
+                <strong>{{'HISTORY.TRACKING.LON_LABEL' | translate | uppercase}}</strong>
+                <span>{{vm.playback.lon}}</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="flexAcross videoPlayBackControlGroup">
+        <div class="videoPlayBackControl fastBackwardPlay" ng-class="{'disabled':!vm.isPlayEnabled}" ng-click="!vm.isPlayEnabled || vm.playFastBackward()">
+            <svg class="icon icon-prev">
+                <use xlink:href="{{::iconPath('icon-prev', false)}}"></use>
+            </svg>
+        </div>
+
+        <div class="videoPlayBackControl startPlay" ng-class="{'disabled':!vm.isPlayEnabled}" ng-click="!vm.isPlayEnabled || vm.playTrack()" ng-if="!vm.isPlaying">
+            <svg class="icon icon-play">
+                <use xlink:href="{{::iconPath('icon-play', false)}}"></use>
+            </svg>
+        </div>
+
+        <div class="videoPlayBackControl stopPlay" ng-if="vm.isPlaying" ng-click="vm.stopTrackPlay()">
+            <svg class="icon icon-stop">
+                <use xlink:href="{{::iconPath('icon-stop', false)}}"></use>
+            </svg>
+        </div>
+
+        <div class="videoPlayBackControl resumePlay" ng-click="vm.resumeTrackPlay()" ng-if="vm.isPlaying && vm.isPaused">
+            <svg class="icon icon-play">
+                <use xlink:href="{{::iconPath('icon-play', false)}}"></use>
+            </svg>
+        </div>
+
+        <div class="videoPlayBackControl pausePlay" ng-if="vm.isPlaying && !vm.isPaused" ng-click="vm.pauseTrackPlay()">
+            <svg class="icon icon-pause">
+                <use xlink:href="{{::iconPath('icon-pause', false)}}"></use>
+            </svg>
+        </div>
+
+        <div class="videoPlayBackControl fastForwardPlay" ng-class="{'disabled':!vm.isPlayEnabled}" ng-click="!vm.isPlayEnabled || vm.playFastForward()">
+            <svg class="icon icon-next">
+                <use xlink:href="{{::iconPath('icon-next', false)}}"></use>
+            </svg>
+        </div>
+    </div>
+
+    <div class="exportHistory">
+        <a class="btn btnPrimary" ng-show="vm.details.assetTrackStartTime" ng-click="vm.exportTrackHistory()">{{'HISTORY.TRACKING.EXPORT_HISTORY' | translate}}</a>
+    </div>
+</section>

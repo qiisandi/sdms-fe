@@ -1,0 +1,213 @@
+@use "../../globals/animations";
+@use "../../globals/colours";
+@use "../../globals/icons";
+@use "../../globals/niceScroll";
+@use "../../globals/typography";
+
+.specialEventCreationContainer {
+    padding: 1rem;
+
+    .specialEventMapContainer {
+        margin-top: 1rem;
+        position: relative;
+
+        .map {
+            height: calc(100vh - 26.7rem);
+            width: 100%;
+        }
+
+        .specialEventMapBtn {
+            left: 1rem;
+            position: absolute;
+            top: 1rem;
+            width: auto;
+            z-index: 1;
+
+            .icon {
+                height: 1.3rem;
+                width: 1.3rem;
+            }
+        }
+
+        #specialEventMap {
+            position: relative;
+
+            .ol-scale-line.ol-unselectable {
+                bottom: 1rem;
+                left: 1rem;
+                right: auto;
+            }
+
+            .ol-unselectable {
+                bottom: 1rem;
+                right: 1rem;
+            }
+
+            .routeProjection {
+                bottom: 5.5rem;
+            }
+        }
+    }
+
+    .specialEventCreationFormContainer {
+        background-color: colours.$white;
+        padding: 0 1rem;
+        height: 13rem;
+
+        input {
+            margin-bottom: 0;
+        }
+
+        .inputLbl {
+            margin-top: 1rem;
+        }
+
+        input.requiredField {
+            margin-bottom: 0;
+        }
+
+        datepicker input.dateTimeError {
+            border-color: colours.$red !important;
+        }
+        
+        .specialEventTimeRange {
+            &.dateTimeError{ 
+                input {
+                    border-color: colours.$red !important;
+                }
+            }
+        }
+
+        p.formErrorMessage.dateTimeError {
+            display: block;
+            margin-bottom: 0;
+        }
+
+        .specialEventCreationFormColumn {
+            width: calc(25% - 1rem);
+
+            .required svg.requiredAlert {
+                bottom: 0.4rem;
+            }
+
+            .specialEventTimeRange {
+                align-items: center;
+                justify-content: space-between;
+
+                input {
+                    width: calc(50% - 0.6rem);
+                }
+            }
+
+            .startDateEndTimeFieldsContainer {
+                .required {
+
+                    .errorMessage {
+                        line-height: 0.85rem;
+                    }
+                }
+            }
+        }
+
+        .activeDaysFieldContainer select {
+            background-image: none;
+            height: auto;
+            padding: 0;
+
+            &:hover {
+                background-color: colours.$white;
+            }
+
+            option {
+                border-bottom: 0.1rem dashed colours.$powder;
+                padding: 0.5rem;
+                text-transform: capitalize;
+                @extend .easeInOut;
+
+                &:hover {
+                    background-color: colours.$silver;
+                }
+            }
+        }
+
+        .dateTimeFieldContainer {
+            width: calc(50% - 0.5rem);
+            position: relative;
+
+            .formErrorMessage {
+                bottom: auto;
+                line-height: 0.9rem;
+                top: 5rem;
+            }
+
+            &.required {
+                svg.requiredAlert {
+                    top: 3rem;
+                }
+
+                .formErrorMessage {
+                    bottom: auto;
+                    line-height: 0.85rem;
+                    top: 5rem;
+                }
+            }
+        }
+    }
+
+    .specialEventCreationBottom {
+        align-items: center;
+        margin-top: 1rem;
+    }
+
+    .geometryRequiredContainer {
+        span {
+            text-transform: capitalize;
+        }
+
+        svg.requiredAlert {
+            display: none;
+        }
+
+        &.required.requiredField{
+            color: colours.$red;
+
+            svg.requiredAlert {
+                bottom: 0.1rem;
+                display: inline-block;
+                height: 1.3em;
+                margin-left: 1rem;
+                position: relative;
+                width: 1.3rem;
+            }
+        }
+    }
+
+    .specialEventCreationFormActionBtnsContainer {
+        justify-content: flex-end;
+
+        .btn {
+            margin-left: 2rem;
+
+            &.disabled {
+                cursor: not-allowed;
+            }
+        }
+
+        svg {
+            height: 1.5rem;
+            margin: auto;
+            width: 2rem;
+
+            &.icon-with-cross {
+                stroke: colours.$white;
+                stroke-width: 0.2rem;                
+            }
+
+            &.icon-box-outgoing {
+                fill: colours.$white;
+                stroke: colours.$blue;
+                stroke-width: 0.1rem;
+            }
+        }
+    }
+}

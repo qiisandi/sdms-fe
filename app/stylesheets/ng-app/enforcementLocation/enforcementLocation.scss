@@ -1,0 +1,162 @@
+@use "../../globals/animations";
+@use "../../globals/colours";
+@use "../../globals/icons";
+@use "../../globals/niceScroll";
+@use "../../globals/typography";
+
+.enforcementLocation {
+    .tableContents {
+        height: calc(100vh - 12.5rem);
+        overflow: auto;
+    }
+}
+
+.jobCarParking {
+    .jobCarParkingTitlebar {
+        padding: 1rem 0;
+
+        .jobConfigListSelected {
+            .linkText {
+                margin-right: 0.5rem;
+            }
+        }
+
+        .jobConfigListSelectedOption {
+            background-color: colours.$lightBlue;
+            border-radius: 0.3rem;
+            margin-bottom: 0;
+            margin-right: 1rem;
+            padding: 0.2rem 1rem;
+
+            input[type=checkbox] {
+                margin: 0 0 0 0.5rem;
+                vertical-align: middle;
+            }
+
+            label {
+                font-size: 1rem;
+                margin-bottom: 0;
+            }
+        }
+    }
+
+    .jobCarParkingTable {
+        background-color: white;
+
+        .headerContainer, .tblRow {
+            flex-grow: 1;
+        }
+
+        .jobCarParkingTableData {
+            height: calc(100vh - 16rem);
+            overflow: auto;
+        }
+    }
+
+    .jobCarParkingTableRow {
+        background-color: colours.$white;
+        line-height: 1.3rem;
+        padding: 1rem 1rem;
+        text-transform: capitalize;
+
+        &:nth-child(odd) {
+            background-color: colours.$dim;
+        }
+
+        &.dateRangeFilterResultHeader {
+            background-color: colours.$powder;
+            height: 3rem;
+            padding: 0 1rem;
+
+            .nameLabel, .enforcementDaysLabel, .carparkEnfWindowsLabel {
+                .nonSearchColContainer {
+                    align-items: center;
+                }
+
+                span {
+                    display: inline-block;
+                    overflow: hidden;
+                    padding-right: 0.2rem;
+                    text-overflow: ellipsis;
+                    white-space: nowrap;
+                }
+            }
+        }
+
+        .icon {
+            height: 1.2rem;
+            width: 1.2rem;
+        }
+
+        .icon-magnifying-glass {
+            fill: colours.$peacock;
+            stroke: colours.$peacock;
+        }
+        
+        input {
+            border: none;
+            border-radius: 0;
+            padding: 0.5rem;
+        }
+
+        .icon-fill-arrow {
+            @extend .easeInOut;
+
+            &.currentSortCol {
+                fill: colours.$blue;
+
+                &.sortDesc {
+                    @extend .rotate180;
+                }
+            }
+        }
+
+        .headerLbl {
+            font-weight: bold;
+            text-transform: capitalize;
+
+            input {
+                max-width: 100%;
+            }
+        }
+
+        .headerLbl, .tblRow {
+            padding: 0 0.5rem;
+        }
+
+        .inputCheckbox {
+            width: 2rem;
+        }
+
+        .locationTypeLabel {
+            width: 9rem;
+        }
+
+        .nameLabel, .enforcementDaysLabel, .carparkEnfWindowsLabel {
+            width: calc((100% - 61rem) / 3);
+        }
+
+        .carparkCodeLabel {
+            width: 6rem;
+        }
+
+        .visitSlot1Label, .visitSlot2Label, .visitSlot3Label {
+            width: 12rem;
+        }
+    }
+
+    .jobCarParkingTableRow {
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .jobCarParkingTitlebar {
+        .btn {
+            margin-left: 1rem;
+        }
+    }
+    
+    .buttonContainer {
+        margin-left: 1rem;
+    }
+}

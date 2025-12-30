@@ -1,0 +1,184 @@
+<div class="mainContainer tsScheduleCalendar">
+    <div class="flexAcross tsScheduleCalendarHeader">
+        <div class="flexAcross searchTabsButtonsGroup">
+            <div class="flexAcross searchContainer disabled" ng-show="false">
+                <input placeholder="{{::'MISC.SEARCH_WORKBENCH_PLACEHOLDER' | translate}}" ng-model="query" ng-disabled="true">
+                <div class="iconContainer" ng-disabled="true">
+                    <svg class="icon icon-magnifying-glass"><use xlink:href="{{::iconPath('icon-magnifying-glass', false)}}"></use></svg>
+                </div>
+            </div>
+            <div class="flexAcross viewmodeTabsGroup">
+                <div class="viewmodeTab listViewTabContainer" ng-class="{'active':vm.misc.isViewTabActive.listView}" ng-click="vm.activateViewTab('listView')" tooltips tooltip-title="{{'JOBS_TABS.LIST_VIEW' | translate}}" tooltip-side="bottom" tooltip-speed="fast" tooltip-class="viewTabTooltipContainer">
+                    <svg class="icon icon-list"><use xlink:href="{{::iconPath('icon-list', false)}}"></use></svg>
+                </div>
+                <div class="viewmodeTab calendarViewTabContainer" ng-class="{'active':vm.misc.isViewTabActive.calendarView}" ng-click="vm.activateViewTab('calendarView')" tooltips tooltip-title="{{'JOBS_TABS.CALENDAR_VIEW' | translate}}" tooltip-side="bottom" tooltip-speed="fast" tooltip-class="viewTabTooltipContainer">
+                    <svg class="icon icon-calendar-list"><use xlink:href="{{::iconPath('icon-calendar-list', false)}}"></use></svg>
+                </div>
+                <div class="viewmodeTab mapViewTabContainer" ng-class="{'active':vm.misc.isViewTabActive.mapView}" ng-click="vm.activateViewTab('mapView')" tooltips tooltip-title="{{'JOBS_TABS.MAP_VIEW' | translate}}" tooltip-side="bottom" tooltip-speed="fast" tooltip-class="viewTabTooltipContainer">
+                    <svg class="icon icon-route-map">
+                        <use xlink:href="{{::iconPath('icon-route-map', false)}}"></use>
+                    </svg>
+                </div>
+                <div class="viewmodeTab autoScheduleViewTabContainer viewTabContainer" ng-class="{'currentlySelected':vm.misc.isViewTabActive.mapView}" ng-click="vm.activateViewTab('autoScheduleView')" tooltips tooltip-title="{{'JOBS_TABS.OPTIMISE_JOBS_VIEW' | translate}}" tooltip-side="bottom" tooltip-speed="fast" tooltip-class="viewTabTooltipContainer">
+                    <svg class="icon icon-optimize">
+                        <use xlink:href="{{::iconPath('icon-optimize', false)}}"></use>
+                    </svg>
+                </div>
+            </div>
+            <button class="btn btnPrimary addNew" ng-click="vm.newXXX(btn)" ng-if="vm.permission.isNewJobAvailable">
+                <svg class="icon icon-circle-with-plus"><use xlink:href="{{::iconPath('icon-circle-with-plus', false)}}"/></svg>
+                <span class="btnText">{{'JOB_FORM.NEW_JOB' | translate}}</span>
+            </button>
+        </div>
+
+        <div class="flexAcross alignMiddle">
+            <div class="flexAcross tsScheduleCalendarModes">
+                <strong>{{::'CALENDAR.MODE_LABEL' | translate}}</strong>
+                <span class="tsScheduleCalendarModeSwitch">
+                    <button class="tsScheduleCalendarModeSwitchBtn active" ng-click="vm.cancelPlanMode()" ng-class="{'active':vm.calendarMode=='view'}">{{::'CALENDAR.VIEW_LABEL' | translate}}</button>
+                    <button class="tsScheduleCalendarModeSwitchBtn" ng-click="vm.goToPlanMode()" ng-class="{'active':vm.calendarMode=='plan'}">{{::'CALENDAR.PLAN_LABEL' | translate}}</button>
+                </span>
+            </div>
+
+            <div class="flexAcross calendarViewMapToggle">
+                <strong>Show Map</strong>
+                <div class="switchToggle" name="faultyEquipment" ng-class="{'on':vm.showMapOnCalendar}" ng-click="vm.changeMapShowStatus()"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="flexAcross tsScheduleCalendarSecondaryHeader">
+        <div class="flexAcross">
+            <div class="flexAcross alignMiddle">
+                <h2 class="contentHeader">{{'JOBS_TABS.CALENDAR_VIEW' | translate}}</h2>
+
+                <div class="flexAcross tsScheduleCalendarDateNavigator">
+                    <span class="tsScheduleCalendarDateNavigatorPrev" ng-click="vm.prevDateNav()">&lsaquo;</span>
+                    <datepicker date-format="yyyy-MM-dd" selector="fromDateInput">
+                        <input type="text" class="tsScheduleCalendarDateNavigatorDate fromDateInput" readonly="readonly" ng-blur="hideCalendar()" ng-model="vm.selectedDate" />
+                    </datepicker>
+                    <span class="tsScheduleCalendarDateNavigatorNext" ng-click="vm.nextDateNav()">&rsaquo;</span>
+                </div>
+
+                <div class="calendar-hint-text">
+                    <span class="calendar-hint-icon" ng-click="showCalendarHintText=!showCalendarHintText">
+                        <svg class="icon icon-circle-with-i">
+                            <use xlink:href="{{::iconPath('icon-circle-with-i', false)}}"></use>
+                        </svg>
+                    </span>
+                    <p ng-class="{'active':showCalendarHintText}">{{::'CALENDAR.HINT_TEXT' | translate}}</p>
+                </div>
+            </div>
+        </div>
+
+        <a ng-click="vm.refreshOnUpdate()" ng-show="vm.calendarMode=='view' && vm.refetchRequired" class="linkText clickable newUpdates"><svg class="icon icon-circle-with-i"><use xlink:href="{{::iconPath('icon-circle-with-i', false)}}"></use></svg> new updates are available, click to load</a>
+
+        <div class="flexAcross calendarViewPlanActionBtnGroup" ng-show="vm.calendarMode=='plan'">
+            <div class="unsaveEditsLink" ng-show="vm.calendarMode=='plan'">
+                Unsaved Edits:
+                <strong class="tsScheduleCalendarToolsUnsaved">{{vm.unsavedCount}}</strong>
+                <div ng-if="vm.unsavedCount>0" class="unsaveEditsTooltip flexDown">
+                    <div ng-repeat="obj in vm.currentStateChangeObj">{{obj.tooltip}}</div>
+                </div>
+                <a class="undoAll" ng-show="vm.unsavedCount>0" ng-click="vm.undoAllWithConf()">{{::'CALENDAR.UNDO_ALL' | translate}}</a>
+            </div>
+
+            <button class="btn-positive" ng-click="vm.checkDelayProbAll()" title="Check Delay Probability" ng-hide="true">
+                <svg class="icon icon-clock"><use xlink:href="{{::iconPath('icon-clock', false)}}"></use></svg>
+            </button>
+            
+            <button class="btn-transparent" ng-disabled="!(vm.unsavedCount>0)" ng-click="vm.saveAllCalendarChanges()" ng-class="{'disabled':!(vm.unsavedCount>0)}">
+                <svg class="icon icon-download-arrow"><use xlink:href="{{::iconPath('icon-download-arrow', false)}}"></use></svg>
+                <span> {{::'CALENDAR.SAVE' | translate}}</span>
+            </button>
+
+            <button class="btn-transparent" ng-click="vm.cancelPlanMode()">
+                <svg class="icon icon-cross"><use xlink:href="{{::iconPath('icon-cross', false)}}"></use></svg>
+                <span> {{::'CALENDAR.CANCEL_AND_EXIT' | translate}}</span>
+            </button>
+        </div>
+    </div>
+
+    <div class="calendarViewMapContainer" ng-class="{'hide':!vm.showMapOnCalendar}">
+        <ts-map ng-if="vm.showMapOnCalendar" mode="default" map-data="vm.mapDataObj" show-route="false" show-track="false"></ts-map>
+    </div>
+
+    <div class="calendarViewContainer" ng-class="{'shrink':vm.showMapOnCalendar, 'summaryHide':!vm.showViewSummary}">
+        <div id='calendar' class="tsScheduleCalendar"></div>
+    </div>
+
+    <div class="calendarViewSummary" ng-class="{'summaryHide':!vm.showViewSummary}">
+        <span class="summaryToggleBtn" ng-click="vm.toggleViewSummary()" tooltips tooltip-title="{{'CALENDAR.TOGGLE_SUMMARY_VIEW' | translate}}" tooltip-bottom="bottom" tooltip-speed="fast" tooltip-class="viewTabTooltipContainer">
+            <svg class="icon icon-arrow" ng-class="{'rotate180':!vm.showViewSummary}" ng-class="{'down':vm.showViewSummary}">
+                <use xlink:href="{{::iconPath('icon-arrow', false)}}"></use>
+            </svg>
+        </span>
+
+        <div class="flexAcross calendarViewSummaryContainer">
+            <div class="calendarViewSummaryTitleContainer">
+                <h3 class="uppercase calendarViewSummaryTitle">{{::'CALENDAR.SUMMARY_LABEL' | translate}}</h3>
+                <span class="noPairAvailable" ng-show="vm.noPairAvailable">
+                    <svg class="icon icon-warning">
+                        <use xlink:href="{{::iconPath('icon-warning', false)}}"></use>
+                    </svg>
+                     {{'CALENDAR.NO_PAIRS_AVAILABLE_MESSAGE' | translate}}
+                </span>
+            </div>
+
+            <div class="flexAcross calendarViewSummaryGroup">
+                <div class="flexDown">
+                    <div class="calendarViewSummaryGroupItem">
+                        <strong>{{::'CALENDAR.SUMMARY_FIELDS.TOTAL_JOBS_LABEL' | translate}}</strong>
+                        <span>{{vm.summary.assignedJobsCount+vm.summary.unassignedJobsCount}}</span>
+                    </div>
+                    <div class="calendarViewSummaryGroupItem">
+                        <strong>{{::'CALENDAR.SUMMARY_FIELDS.JOBS_SCHEDULED_LABEL' | translate}}</strong>
+                        <span>{{vm.summary.assignedJobsCount}}</span>
+                    </div>
+                </div>
+                <div class="flexDown">
+                    <div class="calendarViewSummaryGroupItem">
+                        <strong>{{::'CALENDAR.SUMMARY_FIELDS.JOBS_UNSERVED_LABEL' | translate}}</strong>
+                        <span>{{vm.summary.unassignedJobsCount}}</span>
+                    </div>
+                    <div class="calendarViewSummaryGroupItem">
+                        <strong>{{::'CALENDAR.SUMMARY_FIELDS.SERVICE_TIME_COST_LABEL' | translate}}</strong>
+                        <span>{{(vm.summary.serviceTime * vm.serviceTimeCostUC) | number : 2}}</span>
+                    </div>
+                </div>
+            </div>
+            <div class="flexAcross calendarViewSummaryGroup">
+                <div class="flexDown">
+                    <div class="calendarViewSummaryGroupItem">
+                        <strong>{{::'CALENDAR.SUMMARY_FIELDS.DRIVING_COST_LABEL' | translate}}</strong>
+                        <span>{{vm.summary.travelTime*vm.transportUC+vm.summary.distance*vm.drivingUC | number : 2}}</span>
+                    </div>
+                    <div class="calendarViewSummaryGroupItem">
+                        <strong>{{::'CALENDAR.SUMMARY_FIELDS.WAITING_COST_LABEL' | translate}}</strong>
+                        <span>{{vm.summary.waitingTime*vm.waitingUC| number : 2}}</span>
+                    </div>
+                </div>
+                <div class="flexDown">
+                    <div class="calendarViewSummaryGroupItem">
+                        <strong>{{::'CALENDAR.SUMMARY_FIELDS.FIXED_COST_LABEL' | translate}}</strong>
+                        <span>{{vm.summary.fixedCost| number : 2}}</span>
+                    </div>
+                    <div class="calendarViewSummaryGroupItem">
+                        <strong>{{::'CALENDAR.SUMMARY_FIELDS.TOTAL_COST_LABEL' | translate}}</strong>
+                        <span>{{vm.summary.travelTime*vm.transportUC+vm.summary.distance*vm.drivingUC+vm.summary.waitingTime*vm.waitingUC+vm.summary.fixedCost| number : 2}}</span>
+                    </div>
+                </div>
+            </div>
+            <div class="flexDown calendarViewSummaryGroup">
+                <div class="calendarViewSummaryGroupItem">
+                    <strong>{{::'CALENDAR.SUMMARY_FIELDS.TOTAL_DISTANCE_LABEL' | translate}}</strong>
+                    <span>{{vm.summary.distance/1000| number : 3}} Km</span>
+                </div>
+                <div class="calendarViewSummaryGroupItem">
+                    <strong>{{::'CALENDAR.SUMMARY_FIELDS.TOTAL_TIME_LABEL' | translate}}</strong>
+                    <span>{{(vm.summary.travelTime)| number : 0}} Mins</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

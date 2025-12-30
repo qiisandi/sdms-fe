@@ -1,0 +1,77 @@
+<section class="dropdownDirectiveContainer">
+  <section class="flexAcross dropdownContainer" ng-click="openDropdownArea()" ng-if="!editFeature">
+    <span class="dropdownPlaceholder">{{ placeholder }}</span>
+    <i class="dropdownArrow icon-circle-down" ng-class="{'rotate180':!isDropdownAreaHidden}"></i>
+    <svg class="icon icon-arrow" ng-class="{'rotate180':!isDropdownAreaHidden}">
+      <use xlink:href="{{::$root.iconPath('icon-arrow', false)}}"></use>
+    </svg>
+  </section>
+
+  <section class="flexAcross dropdownContainer zoneDropDownContainer" ng-click="disabled || openDropdownArea()" ng-if="editFeature" ng-class="{'disabled': disabled}">
+    <span class="dropdownPlaceholder">{{ placeholder }}</span>
+    <i class="dropdownArrow icon-circle-down" ng-class="{'rotate180':!isDropdownAreaHidden}"></i>
+    <svg class="icon icon-arrow" ng-class="{'rotate180':!isDropdownAreaHidden}">
+      <use xlink:href="{{::$root.iconPath('icon-arrow', false)}}"></use>
+    </svg>
+  </section>
+
+  <section class="dropdownArea" ng-hide="isDropdownAreaHidden">
+    <div ng-show="!editFeature">
+      <div class="flexAcross inputContainer">
+        <input type="text" name="filterTxt" placeholder="Type here to filter the result" ng-model="query" autocomplete="off" />
+        <svg class="icon icon-magnifying-glass">
+          <use
+            xlink:href="{{::$root.iconPath('icon-magnifying-glass', false)}}"
+          ></use>
+        </svg>
+      </div>
+
+      <div class="listContainer">
+        <div ng-repeat="item in list | filter:search | orderBy:sortColumnName track by $index" class="itemContainer flexAcross" ng-click="selectItem(item)" tooltips tootltip-title="tip" tooltip-view="views/directives/dropdown/tooltip.html" tooltip-view-model="item" tooltip-speed="fast" tooltip-class="tooltipContainer" tooltip-side="top" tooltip-try="0" tooltip-hide-trigger="mouseleave" tooltip-show-trigger="mouseover">
+          <div class="flexExpand">{{ item.displayName }}</div>
+
+          <div ng-if="item.isSelected">
+            <svg class="icon icon-circle-with-tick">
+              <use
+                xlink:href="{{::$root.iconPath('icon-circle-with-tick', false)}}"
+              ></use>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div ng-show="editFeature">
+      <div class="listContainer">
+        <div class="itemContainer zoneListContainer flexAcross" ng-click="selectItem('blank_zone')">
+          <div class="flexExpand textContainer blankOption">
+            {{::'ASSETS.ZONES.SELECT_ZONE_LABEL' |translate |uppercase}}
+          </div>
+        </div>
+
+        <div ng-repeat="item in list | orderBy:'name' track by $index" class="itemContainer zoneListContainer flexAcross" ng-click="selectItem(item)">
+          <div class="flexExpand textContainer" title="{{ item.name }}">
+            {{ item.name }}
+          </div>
+
+          <div class="flexAcross">
+            <div class="iconContainer editBtn clickable" ng-click="openEditModal(item);$event.stopPropagation()">
+              <svg class="icon icon-edit">
+                <use
+                  xlink:href="{{::$root.iconPath('icon-edit', false)}}"
+                ></use>
+              </svg>
+            </div>
+            <div class="iconContainer deleteBtn clickable" ng-click="deleteZone(item)">
+              <svg class="icon icon-trash">
+                <use
+                  xlink:href="{{::$root.iconPath('icon-trash', false)}}"
+                ></use>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</section>

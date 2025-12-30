@@ -1,0 +1,72 @@
+<div class="flexDown modalTitleBar">
+    <h2 class="modalHeader">{{'LOCATION.NEW_LOCATION_LABEL' | translate | uppercase}}</h2>
+    <div class="iconContainerCrossIcon" title="{{'MISC.CLOSE' | translate}}">
+        <svg class="icon icon-cross" ng-click="close()">
+            <use xlink:href="{{::$root.iconPath('icon-cross', false)}}"></use>
+        </svg>
+    </div>
+</div>
+
+<form class="newLocation" tab-index="25">
+    <div class="txtContainer required">
+        <div class="inputLbl">{{:: 'LOCATION.NAME_LABEL' | translate}}</div>
+        <input type="text" ng-model="location.name" name="locationName" ng-class="{'requiredField':isEmptyValidation(location.name)}"/>
+        <svg class="icon icon-alert requiredAlert">
+            <use xlink:href="{{::$root.iconPath('icon-alert', false)}}"/>
+        </svg>
+        <p class="formErrorMessage">{{'NOTIFICATIONS.INFORMATION_REQUIRED' | translate}}</p>
+    </div>
+
+    <div class="flexAcross latLongFiledGroup">
+        <div class="txtContainer required latLongFiledGroupItem">
+            <div class="inputLbl ">{{:: 'LOCATION.LATITUDE_LABEL' | translate}}</div>
+            <input type="text" ng-model="location.lat" name="locationLatitude" ng-class="{'requiredField':isEmptyValidation(location.lat) || isValidInput(location.lat, 'lat')}" />
+            <svg class="icon icon-alert requiredAlert">
+                <use xlink:href="{{::$root.iconPath('icon-alert', false)}}"/>
+            </svg>
+            <p class="formErrorMessage" ng-if="isEmptyValidation(location.lat)">{{'NOTIFICATIONS.INFORMATION_REQUIRED' | translate}}</p>
+            <p class="formErrorMessage" ng-if="isValidInput(location.lat, 'lat')">{{'NOTIFICATIONS.INVALID_INPUT' | translate}}</p>
+        </div>
+
+        <div class="txtContainer required latLongFiledGroupItem">
+            <div class="inputLbl">{{:: 'LOCATION.LONGITUDE_LABEL' | translate}}</div>
+            <input type="text" ng-model="location.lon" name="locationLongitude" ng-class="{'requiredField':isEmptyValidation(location.lon) || isValidInput(location.lon, 'lon')}"/>
+            <svg class="icon icon-alert requiredAlert">
+                <use xlink:href="{{::$root.iconPath('icon-alert', false)}}"/>
+            </svg>
+            <p class="formErrorMessage" ng-if="isEmptyValidation(location.lon)">{{'NOTIFICATIONS.INFORMATION_REQUIRED' | translate}}</p>
+            <p class="formErrorMessage" ng-if="isValidInput(location.lon, 'lon')">{{'NOTIFICATIONS.INVALID_INPUT' | translate}}</p>
+        </div>
+
+        <button ng-click="showOnMap()" class="btn btnReverse">{{:: 'LOCATION.SHOW_ON_MAP_LABEL' | translate}}</button>
+    </div>
+    <div class="locationMapContainer">
+        <div id="locationMap" class="map" ts-map-point zoom-in="true" draw-feature-enabled="true" geometry-obj="coordinateInfo" update-coords-value="getCoordsVal">
+        </div>
+        <div class="mapActionContainer flexDown">
+            <div class="actionBtns">
+                <button ng-click="resetDraw()" class="btn btnPrimary">
+                    <svg class="icon icon-revert">
+                        <use xlink:href="{{::$root.iconPath('icon-revert', false)}}"/>
+                    </svg>
+                     {{:: 'COMMON.ACTIONS.RESET' | translate}}
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="flexAcross modalBtnGroup right" tab-index="28" button-index>
+        <button class="btn btnSecondary" ng-click="close()">
+            <svg class="icon icon-circle-with-cross">
+                <use xlink:href="{{::$root.iconPath('icon-circle-with-cross', false)}}"></use>
+            </svg>
+             {{::'COMMON.ACTIONS.CANCEL' | translate}}
+        </button>
+        <button class="btn btnPrimary" ng-click="save()">
+            <svg class="icon icon-circle-with-tick">
+                <use xlink:href="{{::$root.iconPath('icon-circle-with-tick', false)}}"></use>
+            </svg>
+             {{::'LOCATION.CREATE_LOCATION_LABEL' | translate}}
+        </button>
+    </div>
+</form>

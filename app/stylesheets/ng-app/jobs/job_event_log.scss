@@ -1,0 +1,71 @@
+@use "../../globals/animations";
+@use "../../globals/colours";
+@use "../../globals/icons";
+@use "../../globals/niceScroll";
+@use "../../globals/typography";
+
+.event-logs-modal {
+    aside{
+        padding: 0;
+        overflow-y: auto;
+    }
+
+}
+.eventLogsDialogContainer {
+    .eventLogsDialogHeaderContainer {
+        padding: 1rem;
+        justify-content: space-between;
+    }
+
+    .eventLogsDialogBodyContainer {
+        margin: 0 1rem 1rem;
+
+        .eventLogsTblContainer {
+            .eventLogsTblHeaderContainer {
+                padding: 1rem;
+                font-weight: bold;
+                background-color: colours.$powder;
+                .eventLogsTblHeader {
+                    text-transform: capitalize;
+                }
+            }
+            .eventLogsTblBodyContainer {
+                overflow-y: auto;
+                max-height: 25rem;
+                .eventLogsTblRowContainer {
+                    background-color: colours.$white;
+                    cursor: default;
+                    padding: 1rem 1rem 1.2rem;
+                    position: relative;
+                    &.highlight {
+                        background-color: colours.$dim;
+                        border-bottom: none;
+                        color: colours.$black;
+                        text-decoration: none;
+                    }
+                }
+            }
+            .createdAtColContainer {
+                width: calc(30% - 1.2em);
+            }
+            .userNameColContainer {
+                padding-right: 1em;
+                width: 20%;
+                word-wrap: break-word;
+            }
+            .eventColContainer {
+                position: relative;
+                width: 50%;
+
+                .eventColContentInfo {
+                    margin-right: 0.5em;
+                    max-width: calc(100% - 2em);
+                }
+
+                .icon-imagePlaceholder {
+                    width: 1.2em;
+                }
+            }
+        }
+    }
+}

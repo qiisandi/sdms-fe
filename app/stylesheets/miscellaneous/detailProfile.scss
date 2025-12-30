@@ -1,0 +1,435 @@
+@use "../globals/animations";
+@use "../globals/colours";
+@use "../globals/icons";
+@use "../globals/niceScroll";
+@use "../globals/typography";
+
+.assetsDetailLeftPanel {
+    background-color: colours.$white;
+    height: calc(100vh - 4rem);
+    overflow: auto;
+    width: 26rem;
+
+    .assetsDetailLeftPanelHeader {
+        align-items: center;
+        padding: 0.5rem 1rem;
+
+        .pageHeader {
+            margin-bottom: 0;
+        }
+
+        .linkText {
+            align-items: center;
+        }
+    }
+    
+    .detailProfileContainer {
+        flex-shrink: 0;
+        padding: 0 1rem;
+
+        .picContainer {
+            align-items: center;
+            background-color: colours.$dim;
+            border: 0.1rem solid colours.$powder;
+            display: flex;
+            height: 7.7rem;
+            justify-content: center;
+            position: relative;
+            text-align: center;
+            width: 7.7rem;
+
+            .statusContainer {
+                position: relative;
+                border-radius: 50%;
+                width: 1rem;
+                height: 1rem;
+                margin: -0.7rem -0.2rem auto auto;
+
+                &.ok {
+                    background-color: colours.$green;
+                }
+                
+                &.idle {
+                    background-color: colours.$yellow;
+                }
+                
+                &.nok {
+                    background-color: colours.$red;
+                }
+                
+                &.unavailable {
+                    background-color: colours.$silver;
+                }
+            }
+
+            &::after {
+                background-color: colours.$silver;
+                border: 0.2rem solid colours.$white;
+                border-radius: 50%;
+                bottom: -0.6rem;
+                content: " ";
+                display: inline-block;
+                height: 1.2rem;
+                position: absolute;
+                right: -0.6rem;
+                width: 1.2rem;
+            }
+
+            &.ok::after {
+                background-color: colours.$green;
+            }
+            
+            &.idle::after {
+                background-color: colours.$yellow;
+            }
+
+            &.nok::after {
+                background-color: colours.$red;
+            }
+            
+            &.unavailable::after {
+                background-color: colours.$silver;
+            }
+
+            .potrait {
+                height: 100%;
+                width: auto;
+            }
+
+            .landscape {
+                height: auto;
+                width: 100%;   
+            }
+        }
+
+        .detailProfileInfoContainer {
+            margin: 0 0 0 1rem;
+            flex: 1 1 auto;
+            max-width: 60%;
+            word-wrap: break-word;
+
+            & span {
+                text-transform: capitalize;
+                margin: 0 0 0.5rem 0;
+            }
+
+            .detailProfileInfoAttrContainer {
+                height: 7.2rem;
+                
+                .detailProfileInfoPrimaryAttr {
+                    font-size: 1.2rem;
+                    margin: 0.2rem 0;
+                    text-transform: inherit;
+                }
+            }
+
+            .detailProfileInfoStatusContainer {
+                .detailProfileInfoStatusText {
+                    text-transform: capitalize;
+                    font-style: italic;
+                }
+            }
+
+            .detailEmailAdd {
+                text-transform: none;
+                border-bottom: 0.1rem colours.$steel dotted;
+                display: inline;
+            }
+
+            .detailLastSeen {
+                color: colours.$rollingStone;
+                margin: 0.5rem 0 0 0;
+                font-style: italic;
+            }
+
+            .lastSeenLong {
+              .lastSeenTime, .lastSeenDate {
+                color: colours.$red;
+              }
+            }
+
+            .fieldOperatorActiveStatus {
+              color: colours.$green;
+              font-style: italic;
+              margin-top: 0.5rem;
+            }
+        }
+    }
+
+    .detailInfoContainer {
+        justify-content: space-between;
+
+        & span {
+            margin: 0 0 0.5rem 0;
+        }
+
+        .detailInfoUpdateContainer {
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            margin-top: 1.5rem;
+
+            .detailInfoUpdate.btnLbl {
+                background-color: colours.$blue;
+                color: colours.$white;
+                border-radius: 0.2rem;
+                padding: 0.5rem 1rem;
+                cursor: pointer;
+                text-transform: uppercase;
+            }
+
+            .detailInfoCancel.btnLbl {
+                background-color: colours.$slate;
+                border-radius: 0.2rem;
+                color: white;
+                cursor: pointer;
+                margin-right: 1rem;
+                padding: 0.5rem 1rem;
+                text-transform: uppercase;
+            }
+        }
+        .detailInfoHeaderContainer {
+            margin: 1rem;
+            font-weight: bold;
+        }           
+
+        .linkText {
+            .icon {
+                fill: colours.$blue;
+                height: 1.2rem;
+                margin-right: 0.25rem;
+                width: 1.2rem;
+            }
+        }
+    }
+
+    .viewMoreContainer {
+        padding: 1rem 0 0 1rem;
+
+        .action-sheet {
+            padding: 0.5rem 0;
+        }
+    }
+
+    .detailTagContainer {
+        flex-shrink: 0;
+        padding: 0 1rem;
+
+        .detailTagContainerTitle {
+            margin-right: 1rem;
+        }
+
+        .tagActionSheetContents {
+            width: 18rem;
+        }
+    }
+
+    .detailNotesContainer {
+        flex-shrink: 0;
+        padding: 0 1rem;
+
+        .noteListContainer {
+            .noteContainer {
+                background-color: colours.$dim;
+                margin: 0 0 1rem 0;
+
+                .noteDetail {
+                    padding: 0.5rem;
+                    width: calc(100% - 3.5rem);
+
+                    span {
+                        word-wrap: break-word;
+                    }
+
+                    & span:nth-child(1) {
+                        margin: 0 0 0.5rem 0;
+                    }
+
+                    & span:nth-child(2) {
+                        font-style: italic;
+                        color: colours.$rollingStone;
+                    }
+
+                    .newNoteField {
+                        margin: 0;
+                    }
+                }
+
+                .removeNote, .editNote {
+                    align-items: center;
+                    cursor: pointer;
+
+                    .icon {
+                        fill: colours.$darkGray;
+                        margin-left: 0.25rem;
+                        width: 1.2rem;
+
+                        @extend .easeInOut;
+                    }
+                }
+
+                .icon-trash, .icon-circle-with-cross {
+                    &:hover {
+                        fill: colours.$red;
+                    }
+                }
+
+                .icon-edit:hover {
+                    fill: colours.$blue;
+                }
+
+                .icon-circle-with-tick:hover {
+                    fill: colours.$green;
+                }
+            }
+        }
+
+        .icon {
+            fill: colours.$slate;
+            width: 1.5rem;
+        }
+
+        .noteContainer .icon {
+            margin-right: 0.5rem;
+            width: 1.2rem;
+        }
+
+        .notesBtnContainer {
+            .icon {
+                fill: colours.$white;
+            }
+        }
+    }
+
+    .required svg.requiredAlert {
+        bottom: 1.45rem;
+    }
+}
+
+.pairDetails {
+    .assetsDetailLeftPanel .required svg.requiredAlert {
+        bottom: 0.45rem;
+    }
+
+    .detailInfoRowContainer:hover {
+        background-color: transparent;
+    }
+}
+
+.detailInfoRowContainer {
+    border-bottom: 0.1rem dashed colours.$dim;
+    padding: 0.5rem 1rem;
+
+    @extend .easeInOut;
+
+    &:hover {
+        background-color: colours.$dim;
+    }
+
+    .detailInfoRowLbl {
+        box-sizing: border-box;
+        font-weight: bold;
+        margin: 0;
+        padding-right: 1rem;
+        text-align: left;
+        text-transform: capitalize;
+        width: 11rem;
+
+        &.detailInfoRowLblJustifyPosition {
+            margin: auto;
+        }
+    }
+
+    .detailInfoRowVal {
+        margin: 0;
+        text-align: left;
+        width: calc(100% - 14rem);
+    }
+
+    .requiredAlert {
+        bottom: 1.5rem;                
+    }
+
+    datepicker input{
+        margin-bottom: 0;
+    }
+    ._720kb-datepicker-calendar {
+        right: 0;
+        top: 2.5rem;
+    }
+}
+
+.viewMoreActionSheetContent {
+    background-color: colours.$white;
+    border-top: 0.1rem solid colours.$dim;
+    box-shadow: 0 0 1rem colours.$silver;
+    padding: 1rem;
+    position: absolute;
+    left: 11.5rem;
+    width: auto;
+    z-index: 999;
+
+    &::before {
+        border-color: transparent colours.$white transparent transparent;
+        border-style: solid;
+        border-width: 0.75rem;
+        content: " ";
+        display: inline-block;
+        height: 0;
+        left: -1.3rem;
+        position: absolute;
+        bottom: 1.35rem;
+    }
+
+    .dayCol {
+        width: 4rem;
+        text-transform: capitalize;
+    }
+
+    .startTimeCol, .endTimeCol, .breakStartCol, .breakEndCol {
+        justify-content: center;
+        text-align: center;
+        width: 8rem;
+    }
+
+    .breakDurationCol {
+        text-align: center;
+        width: 8.5rem;
+    }
+
+    .detailInfoTableHeaderContainer {
+        .detailInfoTableHeader {
+            align-items: center;
+            display: flex;
+            font-weight: bold;
+        }
+    }
+
+    .detailInfoTableHeaderContainer, .detailInfoTableRowContainer {
+        padding: 0.5rem 1rem;
+    }
+
+    .detailInfoTableRowContainer {
+        border-top: 0.1rem dashed colours.$powder;
+
+        @extend .easeInOut;
+
+        &:hover {
+            background-color: colours.$dim;
+        }
+    }
+}
+/*
+.mevDetail, .ehtDetails {
+    .assetsDetailLeftPanel .action-sheet {
+        width: 27rem;
+    }
+}
+
+.fieldOperatorDetail {
+    .assetsDetailLeftPanel .action-sheet {
+        width: 35.5rem;
+
+        
+    }
+}*/

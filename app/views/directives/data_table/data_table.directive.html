@@ -1,0 +1,397 @@
+<div class="flexAcross topContainer">
+    <h2 class="contentHeader" ng-repeat="title in data.titleList">{{title | translate}}</h2>
+
+    <button class="btn btnPrimary" ng-repeat="btn in misc.btnList" ng-click="newXXX(btn)" ng-show="data.permissions.create">
+        <svg class="icon icon-circle-with-plus" ng-hide="!!btn.type && btn.type == 'car_park'"> 
+            <use xlink:href="{{::$root.iconPath('icon-circle-with-plus', false)}}"></use>
+        </svg>
+        {{::btn.lbl | translate}}
+    </button>
+</div>
+
+<section class="tableView {{(data.titleList[0]| translate).replace(' ','_')}}" ng-class="{'{{data.type}}' : !!data.type, 'hasLoadMore': data.hasLoadMore}">
+    <div class="tblRow flexStretch tableHeader">
+        <div ng-repeat="header in misc.headerList" ng-class="{'searchOpen':header.isSearchOpen}" class="headerContainer headerLbl {{header.class}}">
+            <div class="nonSearchColContainer" ng-hide="header.isSearchOpen" ng-class="{'required':header.isRequred, 'flexAcross': header.hasHelperText}">
+                <svg class="icon icon-magnifying-glass clickable" ng-if="header.hasSearch" ng-click="openSearchCol(header)">
+                    <use xlink:href="{{::$root.iconPath('icon-magnifying-glass', false)}}"></use>
+                </svg>
+                <span class="lbl {{header.lblClass}}" title="{{header.lbl | translate}}">{{::header.lbl | translate}}</span>
+                <svg class="icon icon-fill-arrow clickable" ng-if="header.hasAscendingDescending" ng-class="{'currentSortCol':misc.sortCol.colName==header.attrName, 'sortDesc':misc.sortCol.order}" ng-click="sortRecordsByCol(header.attrName)">
+                    <use xlink:href="{{::$root.iconPath('icon-fill-arrow', false)}}"></use>
+                </svg>
+                <span class="jobUploadWarningInfo" ng-if="header.hasHelperText && !!header.helperText" tooltips tootltip-title="tip" tooltip-html="{{ header.helperText | translate}}" tooltip-speed="fast" tooltip-class="uploadedJobTooltipContainer" tooltip-try="0" tooltip-hide-trigger="mouseleave" tooltip-show-trigger="mouseover">
+                    <svg class="icon red alert icon-circle-with-i">
+                        <use xlink:href="{{::$root.iconPath('icon-circle-with-i', false)}}"/>
+                    </svg>
+                </span>
+            </div>
+            <input ng-model="header.searchTerm" ng-if="header.hasSearch" ng-show="header.isSearchOpen" ng-blur="closeSearchCol(header)" focus-on="header.isSearchOpen">
+        </div>
+    </div>
+
+    <div class="tableContents scrollbar-inner" ng-nicescroll>
+        <!-- Enforcement Location -->
+        <div class="tblRow flexStretch" ng-if="data.type == 'enforcementLocations'" ng-repeat="val in data.list | filter:misc.searchFilterQuery | orderBy:misc.sortCol.colName:misc.sortCol.order" ng-class="{'tableHighlight': ($index % 2) == 1}">
+            <div class="tblColumn enforcementLocationIdLbl" title="{{::val.id}}">{{val.id}}</div>
+            <div class="tblColumn enforcementLocationNameLbl" title="{{::val.name}}">{{::val.name}}</div>
+            <div class="tblColumn enforcementLocationTypeLbl" title="{{::val.locationType}}">{{::val.locationType}}</div>
+            <div class="tblColumn enforcementLocationLatitudeLbl" title="{{::val.latitude| number:3}}">{{::val.latitude| number:3}}</div>
+            <div class="tblColumn enforcementLocationLongitudeLbl" title="{{::val.longitude| number:3}}">{{::val.longitude| number:3}}</div>
+        </div>
+
+        <!-- Special Events -->
+        <div class="tblRow flexStretch" ng-if="data.type == 'specialEvents'" ng-repeat="val in data.list | filter:misc.searchFilterQuery | orderBy:misc.sortCol.colName:misc.sortCol.order" ng-class="{'tableHighlight': ($index % 2) == 1}">
+            <div class="tblColumn specialEventIdLbl" title="{{::val.id}}">{{val.id}}</div>
+            <div class="tblColumn specialEventNameLbl" title="{{::val.name}}">{{::val.name}}</div>
+            <div class="tblColumn specialEventTypeLbl" title="{{::val.eventType}}">{{::val.eventType}}</div>
+            <div class="tblColumn specialEventActivePeriodLbl" title="{{::val.activePeriod}}">{{::val.activePeriod}}</div>
+            <div class="tblColumn specialEventActivePeriodLbl" title="{{::val.activePeriod}}">{{::val.activePeriodTime}}</div>
+            <div class="tblColumn specialEventActionsLbl">
+                <svg class="icon icon-edit clickable" ng-click="editResource('specialEvent', val.id)" ng-show="data.permissions.update"> 
+                    <use xlink:href="{{::$root.iconPath('icon-edit', false)}}"></use>
+                </svg>
+                <svg class="icon icon-trash clickable" ng-click="deleteSpecialEvent(val.id)" ng-show="data.permissions.delete"> 
+                    <use xlink:href="{{::$root.iconPath('icon-trash', false)}}"></use>
+                </svg>
+            </div>
+        </div>
+
+        <!-- Job Upload -->
+        <div class="tblRow flexStretch jobsList" ng-if="data.type == 'uploadJobList'" ng-repeat="val in data.list | filter:misc.searchFilterQuery | orderBy:misc.sortCol.colName:misc.sortCol.order" ng-class="{'tableHighlight': ($index % 2) == 1}">
+            <div class="flexAcross jobListNameLbl">
+                <div class="jobUploadWarningInfo" ng-if="!rowform.$visible && val.name_error" tooltips tootltip-title="tip" tooltip-html="{{'JOB_UPLOAD.ERROR.GENERIC_MSG' | translate}}" tooltip-speed="fast" tooltip-class="uploadedJobTooltipContainer" tooltip-try="0" tooltip-hide-trigger="mouseleave" tooltip-show-trigger="mouseover">
+                    <svg class="icon red alert icon-circle-with-question">
+                        <use xlink:href="{{::$root.iconPath('icon-circle-with-question', false)}}"/>
+                    </svg>
+                </div>
+                <div editable-text="val.name" e-form="rowform" class="tblColumn" title="{{val.name}}" ng-model="val.name">{{val.name}}</div>
+            </div>
+            <div class="flexAcross jobListLocationTypeLbl">
+                <div class="jobUploadWarningInfo" ng-if="!rowform.$visible && val.locationType_error" tooltips tootltip-title="tip" tooltip-html="{{'JOB_UPLOAD.ERROR.DEPENDENT_FIELD_GENERIC_MSG' | translate}}" tooltip-speed="fast" tooltip-class="uploadedJobTooltipContainer" tooltip-try="0" tooltip-hide-trigger="mouseleave" tooltip-show-trigger="mouseover">
+                    <svg class="icon red alert icon-circle-with-question">
+                        <use xlink:href="{{::$root.iconPath('icon-circle-with-question', false)}}"/>
+                    </svg>
+                </div>
+                <div editable-select="val.locationType" e-form="rowform" class="tblColumn" title="{{showJobLocationType(val)}}" e-ng-options="l.id as l.name for l in data.locationTypeList">{{showJobLocationType(val)}}</div>
+            </div>
+            <div class="flexAcross jobListLocationCodeLbl">
+                <div class="jobUploadWarningInfo" ng-if="!rowform.$visible && val.locationCode_error" tooltips tootltip-title="tip" tooltip-html="{{'JOB_UPLOAD.ERROR.DEPENDENT_FIELD_GENERIC_MSG' | translate}}" tooltip-speed="fast" tooltip-class="uploadedJobTooltipContainer" tooltip-try="0" tooltip-hide-trigger="mouseleave" tooltip-show-trigger="mouseover">
+                    <svg class="icon red alert icon-circle-with-question">
+                        <use xlink:href="{{::$root.iconPath('icon-circle-with-question', false)}}"/>
+                    </svg>
+                </div>
+                <div editable-text="val.locationCode" e-form="rowform" e-formclass="tblRow" class="tblColumn" title="{{val.locationCode}}" ng-model="val.locationCode">{{val.locationCode}}</div>
+            </div>
+            <div class="flexAcross jobListLocationLatitudeLbl">
+                <div class="jobUploadWarningInfo" ng-if="!rowform.$visible && val.latitude_error" tooltips tootltip-title="tip" tooltip-html="{{'JOB_UPLOAD.ERROR.DEPENDENT_FIELD_GENERIC_MSG' | translate}}" tooltip-speed="fast" tooltip-class="uploadedJobTooltipContainer" tooltip-try="0" tooltip-hide-trigger="mouseleave" tooltip-show-trigger="mouseover">
+                    <svg class="icon red alert icon-circle-with-question">
+                        <use xlink:href="{{::$root.iconPath('icon-circle-with-question', false)}}"/>
+                    </svg>
+                </div>
+                <div editable-text="val.latitude" e-form="rowform" e-formclass="tblRow" class="tblColumn" title="{{val.latitude}}" ng-model="val.latitude">{{val.latitude}}</div>
+            </div>
+            <div class="flexAcross jobListLocationLongitudeLbl">
+                <div class="jobUploadWarningInfo" ng-if="!rowform.$visible && val.longitude_error" tooltips tootltip-title="tip" tooltip-html="{{'JOB_UPLOAD.ERROR.DEPENDENT_FIELD_GENERIC_MSG' | translate}}" tooltip-speed="fast" tooltip-class="uploadedJobTooltipContainer" tooltip-try="0" tooltip-hide-trigger="mouseleave" tooltip-show-trigger="mouseover">
+                    <svg class="icon red alert icon-circle-with-question">
+                        <use xlink:href="{{::$root.iconPath('icon-circle-with-question', false)}}"/>
+                    </svg>
+                </div>
+                <div editable-text="val.longitude" e-form="rowform" e-formclass="tblRow" class="tblColumn" title="{{val.longitude}}" ng-model="val.longitude">{{val.longitude}}</div>
+            </div>
+            <div class="flexAcross jobListEnforcementDateLbl">
+                <div class="jobUploadWarningInfo" ng-if="!rowform.$visible && val.enforcementDate_error" tooltips tootltip-title="tip" tooltip-html="{{'JOB_UPLOAD.ERROR.ENFORCEMENT_DATE_FIELD_MSG' | translate}}" tooltip-speed="fast" tooltip-class="uploadedJobTooltipContainer" tooltip-try="0" tooltip-hide-trigger="mouseleave" tooltip-show-trigger="mouseover">
+                    <svg class="icon red alert icon-circle-with-question">
+                        <use xlink:href="{{::$root.iconPath('icon-circle-with-question', false)}}"/>
+                    </svg>
+                </div>
+                <div editable-text="val.enforcementDate" e-form="rowform" e-formclass="tblRow" class="tblColumn" title="{{val.enforcementDate}}" ng-model="val.enforcementDate">{{val.enforcementDate}}</div>
+            </div>
+            <div class="flexAcross jobListActiveTimeSlot1">
+                <div class="jobUploadWarningInfo" ng-if="!rowform.$visible && (val.activeTimeStart1_error || val.activeTimeEnd1_error)" tooltips tootltip-title="tip" tooltip-html="{{'JOB_UPLOAD.ERROR.TIMEFIELDS_MSG' | translate}}" tooltip-speed="fast" tooltip-class="uploadedJobTooltipContainer" tooltip-try="0" tooltip-hide-trigger="mouseleave" tooltip-show-trigger="mouseover">
+                    <svg class="icon red alert icon-circle-with-question">
+                        <use xlink:href="{{::$root.iconPath('icon-circle-with-question', false)}}"/>
+                    </svg>
+                </div>
+                <div editable-text="val.activeTimeStart1" e-form="rowform" class="tblColumn activeTimeStart1Lbl" title="{{val.activeTimeStart1}}" ng-model="val.activeTimeStart1">{{val.activeTimeStart1}}</div>
+                <div editable-text="val.activeTimeEnd1" e-form="rowform" class="tblColumn activeTimeEnd1Lbl" title="{{val.activeTimeEnd1}}" ng-model="val.activeTimeEnd1">{{val.activeTimeEnd1}}</div>
+            </div>
+            <div class="flexAcross jobListActiveTimeSlot2">
+                <div class="jobUploadWarningInfo" ng-if="!rowform.$visible && (val.activeTimeStart2_error || val.activeTimeEnd2_error)" tooltips tootltip-title="tip" tooltip-html="{{'JOB_UPLOAD.ERROR.TIMEFIELDS_MSG' | translate}}" tooltip-speed="fast" tooltip-class="uploadedJobTooltipContainer" tooltip-try="0" tooltip-hide-trigger="mouseleave" tooltip-show-trigger="mouseover">
+                    <svg class="icon red alert icon-circle-with-question">
+                        <use xlink:href="{{::$root.iconPath('icon-circle-with-question', false)}}"/>
+                    </svg>
+                </div>
+                <div editable-text="val.activeTimeStart2" e-form="rowform" class="tblColumn activeTimeStart2Lbl" title="{{val.activeTimeStart2}}" ng-model="val.activeTimeStart2">{{val.activeTimeStart2}}</div>
+                <div editable-text="val.activeTimeEnd2" e-form="rowform" class="tblColumn activeTimeEnd2Lbl" title="{{val.activeTimeEnd2}}" ng-model="val.activeTimeEnd2">{{val.activeTimeEnd2}}</div>
+            </div>
+            <div class="flexAcross jobListActiveTimeSlot3">
+                <div class="jobUploadWarningInfo" ng-if="!rowform.$visible && (val.activeTimeStart3_error || val.activeTimeEnd3_error)" tooltips tootltip-title="tip" tooltip-html="{{'JOB_UPLOAD.ERROR.TIMEFIELDS_MSG' | translate}}" tooltip-speed="fast" tooltip-class="uploadedJobTooltipContainer" tooltip-try="0" tooltip-hide-trigger="mouseleave" tooltip-show-trigger="mouseover">
+                    <svg class="icon red alert icon-circle-with-question">
+                        <use xlink:href="{{::$root.iconPath('icon-circle-with-question', false)}}"/>
+                    </svg>
+                </div>
+                <div editable-text="val.activeTimeStart3" e-form="rowform" class="tblColumn activeTimeStart3Lbl" title="{{val.activeTimeStart3}}" ng-model="val.activeTimeStart3">{{val.activeTimeStart3}}</div>
+                <div editable-text="val.activeTimeEnd3" e-form="rowform" class="tblColumn activeTimeEnd3Lbl" title="{{val.activeTimeEnd3}}" ng-model="val.activeTimeEnd3">{{val.activeTimeEnd3}}</div>
+            </div>
+            <div class="flexAcross jobListDurationLbl">
+                <div class="jobUploadWarningInfo" ng-if="!rowform.$visible && val.duration_error" tooltips tootltip-title="tip" tooltip-html="{{'JOB_UPLOAD.ERROR.DURATION_FIELD_MSG' | translate}}" tooltip-speed="fast" tooltip-class="uploadedJobTooltipContainer" tooltip-try="0" tooltip-hide-trigger="mouseleave" tooltip-show-trigger="mouseover">
+                    <svg class="icon red alert icon-circle-with-question">
+                        <use xlink:href="{{::$root.iconPath('icon-circle-with-question', false)}}"/>
+                    </svg>
+                </div>
+                <div editable-text="val.duration" e-form="rowform" e-formclass="tblRow" class="tblColumn" title="{{val.duration}}" ng-model="val.duration">{{val.duration}}</div>
+            </div>
+            <div class="flexAcross jobListPriorityLbl">
+                <div class="jobUploadWarningInfo" ng-if="!rowform.$visible && val.priorityId_error" tooltips tootltip-title="tip" tooltip-html="{{'JOB_UPLOAD.ERROR.GENERIC_MSG' | translate}}" tooltip-speed="fast" tooltip-class="uploadedJobTooltipContainer" tooltip-try="0" tooltip-hide-trigger="mouseleave" tooltip-show-trigger="mouseover">
+                    <svg class="icon red alert icon-circle-with-question">
+                        <use xlink:href="{{::$root.iconPath('icon-circle-with-question', false)}}"/>
+                    </svg>
+                </div>
+                <div editable-select="val.priorityId" e-form="rowform" e-formclass="tblRow" class="tblColumn" title="{{val.activePeriod}}" e-ng-options="p.id as p.name for p in data.priorities">{{showJobPriority(val)}}</div>
+            </div>
+
+            <div class="tblColumn jobListActionsLbl">
+                <!-- form -->
+                <form class="flexAcross actionButtonsGroup" editable-form name="rowform" ng-show="rowform.$visible">
+                    <button class="actionButton" ng-disabled="rowform.$waiting" title="{{'MISC.SAVE' | translate}}">
+                        <svg class="icon icon-circle-with-tick">
+                            <use xlink:href="{{::$root.iconPath('icon-circle-with-tick', false)}}"/>
+                        </svg>
+                    </button>
+                    <span class="actionButton" ng-disabled="rowform.$waiting" ng-click="rowform.$cancel()" title="{{'MISC.CANCEL' | translate}}">
+                        <svg class="icon icon-circle-with-cross">
+                            <use xlink:href="{{::$root.iconPath('icon-circle-with-cross', false)}}"/>
+                        </svg>
+                    </span>
+                </form>
+
+                <div class="flexAcross actionButtonsGroup" ng-show="!rowform.$visible" title="{{'MISC.EDIT' | translate}}">
+                    <span class="actionButton" ng-click="rowform.$show()">
+                        <svg class="icon icon-edit">
+                            <use xlink:href="{{::$root.iconPath('icon-edit', false)}}"/>
+                        </svg>
+                    </span>
+                    <span class="actionButton" ng-click="deleteJob(val.jobIndex)" title="{{'MISC.DELETE' | translate}}">
+                        <svg class="icon icon-trash">
+                            <use xlink:href="{{::$root.iconPath('icon-trash', false)}}"/>
+                        </svg>
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Unhandled Job Upload Requests -->
+        <div class="tblRow flexStretch" ng-if="data.type == 'unhandledUploadJobs' || data.type == 'unhandledTemplateJobs'" ng-repeat="val in data.list | filter:misc.searchFilterQuery | orderBy:misc.sortCol.colName:misc.sortCol.order" ng-class="{'tableHighlight': ($index % 2) == 1}">
+            <div class="tblColumn unhandledJobReqIdLbl" title="{{::val.id}}">{{val.id}}</div>
+            <div class="tblColumn unhandledJobFileLbl clickable" title="{{::val.name}}" ng-click="loadCallbackData(val.id, data.type)">{{::val.fileName}}</div>
+            <div class="tblColumn unhandledJobTimestampLbl" title="{{::val.createdAt | date:'yyyy-MM-dd HH:mm'}}">{{val.createdAt | date:'yyyy-MM-dd HH:mm'}}</div>
+            <div class="tblColumn unhandledDeleteReqLbl">
+                <span class="actionButton" ng-click="deleteUnhandledReqJob(val.id)" title="{{'MISC.DELETE' | translate}}">
+                    <svg class="icon icon-trash">
+                        <use xlink:href="{{::$root.iconPath('icon-trash', false)}}"/>
+                    </svg>
+                </span>
+            </div>
+            
+        </div>
+
+        <!-- Job Template Upload -->
+        <div class="tblRow flexStretch jobsList" ng-if="data.type == 'uploadJobTemplate'" ng-repeat="val in data.list | filter:misc.searchFilterQuery | orderBy:misc.sortCol.colName:misc.sortCol.order" ng-class="{'tableHighlight': ($index % 2) == 1}">
+            <div class="flexAcross jobListNameLbl">
+                <div class="jobUploadWarningInfo" ng-if="!rowform.$visible && val.name_error" tooltips tootltip-title="tip" tooltip-html="{{'JOB_UPLOAD.ERROR.GENERIC_MSG' | translate}}" tooltip-speed="fast" tooltip-class="uploadedJobTooltipContainer" tooltip-try="0" tooltip-hide-trigger="mouseleave" tooltip-show-trigger="mouseover">
+                    <svg class="icon red alert icon-circle-with-question">
+                        <use xlink:href="{{::$root.iconPath('icon-circle-with-question', false)}}"/>
+                    </svg>
+                </div>
+                <div editable-text="val.name" e-form="rowform" class="tblColumn" title="{{val.name}}" ng-model="val.name">{{val.name}}</div>
+            </div>
+            <div class="flexAcross jobListLocationTypeLbl">
+                <div class="jobUploadWarningInfo" ng-if="!rowform.$visible && val.locationType_error" tooltips tootltip-title="tip" tooltip-html="{{'JOB_UPLOAD.ERROR.DEPENDENT_FIELD_GENERIC_MSG' | translate}}" tooltip-speed="fast" tooltip-class="uploadedJobTooltipContainer" tooltip-try="0" tooltip-hide-trigger="mouseleave" tooltip-show-trigger="mouseover">
+                    <svg class="icon red alert icon-circle-with-question">
+                        <use xlink:href="{{::$root.iconPath('icon-circle-with-question', false)}}"/>
+                    </svg>
+                </div>
+                <div editable-select="val.locationType" e-form="rowform" class="tblColumn" title="{{showJobLocationType(val)}}" e-ng-options="l.id as l.name for l in data.locationTypeList">{{showJobLocationType(val)}}</div>
+            </div>
+            <div class="flexAcross jobListLocationCodeLbl">
+                <div class="jobUploadWarningInfo" ng-if="!rowform.$visible && val.locationCode_error" tooltips tootltip-title="tip" tooltip-html="{{'JOB_UPLOAD.ERROR.DEPENDENT_FIELD_GENERIC_MSG' | translate}}" tooltip-speed="fast" tooltip-class="uploadedJobTooltipContainer" tooltip-try="0" tooltip-hide-trigger="mouseleave" tooltip-show-trigger="mouseover">
+                    <svg class="icon red alert icon-circle-with-question">
+                        <use xlink:href="{{::$root.iconPath('icon-circle-with-question', false)}}"/>
+                    </svg>
+                </div>
+                <div editable-text="val.locationCode" e-form="rowform" e-formclass="tblRow" class="tblColumn" title="{{val.locationCode}}" ng-model="val.locationCode">{{val.locationCode}}</div>
+            </div>
+            <div class="flexAcross jobListLocationLatitudeLbl">
+                <div class="jobUploadWarningInfo" ng-if="!rowform.$visible && val.latitude_error" tooltips tootltip-title="tip" tooltip-html="{{'JOB_UPLOAD.ERROR.DEPENDENT_FIELD_GENERIC_MSG' | translate}}" tooltip-speed="fast" tooltip-class="uploadedJobTooltipContainer" tooltip-try="0" tooltip-hide-trigger="mouseleave" tooltip-show-trigger="mouseover">
+                    <svg class="icon red alert icon-circle-with-question">
+                        <use xlink:href="{{::$root.iconPath('icon-circle-with-question', false)}}"/>
+                    </svg>
+                </div>
+                <div editable-text="val.latitude" e-form="rowform" e-formclass="tblRow" class="tblColumn" title="{{val.latitude}}" ng-model="val.latitude">{{val.latitude}}</div>
+            </div>
+            <div class="flexAcross jobListLocationLongitudeLbl">
+                <div class="jobUploadWarningInfo" ng-if="!rowform.$visible && val.longitude_error" tooltips tootltip-title="tip" tooltip-html="{{'JOB_UPLOAD.ERROR.DEPENDENT_FIELD_GENERIC_MSG' | translate}}" tooltip-speed="fast" tooltip-class="uploadedJobTooltipContainer" tooltip-try="0" tooltip-hide-trigger="mouseleave" tooltip-show-trigger="mouseover">
+                    <svg class="icon red alert icon-circle-with-question">
+                        <use xlink:href="{{::$root.iconPath('icon-circle-with-question', false)}}"/>
+                    </svg>
+                </div>
+                <div editable-text="val.longitude" e-form="rowform" e-formclass="tblRow" class="tblColumn" title="{{val.longitude}}" ng-model="val.longitude">{{val.longitude}}</div>
+            </div>
+            <div class="flexAcross jobListActiveTimeSlot1">
+                <div class="jobUploadWarningInfo" ng-if="!rowform.$visible && (val.activeTimeStart1_error || val.activeTimeEnd1_error)" tooltips tootltip-title="tip" tooltip-html="{{'JOB_UPLOAD.ERROR.TIMEFIELDS_MSG' | translate}}" tooltip-speed="fast" tooltip-class="uploadedJobTooltipContainer" tooltip-try="0" tooltip-hide-trigger="mouseleave" tooltip-show-trigger="mouseover">
+                    <svg class="icon red alert icon-circle-with-question">
+                        <use xlink:href="{{::$root.iconPath('icon-circle-with-question', false)}}"/>
+                    </svg>
+                </div>
+                <div editable-text="val.activeTimeStart1" e-form="rowform" class="tblColumn activeTimeStart1Lbl" title="{{val.activeTimeStart1}}" ng-model="val.activeTimeStart1">{{val.activeTimeStart1}}</div>
+                <div editable-text="val.activeTimeEnd1" e-form="rowform" class="tblColumn activeTimeEnd1Lbl" title="{{val.activeTimeEnd1}}" ng-model="val.activeTimeEnd1">{{val.activeTimeEnd1}}</div>
+            </div>
+            <div class="flexAcross jobListActiveTimeSlot2">
+                <div class="jobUploadWarningInfo" ng-if="!rowform.$visible && (val.activeTimeStart2_error || val.activeTimeEnd2_error)" tooltips tootltip-title="tip" tooltip-html="{{'JOB_UPLOAD.ERROR.TIMEFIELDS_MSG' | translate}}" tooltip-speed="fast" tooltip-class="uploadedJobTooltipContainer" tooltip-try="0" tooltip-hide-trigger="mouseleave" tooltip-show-trigger="mouseover">
+                    <svg class="icon red alert icon-circle-with-question">
+                        <use xlink:href="{{::$root.iconPath('icon-circle-with-question', false)}}"/>
+                    </svg>
+                </div>
+                <div editable-text="val.activeTimeStart2" e-form="rowform" class="tblColumn activeTimeStart2Lbl" title="{{val.activeTimeStart2}}" ng-model="val.activeTimeStart2">{{val.activeTimeStart2}}</div>
+                <div editable-text="val.activeTimeEnd2" e-form="rowform" class="tblColumn activeTimeEnd2Lbl" title="{{val.activeTimeEnd2}}" ng-model="val.activeTimeEnd2">{{val.activeTimeEnd2}}</div>
+            </div>
+            <div class="flexAcross jobListActiveTimeSlot3">
+                <div class="jobUploadWarningInfo" ng-if="!rowform.$visible && (val.activeTimeStart3_error || val.activeTimeEnd3_error)" tooltips tootltip-title="tip" tooltip-html="{{'JOB_UPLOAD.ERROR.TIMEFIELDS_MSG' | translate}}" tooltip-speed="fast" tooltip-class="uploadedJobTooltipContainer" tooltip-try="0" tooltip-hide-trigger="mouseleave" tooltip-show-trigger="mouseover">
+                    <svg class="icon red alert icon-circle-with-question">
+                        <use xlink:href="{{::$root.iconPath('icon-circle-with-question', false)}}"/>
+                    </svg>
+                </div>
+                <div editable-text="val.activeTimeStart3" e-form="rowform" class="tblColumn activeTimeStart3Lbl" title="{{val.activeTimeStart3}}" ng-model="val.activeTimeStart3">{{val.activeTimeStart3}}</div>
+                <div editable-text="val.activeTimeEnd3" e-form="rowform" class="tblColumn activeTimeEnd3Lbl" title="{{val.activeTimeEnd3}}" ng-model="val.activeTimeEnd3">{{val.activeTimeEnd3}}</div>
+            </div>
+            <div class="flexAcross jobListDurationLbl">
+                <div class="jobUploadWarningInfo" ng-if="!rowform.$visible && val.duration_error" tooltips tootltip-title="tip" tooltip-html="{{'JOB_UPLOAD.ERROR.DURATION_FIELD_MSG' | translate}}" tooltip-speed="fast" tooltip-class="tooltipContainer" tooltip-try="0" tooltip-hide-trigger="mouseleave" tooltip-show-trigger="mouseover">
+                    <svg class="icon red alert icon-circle-with-question">
+                        <use xlink:href="{{::$root.iconPath('icon-circle-with-question', false)}}"/>
+                    </svg>
+                </div>
+                <div editable-text="val.duration" e-form="rowform" e-formclass="tblRow" class="tblColumn" title="{{val.duration}}" ng-model="val.duration">{{val.duration}}</div>
+            </div>
+            <div class="flexAcross jobListPriorityLbl">
+                <div class="jobUploadWarningInfo" ng-if="!rowform.$visible && val.priorityId_error" tooltips tootltip-title="tip" tooltip-html="{{'JOB_UPLOAD.ERROR.GENERIC_MSG' | translate}}" tooltip-speed="fast" tooltip-class="uploadedJobTooltipContainer" tooltip-try="0" tooltip-hide-trigger="mouseleave" tooltip-show-trigger="mouseover">
+                    <svg class="icon red alert icon-circle-with-question">
+                        <use xlink:href="{{::$root.iconPath('icon-circle-with-question', false)}}"/>
+                    </svg>
+                </div>
+                <div editable-select="val.priorityId" e-form="rowform" e-formclass="tblRow" class="tblColumn" title="{{val.activePeriod}}" e-ng-options="p.id as p.name for p in data.priorities">{{showJobPriority(val)}}</div>
+            </div>
+
+            <div class="tblColumn jobListActionsLbl">
+                <!-- form -->
+                <form class="flexAcross actionButtonsGroup" editable-form name="rowform" ng-show="rowform.$visible">
+                    <button class="actionButton" ng-disabled="rowform.$waiting" title="{{'MISC.SAVE' | translate}}">
+                        <svg class="icon icon-edit">
+                            <use xlink:href="{{::$root.iconPath('icon-circle-with-tick', false)}}"/>
+                        </svg>
+                    </button>
+                    <span class="actionButton" ng-disabled="rowform.$waiting" ng-click="rowform.$cancel()" title="{{'MISC.CANCEL' | translate}}">
+                        <svg class="icon icon-edit">
+                            <use xlink:href="{{::$root.iconPath('icon-circle-with-cross', false)}}"/>
+                        </svg>
+                    </span>
+                </form>
+
+                <div class="flexAcross actionButtonsGroup" ng-show="!rowform.$visible" title="{{'MISC.EDIT' | translate}}">
+                    <span class="actionButton" ng-click="rowform.$show()">
+                        <svg class="icon icon-edit">
+                            <use xlink:href="{{::$root.iconPath('icon-edit', false)}}"/>
+                        </svg>
+                    </span>
+                    <span class="actionButton" ng-click="deleteJob(val.jobIndex)" title="{{'MISC.DELETE' | translate}}">
+                        <svg class="icon icon-trash">
+                            <use xlink:href="{{::$root.iconPath('icon-trash', false)}}"/>
+                        </svg>
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Assets -->
+        <div class="tblRow flexStretch" ng-if="data.type == 'assets' && data.currentTab=='allMevs'" ng-repeat="val in data.list | filter:misc.searchFilterQuery | orderBy:customOrderBy:misc.sortCol.order" ng-class="{'tableHighlight': ($index % 2) == 1}">
+            <div class="tblColumn assetStatusLbl">
+                <div class="assetStatus green" ng-if="val.status==1" title="{{::val.statusLbl| translate}}"></div>
+                <div class="assetStatus yellow" ng-if="val.status==2" title="{{::val.statusLbl| translate}}"></div>
+                <div class="assetStatus red" ng-if="val.status==3" title="{{::val.statusLbl| translate}}"></div>
+                <div class="assetStatus grey" ng-if="val.status==4 || !val.status" title="{{::val.statusLbl| translate}}"></div>
+            </div>
+            <div class="tblColumn assetNameLbl clickable" title="{{::val.name}}" ng-click="goToPage('root.mev_detail', undefined, undefined, val.id, true)">{{::val.name}}</div>
+            <div class="tblColumn assetPlateNumberLbl" title="{{::val.plateNumber}}">{{::val.plateNumber}}</div>
+            <div class="tblColumn assetBaseLbl" title="{{::val.baseLocation.name | uppercase}}">{{::val.baseLocation.name | uppercase}}</div>
+            <div class="tblColumn assetZoneLbl" title="{{::val.zone.name}}">{{::val.zone.name | uppercase}}</div>
+            <div class="tblColumn assetPairLbl">
+                <span ng-repeat="fo in val.fieldOperators track by $index" ng-click="goToPage('root.fieldOperator_detail', undefined, undefined, fo.id, true)">
+                    <span class="clickable">{{::fo.name}}</span>
+                <span ng-if="$index != val.fieldOperators.length - 1">, </span>
+                </span>
+            </div>
+            <div class="tblColumn assetEhtLbl clickable">
+                <span title="{{::val.eht.name}}" ng-click="goToPage('root.eht_detail', undefined, undefined, val.eht.id, true)">{{::val.eht.name}}</span>
+            </div>
+            <div class="tblColumn assetMileageLbl" title="{{::val.mileage}}">{{::val.mileage}}</div>
+        </div>
+
+        <div class="tblRow flexStretch" ng-if="data.type == 'assets' && data.currentTab=='allFieldOperators'" ng-repeat="val in data.list | filter:misc.searchFilterQuery | orderBy:customOrderBy:misc.sortCol.order" ng-class="{'tableHighlight': ($index % 2) == 1}">
+            <div class="tblColumn assetStatusLbl">
+                <div class="assetStatus green" ng-if="val.status==1" title="{{::val.statusLbl| translate}}"></div>
+                <div class="assetStatus red" ng-if="val.status==3 || !val.status" title="{{::val.statusLbl| translate}}"></div>
+            </div>
+            <div class="tblColumn assetNameLbl clickable" title="{{::val.name}}" ng-click="goToPage('root.fieldOperator_detail', undefined, undefined, val.id, true)">{{::val.name}}</div>
+            <div class="tblColumn assetPairLbl">
+                <span ng-repeat="mev in val.mevs track by $index" ng-click="goToPage('root.mev_detail', undefined, undefined, mev.id, true)">
+                    <span class="clickable">{{::mev.name}}</span>
+                <span ng-if="$index != val.mevs.length - 1">, </span>
+                </span>
+            </div>
+        </div>
+
+        <div class="tblRow flexStretch" ng-if="data.type == 'assets' && data.currentTab=='allEhts'" ng-repeat="val in data.list | filter:misc.searchFilterQuery | orderBy:customOrderBy:misc.sortCol.order" ng-class="{'tableHighlight': ($index % 2) == 1}">
+            <div class="tblColumn assetStatusLbl">
+                <div class="assetStatus green" ng-if="val.status==1" title="{{::val.statusLbl| translate}}"></div>
+                <div class="assetStatus yellow" ng-if="val.status==2" title="{{::val.statusLbl| translate}}"></div>
+                <div class="assetStatus red" ng-if="val.status==3" title="{{::val.statusLbl| translate}}"></div>
+                <div class="assetStatus grey" ng-if="val.status==4 || !val.status" title="{{::val.statusLbl| translate}}"></div>
+            </div>
+            <div class="tblColumn assetNameLbl clickable" title="{{::val.name}}" ng-click="goToPage('root.eht_detail', undefined, undefined, val.id, true)">{{::val.name}}</div>
+            <div class="tblColumn assetMevLbl clickable">
+                <span title="{{::val.mev.name}}" ng-click="goToPage('root.mev_detail', undefined, undefined, val.mev.id, true)">{{::val.mev.name}}</span>
+            </div>
+        </div>
+
+        <div class="tblRow flexStretch" ng-if="data.type == 'assets' && data.currentTab=='allPairs'" ng-repeat="val in data.list | filter:(misc.searchFilterQuery) | orderBy:customOrderBy:misc.sortCol.order" ng-class="{'tableHighlight': ($index % 2) == 1}">
+            <div class="tblColumn assetStatusLbl">
+                <div class="assetStatus green" ng-if="val.status==1" title="{{::val.statusLbl| translate}}"></div>
+                <div class="assetStatus red" ng-if="val.status==3" title="{{::val.statusLbl| translate}}"></div>
+                <div class="assetStatus grey" ng-if="val.status==4 || !val.status" title="{{::val.statusLbl| translate}}"></div>
+            </div>
+            <div class="tblColumn assetMevLbl clickable" title="{{::val.mev.name}}" ng-click="goToPage('root.mev_detail', undefined, undefined, val.mev.id, true)">{{::val.mev.name}}</div>
+            <div class="tblColumn assetFieldOperatorLbl clickable" title="{{::val.fieldOperator.name}}" ng-click="goToPage('root.fieldOperator_detail', undefined, undefined, val.fieldOperator.id, true)">{{::val.fieldOperator.name}}</div>
+            <div class="tblColumn assetEhtLbl clickable" title="{{::val.eht.name}}" ng-click="goToPage('root.eht_detail', undefined, undefined, val.eht.id, true)">{{::val.eht.name}}</div>
+            <div class="tblColumn assetZoneLbl" title="{{::val.mev.zone.name}}">{{::val.mev.zone.name | uppercase}}</div>
+            <div class="tblColumn assetStartDateLbl" title="{{::val.startDate * 1000| date:'dd MMM yyyy'}}">{{val.startDate * 1000| date:'dd MMM yyyy'}}</div>
+            <div class="tblColumn assetEndDateLbl" title="{{::val.endDate * 1000| date:'dd MMM yyyy'}}">{{val.endDate * 1000| date:'dd MMM yyyy'}}</div>
+            <div class="tblColumn assetActionsLbl">
+                <span class="linkText clickable" ng-click="goToPage('root.pair_detail', undefined, undefined, val.id, true)">
+                    {{::'COMMON.ACTIONS.VIEW' | translate}}
+                </span>
+                <svg class="icon icon-trash clickable" ng-click="deletePair(val.id)" ng-show="data.permissions.pairDelete"> 
+                    <use xlink:href="{{::$root.iconPath('icon-trash', false)}}"></use>
+                </svg>
+            </div>
+        </div>
+    </div>
+
+    <div class="flexAcross loadMoreContainer" ng-if="data.hasLoadMore" ng-click="loadMoreData()">
+        <div class="flexAcross loadMoreSubContainer">
+            <svg class="icon icon-refresh-two-arrows loadingIcon" ng-class="{'isLoading': data.loadMoreData.isLoadingMore}">
+                <use xlink:href="{{$root.iconPath('icon-refresh-two-arrows', false)}}"></use>
+            </svg>
+            <div class="loadMoreLbl">{{data.loadMoreData.loadMoreLbl | translate | uppercase}}</div>
+        </div>
+    </div>
+</section>

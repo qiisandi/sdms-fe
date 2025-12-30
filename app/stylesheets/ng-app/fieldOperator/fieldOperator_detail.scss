@@ -1,0 +1,85 @@
+@use "../../globals/animations";
+@use "../../globals/colours";
+@use "../../globals/icons";
+@use "../../globals/niceScroll";
+@use "../../globals/typography";
+
+.fieldOperatorOnlineOfflineStatus {
+    background-color: colours.$whiteAlpha;
+    left: 1.3rem;
+    position: absolute;
+    top: 1.3rem;
+    width: 14rem;
+    z-index: 1;
+
+    .fieldOperatorOnlineOfflineStatusTitle {
+        background-color: colours.$midnight;
+        color: colours.$white;
+        font-size: 1rem;
+        font-weight: bold;
+        margin: 0;
+        padding: 0.3rem 0;
+        text-align: center;
+        text-transform: uppercase;
+    }
+
+    .onlineStatusIcon, .offlineStatusIcon {
+        width: 0.7rem;
+        height: 0.7rem;
+        border-radius: 50%;
+        margin: 0 0.5rem 0 0;
+    }
+
+    .onlineStatusIcon {
+        background-color: colours.$green;
+    }
+
+    .offlineStatusIcon {
+        background-color: colours.$gray;
+    }
+
+    .fieldOperatorOnlineOfflineStatusHeader {
+        align-items: center;
+        justify-content: center;
+    }
+
+    .lastDeviceActivity {
+        padding: 0.5rem;
+        text-align: center;
+    }
+}
+
+.fieldOperatorDetailMapViewContainer {
+    height: 50%;
+    position: relative;
+    width: 100%;
+}
+
+.liveView {
+    border: 0.1rem solid colours.$powder;
+    height: calc(100% - 2.85rem);
+    width: 100%;
+    position: relative;
+}
+
+.fieldOperatorDetailInfoContainer {
+    flex-shrink: 0;
+	padding: 0 1.56rem 0 1.56rem;
+	& span {
+		margin: 0 0 0.5rem 0;
+        width: 50%;
+	}
+	.leftContainer {
+		text-transform: capitalize;
+		font-weight: bold;
+	}
+	.rightContainer {
+		margin: 0 0 0 1.5rem;
+	}
+}
+
+.fieldOperatorReviewContainer {
+    text-transform: capitalize;
+	padding: 0 1.56rem 0 1.56rem;
+	flex: 0.25 1 0;
+}

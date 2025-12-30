@@ -1,0 +1,27 @@
+
+@use "../../globals/animations";
+@use "../../globals/colours";
+@use "../../globals/icons";
+@use "../../globals/niceScroll";
+@use "../../globals/typography";
+
+.signatureTooltip {
+    width: auto !important;
+    .signatureTitle{
+        font-weight: bold;
+        margin-bottom: 1em;
+    }
+    .signatureContainer{
+        text-align: center;
+    }
+    .eventLogsTblRowContainer .icon-imagePlaceholder{
+        vertical-align: middle;
+        width: 2em;
+        stroke-width: 2px;
+    }
+}
+
+// to hide the tooltip caret sgadow
+._720kb-tooltip-caret::after {
+    display: none;
+}

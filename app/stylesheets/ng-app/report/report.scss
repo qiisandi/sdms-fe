@@ -1,0 +1,154 @@
+@use "../../globals/animations";
+@use "../../globals/colours";
+@use "../../globals/icons";
+@use "../../globals/niceScroll";
+@use "../../globals/typography";
+
+.reportContainer {
+    background-color: colours.$mystic;
+    height: 100%;
+
+    .pageHeader {
+        margin-right: 2rem;
+    }
+
+    .storedReportsTblContainer {
+        margin-top: 1rem;
+        
+        .storedReportsTblHeadersContainer {
+            padding: 1em;
+            background-color: colours.$powder;
+            .storedReportsTblHeader {
+                text-transform: capitalize;
+                font-weight: bold;
+                &:not(:first-of-type) {
+                    text-align: center;
+                }
+            }
+        }
+
+        .storedReportsTblBodyContainer {
+            height: calc(100vh - 16.2rem);
+            overflow-y: auto;
+            .storedReportTblRowContainer {
+                background-color: colours.$dim;
+                padding: 1em;
+                transition: all 0.5s ease;
+
+                &:hover {
+                    background-color: colours.$pale;
+                }
+
+                &.highlight {
+                    background-color: colours.$white;
+                    color: colours.$black;
+                    border: none;
+                    cursor: default;
+                    text-decoration: none;
+                }
+
+                .reportActionColContainer.storedReportsTblCell {
+                    .icon {
+                        cursor: pointer;
+                        fill: colours.$steel;
+                        height: 1.5rem;
+                        margin: 0 0.5rem;
+                        transition: all 0.5s ease;
+                        width: 1.5em;
+
+                        &:hover {
+                            fill: colours.$blue;
+                        }
+
+                        &.icon-trash:hover {
+                            fill: colours.$red;
+                        }
+                    }
+                }
+            }
+        }
+
+        .nameLabel, .nameColContainer {
+            box-sizing: border-box;
+            max-width: 26rem;
+            overflow: hidden;
+            padding-right: 2rem;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            width: calc(100% - 64rem);
+        }
+
+        .generatedOnLabel, .dateGenereatedColContainer {
+            width: 10rem;
+        }
+
+        .dateRangeLabel, .dateRangeColContainer, .typeLabel, .generatedByColContainer {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            width: 15rem;
+        }
+
+        .fileSizeLabel, .fileSizeColContainer {
+            width: 10rem;
+        }
+
+        .fileScopeLabel, .reportScope {
+            width: 8rem;
+        }
+
+        .reportScope {
+            text-align: center;
+            text-transform: uppercase;
+        }
+
+        .actionBar, .reportActionColContainer {
+            align-items: center;
+            justify-content: flex-end;
+            width: 9rem;
+        }
+    }
+
+    .storedReportsTblHeadersContainer {
+    	font-weight: bold;
+    	.headerContainer {
+    		&.searchOpen {
+                margin-top: -0.5em;
+                margin-bottom: -0.5em;
+            }
+    		svg.icon-magnifying-glass {
+    		    fill: colours.$midnight;
+    		    width: 2em;
+    		    height: 1.2em;
+    		    vertical-align: middle;
+    		}
+    		.lbl {
+    			text-transform: capitalize;
+    		}
+    		svg.icon-fill-arrow {
+    		    fill: colours.$white;
+                height: 1.2rem;
+                margin-right: 0.2rem;
+    		    vertical-align: middle;
+    		    width: 1.2rem;
+                @extend .easeInOut;
+
+    		    &.currentSortCol {
+                    fill: colours.$blue;
+
+                    &.sortDesc {
+                        @extend .rotate180;
+                    }
+                }
+    		}
+    		input {
+                padding: 0.5em;
+                width: 10em;
+                border: none;
+                &:focus {
+                    outline: none;
+                }
+            }
+    	}
+    }
+}

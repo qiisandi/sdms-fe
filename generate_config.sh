@@ -1,0 +1,16 @@
+#!/bin/bash
+
+## Script to replace environment config variables
+
+APP_EXAMPLE_CONFIG='config/env.example.json'
+APP_ACTUAL_CONFIG='config/env.json'
+
+rm -rf ${APP_ACTUAL_CONFIG}
+
+sed "s^<API_BASE_URL>^$API_BASE_URL^g; s^<MAP_URL_DAY>^$MAP_URL_DAY^g; s^<SSO_REDIRECT_URL>^$SSO_REDIRECT_URL^g" ${APP_EXAMPLE_CONFIG} > ${APP_ACTUAL_CONFIG}
+
+
+MF_CONFIG_EXAMPLE='config/MANIFEST.MF.sample'
+MF_CONFIG_FINAL='config/MANIFEST.MF'
+
+sed "s^<WEBLOGIC_APPLICATION_VERSION>^$WEBLOGIC_APPLICATION_VERSION^" ${MF_CONFIG_EXAMPLE} > ${MF_CONFIG_FINAL}

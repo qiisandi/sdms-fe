@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>MEV Scheduler</title>
+    <meta name="description" content="" />
+    <meta http-equiv="X-UA-Compatible" content="IE=11" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0,"
+    />
+    <!-- Place favicon.ico and apple-touch-icon.png in the root directory -->
+    <link href="favicon.ico" rel="icon" type="image/x-icon" />
+
+    <!-- build:css(.) styles/vendor.css -->
+    <!-- bower:css -->
+    <link rel="stylesheet" href="bower_components/ts-angular-tooltips/dist/angular-tooltips.min.css" />
+    <link rel="stylesheet" href="bower_components/angular-xeditable/dist/css/xeditable.css" />
+    <link rel="stylesheet" href="bower_components/angularjs-datepicker/dist/angular-datepicker.min.css" />
+    <link rel="stylesheet" href="bower_components/c3/c3.css" />
+    <!-- endbower -->
+    <!-- endbuild -->
+
+    <!-- build:css(.tmp) styles/main.css -->
+    <link rel="stylesheet" type="text/css" href="stylesheets/main.css" />
+    <!-- endbuild -->
+  </head>
+  <script type="text/javascript">
+    var SDMS = SDMS || {};
+    SDMS.basePath = "ENV.basePath";
+    SDMS.apiBaseUrl = "ENV.apiBaseUrl";
+    SDMS.mapUrlDay = "ENV.mapUrlDay";
+    SDMS.ssoRedirectUrl = "ENV.ssoRedirectUrl";
+    SDMS.appVersion = "1.2.6";
+  </script>
+  <body class="disableTxtSelect" ng-app="app">
+    <div class="mainContainer" ui-view="main"></div>
+
+    <!-- build:js(.) scripts/vendor.js -->
+    <!-- bower:js -->
+    <script src="bower_components/angular/angular.js"></script>
+    <script src="bower_components/angular-ui-router/release/angular-ui-router.js"></script>
+    <script src="bower_components/angular-sanitize/angular-sanitize.js"></script>
+    <script src="bower_components/ts-angular-tooltips/dist/angular-tooltips.min.js"></script>
+    <script src="bower_components/viewport-units-buggyfill/viewport-units-buggyfill.js"></script>
+    <script src="bower_components/viewport-units-buggyfill/viewport-units-buggyfill.hacks.js"></script>
+    <script src="bower_components/tether/tether.js"></script>
+    <script src="bower_components/fastclick/lib/fastclick.js"></script>
+    <script src="bower_components/angular-animate/angular-animate.js"></script>
+    <script src="bower_components/hammerjs/hammer.js"></script>
+    <script src="bower_components/foundation-apps/dist/js/foundation-apps.js"></script>
+    <script src="bower_components/foundation-apps/dist/js/foundation-apps-templates.js"></script>
+    <script src="bower_components/angular-xeditable/dist/js/xeditable.js"></script>
+    <script src="bower_components/angularjs-datepicker/dist/angular-datepicker.min.js"></script>
+    <script src="bower_components/ng-file-upload/ng-file-upload.js"></script>
+    <script src="bower_components/ng-file-upload-shim/ng-file-upload-shim.js"></script>
+    <script src="bower_components/angular-translate/angular-translate.js"></script>
+    <script src="bower_components/angular-translate-loader-static-files/angular-translate-loader-static-files.js"></script>
+    <script src="bower_components/moment/moment.js"></script>
+    <script src="bower_components/moment-timezone/builds/moment-timezone-with-data-2012-2022.js"></script>
+    <script src="bower_components/angular-openlayers-directive/dist/angular-openlayers-directive.min.js"></script>
+    <script src="bower_components/angular-mocks/angular-mocks.js"></script>
+    <script src="bower_components/d3/d3.js"></script>
+    <script src="bower_components/c3/c3.js"></script>
+    <script src="bower_components/angular-cookies/angular-cookies.js"></script>
+    <script src="bower_components/svgxuse/svgxuse.js"></script>
+    <!-- endbower -->
+    <!-- endbuild -->
+
+    <!-- build:js({.tmp,app}) scripts/scripts.js -->
+    <script src="libs/ol3.js"></script>
+    <script src="libs/animatedclusterlayer.js"></script>
+    <script src="libs/ol3-layerswitcher.js"></script>
+    <script src="libs/ol3-popup.js"></script>
+    <script src="libs/proj4-src.js"></script>
+    <script src="scripts/core/calendarLib/jquery/jquery.min.js"></script>
+    <script src="scripts/core/calendarLib/jqueryui/jquery-ui.custom.min.js"></script>
+    <script src="scripts/core/calendarLib/moment/moment.min.js"></script>
+    <script src="scripts/core/calendarLib/fullcalendar.js"></script>
+    <script src="scripts/core/calendarLib/scheduler.js"></script>
+    <script src="scripts/core/niceScroller/nice-scroller.js"></script>
+    <script src="scripts/core/templates.js"></script>
+    <script src="scripts/templateCache.js"></script>
+    <script src="scripts/core/core.js"></script>
+    <script src="scripts/core/components/common_service.js"></script>
+    <script src="scripts/core/components/config.provider.js"></script>
+    <script src="scripts/core/components/custom_filters.js"></script>
+    <script src="scripts/core/components/events_service.js"></script>
+    <script src="scripts/core/components/httpRequests_service.js"></script>
+    <script src="scripts/core/components/logHelper.provider.js"></script>
+    <script src="scripts/core/components/session_service.js"></script>
+    <script src="scripts/core/components/tags_service.js"></script>
+    <script src="scripts/core/components/translationHelper.provider.js"></script>
+    <script src="scripts/core/filters/humanizeDuration.js"></script>
+    <script src="scripts/core/ieSupport/jsSupport.js"></script>
+    <script src="scripts/directives/directives.js"></script>
+    <script src="scripts/core/directives/auto_next.js"></script>
+    <script src="scripts/core/directives/datepickerPatch.js"></script>
+    <script src="scripts/core/directives/focusOn.js"></script>
+    <script src="scripts/core/directives/tabindexAction.js"></script>
+    <script src="scripts/core/directives/tabIndex.js"></script>
+    <script src="scripts/core/directives/formatDate.js"></script>
+    <script src="scripts/core/directives/niceScroller.js"></script>
+    <script src="scripts/core/directives/onPressCtrlA.js"></script>
+    <script src="scripts/core/directives/onPressEnter.js"></script>
+    <script src="scripts/core/directives/restrict_input.js"></script>
+    <script src="scripts/directives/add_location/add_location_directive.js"></script>
+    <script src="scripts/directives/add_location/add_location_directive_service.js"></script>
+    <script src="scripts/directives/alert_list/alertlist_directive.js"></script>
+    <script src="scripts/directives/asset_job_list/asset_job_list_directive.js"></script>
+    <script src="scripts/directives/assign_job_list/assign_job_list_directive.js"></script>
+    <script src="scripts/directives/assign_job_list/assign_job_list_directive_service.js"></script>
+    <script src="scripts/directives/assign_pair/assign_pair_directive.js"></script>
+    <script src="scripts/directives/assign_pair/assign_pair_directive_service.js"></script>
+    <script src="scripts/directives/data_table/data_table_directive.js"></script>
+    <script src="scripts/directives/data_table/data_table_directive_service.js"></script>
+    <script src="scripts/directives/dropdown/dropdown_directive.js"></script>
+    <script src="scripts/directives/dropdown/dropdown_directive_service.js"></script>
+    <script src="scripts/directives/field_operator_pair_modal/field_operator_pair_modal_directive.js"></script>
+    <script src="scripts/directives/field_operator_pair_modal/field_operator_pair_modal_directive_service.js"></script>
+    <script src="scripts/directives/job_list/joblist_directive.js"></script>
+    <script src="scripts/directives/job_notes/job_notes_directive.js"></script>
+    <script src="scripts/directives/job_notes/job_notes_directive_service.js"></script>
+    <script src="scripts/directives/job_upload/job_upload_directive.js"></script>
+    <script src="scripts/directives/job_upload/job_upload_directive_service.js"></script>
+    <script src="scripts/directives/map/map_directive.js"></script>
+    <script src="scripts/directives/map/map_directive_service.js"></script>
+    <script src="scripts/directives/map_multiple_shapes/map_multiple_shapes_directive.js"></script>
+    <script src="scripts/directives/map_point/map_point_directive.js"></script>
+    <script src="scripts/directives/map_point/singaporeBoundary.js"></script>
+    <script src="scripts/directives/map_polygon/map_polygon_directive.js"></script>
+    <script src="scripts/directives/new_asset_form/new_asset_form_directive.js"></script>
+    <script src="scripts/directives/new_asset_form/new_asset_form_directive_service.js"></script>
+    <script src="scripts/directives/new_job_form/new_job_form_directive.js"></script>
+    <script src="scripts/directives/session_timeout/session_timeout.js"></script>
+    <script src="scripts/directives/tag_modal/tag_modal_directive.js"></script>
+    <script src="scripts/directives/tag_modal/tag_modal_directive_service.js"></script>
+    <script src="scripts/directives/tag_popup/tag_popup_directive.js"></script>
+    <script src="scripts/directives/tag_popup/tag_popup_directive_service.js"></script>
+    <script src="scripts/root/root.js"></script>
+    <script src="scripts/root/root_controller.js"></script>
+    <script src="scripts/root/root_service.js"></script>
+    <script src="scripts/asset/asset.js"></script>
+    <script src="scripts/asset/asset_controller.js"></script>
+    <script src="scripts/asset/asset_service.js"></script>
+    <script src="scripts/settings/settings.js"></script>
+    <script src="scripts/settings/settings_controller.js"></script>
+    <script src="scripts/settings/settings_service.js"></script>
+    <script src="scripts/auditLog/audit_log_controller.js"></script>
+    <script src="scripts/auditLog/audit_log_detail_controller.js"></script>
+    <script src="scripts/auditLog/audit_log_service.js"></script>
+    <script src="scripts/autoScheduleView/autoScheduleView.js"></script>
+    <script src="scripts/autoScheduleView/autoScheduleView_controller.js"></script>
+    <script src="scripts/autoScheduleView/autoScheduleView_service.js"></script>
+    <script src="scripts/calendarView/calendarView.js"></script>
+    <script src="scripts/calendarView/calendarView_controller.js"></script>
+    <script src="scripts/calendarView/calendarView_service.js"></script>
+    <script src="scripts/closedJobs/closedJobs.js"></script>
+    <script src="scripts/closedJobs/closedJobs_controller.js"></script>
+    <script src="scripts/closedJobs/closedJobs_service.js"></script>
+    <script src="scripts/dashboard/dashboard.js"></script>
+    <script src="scripts/dashboard/dashboard_controller.js"></script>
+    <script src="scripts/dashboard/dashboard_service.js"></script>
+    <script src="scripts/eht/eht.js"></script>
+    <script src="scripts/eht/eht_create_controller.js"></script>
+    <script src="scripts/eht/eht_detail_controller.js"></script>
+    <script src="scripts/eht/eht_service.js"></script>
+    <script src="scripts/enforcementLocation/enforcementLocation.js"></script>
+    <script src="scripts/enforcementLocation/enforcementLocation_service.js"></script>
+    <script src="scripts/enforcementLocation/updateRegularEnfLocation_controller.js"></script>
+    <script src="scripts/fieldOperator/fieldOperator.js"></script>
+    <script src="scripts/fieldOperator/fieldOperator_create_controller.js"></script>
+    <script src="scripts/fieldOperator/fieldOperator_detail_controller.js"></script>
+    <script src="scripts/fieldOperator/fieldOperator_service.js"></script>
+    <script src="scripts/history/history.js"></script>
+    <script src="scripts/history/history_controller.js"></script>
+    <script src="scripts/history/history_service.js"></script>
+    <script src="scripts/jobs/jobs.js"></script>
+    <script src="scripts/jobs/jobs_controller.js"></script>
+    <script src="scripts/jobs/jobs_create_controller.js"></script>
+    <script src="scripts/jobs/jobs_detail_controller.js"></script>
+    <script src="scripts/jobs/jobs_service.js"></script>
+    <script src="scripts/jobsHistory/job_history_detail_controller.js"></script>
+    <script src="scripts/jobsHistory/jobs_history_controller.js"></script>
+    <script src="scripts/jobsHistory/jobs_history_services.js"></script>
+    <script src="scripts/mapView/mapView.js"></script>
+    <script src="scripts/mapView/mapView_controller.js"></script>
+    <script src="scripts/mapView/mapView_service.js"></script>
+    <script src="scripts/mev/mev.js"></script>
+    <script src="scripts/mev/mev_create_controller.js"></script>
+    <script src="scripts/mev/mev_detail_controller.js"></script>
+    <script src="scripts/mev/mev_service.js"></script>
+    <script src="scripts/pair/pair.js"></script>
+    <script src="scripts/pair/pair_detail_controller.js"></script>
+    <script src="scripts/pair/pair_service.js"></script>
+    <script src="scripts/report/report.js"></script>
+    <script src="scripts/report/report_controller.js"></script>
+    <script src="scripts/report/report_service.js"></script>
+    <script src="scripts/specialEvent/specialEvent.js"></script>
+    <script src="scripts/specialEvent/specialEvent_controller.js"></script>
+    <script src="scripts/specialEvent/specialEvent_create_controller.js"></script>
+    <script src="scripts/specialEvent/specialEvent_service.js"></script>
+    <script src="scripts/ssoLogin/ssoLogin.js"></script>
+    <script src="scripts/ssoLogin/ssoLogin_controller.js"></script>
+    <script src="scripts/ssoLogin/ssoLogin_service.js"></script>
+    <script src="scripts/trackingHistory/tracking_history_controller.js"></script>
+    <script src="scripts/trackingHistory/tracking_history_service.js"></script>
+    <script src="scripts/app.js"></script>
+    <!-- endbuild -->
+  </body>
+</html>

@@ -1,0 +1,115 @@
+@use "../../globals/animations";
+@use "../../globals/colours";
+@use "../../globals/icons";
+@use "../../globals/niceScroll";
+@use "../../globals/typography";
+
+.erpLogoContaonerUnlocking {
+    border-bottom: 0.1rem dashed colours.$powder;
+    margin-bottom: 1rem;
+    padding-bottom: 1rem;
+    text-align: center;
+    svg#erpLogo {
+        width: 200px;
+    }
+}
+
+.welcomeMessage, .connectingMessage {
+    text-align: center;
+}
+
+.welcomeMessage {
+    font-size: 1.8rem;
+}
+
+.connectingMessage {
+    font-size: 1.2rem;
+    margin-top: 2rem; 
+
+    &.locked {
+        color: colours.$slate;
+    }
+
+    &.unlocked {
+        color: colours.$aquamarine;
+        font-weight: bold;
+    }
+}
+
+.ssoConnecting {
+    position: relative;
+    height: 15rem;
+    width: 15rem;
+    margin: 2rem auto;
+}
+
+.unlockingIcon {
+    position: absolute;
+    top: calc(50% - 5rem);
+    left: calc(50% - 5rem);
+
+    .icon {
+        height: 10rem;
+        fill: colours.$lightGolden;
+        width: 10rem;
+
+        &.icon-unlock {
+            fill: colours.$green;
+            @extend .easeInOut;
+        }
+    }
+}
+
+.unlocking {
+    border-color: colours.$red colours.$blue colours.$yellow colours.$green;
+    border-radius: 50%;
+    border-style: solid;
+    border-width: 0.5rem;
+    display: inline-block;
+    height: 15rem;
+    width: 15rem;
+
+    -webkit-animation: connecting 1s infinite linear;
+    -moz-animation: connecting 1s infinite linear;
+    -o-animation: connecting 1s infinite linear;
+    animation: connecting 1s infinite linear;
+
+    @extend .easeInOut;
+
+    &.ssoUnlocked {
+        border-color: colours.$green;
+    }
+}
+
+@-webkit-keyframes connecting {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+@-moz-keyframes connecting {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+@-o-keyframes connecting {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+@keyframes connecting {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}

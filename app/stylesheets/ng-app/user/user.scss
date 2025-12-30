@@ -1,0 +1,83 @@
+@use "../../globals/animations";
+@use "../../globals/colours";
+@use "../../globals/icons";
+@use "../../globals/niceScroll";
+@use "../../globals/typography";
+
+.allXxxContainer {
+    height: 100%;
+
+    .leftContainer {
+        background-color: colours.$white;
+        width: 15rem;
+
+        .pageHeader {
+            border-bottom: 0.1rem solid colours.$powder;
+            margin-bottom: 0;
+            padding: 1rem 0 1rem 1rem;
+        }
+
+        .subSubMenuListContainer {
+            .subSubmenuContainer {
+                border-bottom: 0.1rem solid colours.$mischka;
+                font-weight: bold;
+                padding: 1rem;
+                @extend .easeInOut;
+
+                .subSubmenuLbl {
+                    margin: auto;
+                    text-transform: uppercase;
+                }
+
+                .noOfRecords {
+                    border-radius: 0.3rem;
+                    margin: 0 0 0 1rem;
+                    padding: 0.4rem;
+                    background-color: colours.$blue;
+                    color: colours.$white;
+                }
+
+                &:hover {
+                    background-color: colours.$blue;
+                    color: colours.$white;
+                    .noOfRecords {
+                        background-color: colours.$white;
+                        color: colours.$blue;
+                    }
+                }
+            }
+
+            .isActive {
+                .noOfRecords {
+                    background-color: colours.$white;
+                    color: colours.$blue;
+                }
+            }
+        }
+
+        .isActive {
+            background-color: colours.$blue;
+            color: colours.$white;            
+        }
+    }
+
+    .rightContainer {
+        flex-grow: 1;
+        padding: 0 1rem;
+        width: calc(100% - 15rem);
+
+        .topContainer {
+            padding-top: 1rem;
+        }
+
+        .tableContents {
+            height: calc(100vh - 12.25rem);
+        }
+    }
+    
+    .hasLoadMore {
+        .tableContents {
+            height: calc(100vh - 15.25rem);
+        }
+    }
+}

@@ -1,0 +1,166 @@
+@use "../../globals/animations";
+@use "../../globals/colours";
+@use "../../globals/icons";
+@use "../../globals/niceScroll";
+@use "../../globals/typography";
+
+.searchViewTabsContainer {
+    .searchContainer {            
+        border: 0.1rem solid colours.$powder;
+        background-color: colours.$white;
+        margin-right: 2rem;
+
+        .iconContainer {
+            margin: 0.4rem 0.5rem 0 0;
+
+            .icon {
+                fill: colours.$nobel;
+            }
+        }
+    }
+
+    .viewTabsContainer {
+        justify-content: space-between;
+        margin-right: 1rem;
+
+        .viewTabContainer {
+            background-color: colours.$grayChateau;
+            margin-right: 0.15rem;
+            opacity: 0.3;
+            padding: 0.3rem 0.5rem 0;
+            @extend .easeInOut;
+
+            &:hover, &.currentlySelected {
+                background-color: colours.$midnight;
+                cursor: pointer;
+                opacity: 1.0;
+                
+                .icon {
+                    fill: colours.$white;
+                }
+            }
+
+            .icon {
+                @extend .easeInOut;
+            }
+        }
+    }
+
+    .addNew {
+        .icon-add {
+            margin-right: 0.5rem;
+        }
+    }
+}
+
+.listViewContainer {
+    .listViewStatusTabsContainer {
+        color: colours.$slate;
+        margin-bottom: 1rem;
+        text-transform: uppercase;
+
+        .listViewStatusTabContainer {
+            border-bottom: 0.35rem solid transparent;
+            color: colours.$nobel;
+            font-size: 1.08rem;
+            margin-right: 2.5rem;
+            padding-bottom: 0.5rem;
+            @extend .easeInOut;
+            
+            &:hover, &.currentlySelected, &.active {
+                border-bottom-color: colours.$blue;
+                color: colours.$midnight;
+                cursor: pointer;
+            }
+            &.active {
+                cursor: default;
+            }  
+        }
+    }
+
+    .alertLegendContainer {
+        width: 30%;
+
+        .alertTypeContainer {
+            padding: 1.5rem 0 0.5rem 0;
+            margin: 0 1rem 0 0;
+
+            .alertTypeIcon {
+                height: 1rem;
+                width: 1rem;
+                border-radius: 50%;                        
+            }
+
+            .highAlertIcon {
+                background-color: colours.$salmon;
+            }
+
+            .mediumAlertIcon {
+                background-color: colours.$mango;
+            }
+
+            .normalAlertIcon {
+                background-color: colours.$green;
+            }
+
+            .alertTypeLbl {
+                text-transform: uppercase;
+                margin: 0 0 0 0.2rem;
+            }
+        }
+    }
+}
+
+.listViewJobsMainContainer {
+    .loadMoreContainer {
+        border-top: 0.2rem solid colours.$mystic;
+    }
+}
+
+.jobAccordionContainer {
+    .accordionElementContainer {
+        flex-shrink: 0;
+        margin-top: 0.5rem;
+        .accordionTitle {
+            border-color: transparent;
+            background-color: colours.$white;
+            padding: 0.5rem 1rem;
+            cursor: pointer;
+            justify-content: space-between;
+
+            &:hover {
+                background-color: colours.$white;
+            }
+
+            .badgePrimary {
+                margin-right: 1rem;
+            }
+
+            svg.icon-arrow {
+                fill: colours.$blue;
+                height: 1rem;
+                stroke: colours.$blue;
+                width: 1rem;
+                @extend .easeInOut;
+            }
+        }
+
+        .accordionTitleHeader {
+            color: colours.$paleSky;
+            font-size: 1rem;
+            font-weight: 700;
+            margin: 0;
+            text-transform: capitalize;
+        }
+    }        
+}
+
+.viewTabTooltipContainer {
+    &[style] {
+        visibility: hidden !important;
+        text-transform: capitalize;
+    }
+    &._720kb-tooltip._720kb-tooltip-open[style] {
+        visibility: visible !important;
+    }
+}

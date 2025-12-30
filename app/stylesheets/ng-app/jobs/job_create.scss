@@ -1,0 +1,407 @@
+@use "../../globals/animations";
+@use "../../globals/colours";
+@use "../../globals/icons";
+@use "../../globals/niceScroll";
+@use "../../globals/typography";
+
+.jobCreateContainer {
+    height: 100%;
+    & input {
+        border: 0.08rem solid colours.$powder;
+        color: colours.$midnight;
+        margin: 0;
+        width: 100%;
+        @include typography.generalTxt;
+    }
+    .jobCreateLeftContainer {
+        background-color: colours.$white;
+        width: 15rem;
+        .pageHeader {
+            padding: 1.5rem 0 0 1.5rem;
+        }
+        .jobTitleContainer {
+            border-bottom: 0.08rem solid colours.$grey;
+            padding: 1rem 0 1rem 1.5rem;
+        }
+        .newJobContainer {
+            align-items: center;
+            border-bottom: 0.08rem solid colours.$grey;
+            cursor: pointer;
+            padding: 0.77rem 0 0.77rem 1.54rem;
+            @extend .easeInOut;
+
+            &:hover, &.isActive {
+                background-color: colours.$blue;
+                .icon {
+                    fill: colours.$white;
+                }
+                .iconLbl {
+                    color: colours.$white;
+                }
+            }
+            .icon {
+                fill: colours.$darkGray;
+            }
+            .iconLbl {
+                text-transform: uppercase;
+                margin: auto 0.92rem;
+                @include typography.generalTxt;
+                color: colours.$midnight;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+                width: 11.85rem;
+               
+                & + .iconContainer .icon {
+                    height: 1.2rem;
+                    fill: colours.$white;
+                    margin-top: 7px;
+                    width: 1.2rem;
+                }
+            }
+            
+            &.isActive .iconLbl {
+                color: colours.$white;
+            }
+        }
+        .individualJobsListContainer {
+            .newJobContainer {
+                flex-shrink: 0;
+              
+                .deleteTemplateIconContainer .icon {
+                    display: none;
+                }             
+
+                &:hover {
+                    .deleteTemplateIconContainer .icon {
+                        display: block;
+                    }
+                }
+                
+                .newTemplateInputFieldContainer {
+                    width: auto;
+                }
+            }
+            
+        }
+    }
+    .jobCreateRightContainer {
+        height: calc( 100vh - 4rem);
+        width: calc(100% - 15rem);
+
+        .contentHeader {
+            margin: 1rem 1rem 0.5rem;
+        }
+
+        .topPartContainer {
+            background-color: colours.$dim;
+            .selectCustomerContainer {
+                border-right: 1px solid colours.$mischka;
+                padding: 1rem;
+                position: relative;
+                .custDetailLabel {
+                    text-transform: capitalize;
+                    font-weight: bold;
+                    font-size: 1.2rem;
+                    color: colours.$rollingStone;
+                    padding-bottom: 0.5rem;
+                }
+                .custInputSectionContainer {
+                    .inputContainer {
+                        position: relative;
+                        .iconContainer {
+                            width: 1.2rem;
+                            height: 1.2rem;
+                            position: absolute;
+                            right: 3%;
+                            top: 25%;
+                            bottom: 25%;
+                            .icon {
+                                fill: colours.$darkGray;
+                                height: 1.2rem;
+                                width: 1.2rem;
+                                cursor: pointer;
+                            }
+                        }
+                    }    
+                    .highlight {
+                        text-transform: capitalize;
+                        margin: auto 1rem;
+                        cursor: pointer;
+                    }
+                }                
+                .custDetailListContainer {
+                    background-color: colours.$dim;
+                    border: 1px solid colours.$nimbusGray;
+                    left: 1rem;
+                    max-height: 40rem;
+                    overflow: auto;
+                    position: absolute;
+                    top: 5rem;
+                    z-index: 1;
+                    .custDetail {
+                        padding: 0.5rem;
+                        border-bottom: 1px solid colours.$powder;
+                        min-height: 4.5rem;
+                        &:hover {
+                            background-color: colours.$blue;
+                            color: colours.$white;
+                            cursor: pointer;
+                        }
+                        & img {
+                            margin: 0 0.5rem 0 0;
+                        }
+                    }
+                }
+            }
+            .custDetailsPlaceholderContainer {
+                justify-content: space-between;
+                display: flex;
+                padding: 1rem;
+                .custProfilePicContainer {
+                    .custProfilePicPlaceholder {
+                        fill: colours.$mischka;
+                        background-color: colours.$white;
+                        width: 4rem;
+                        height: 4rem;
+                        border: 0.02rem solid colours.$mischka;
+                        stroke: none;
+                    }
+                }
+                .custDetail {
+                    .custDetailLblPlaceholder {
+                        height: 1em;
+                        width: 5em;
+                        margin: 0.3em 0;
+                        background-color: colours.$mischka;
+                    }
+                    .custDetailLblNoPlaceholder {
+                        height: 1em;
+                        width: 8em;
+                        margin: 0.7em 0;
+                        background-color: colours.$mischka;
+                    }
+                }
+                .viewDetailsPlaceholder {
+                    margin: 0.2em 2em 0 2em;
+                    height: 1em;
+                    width: 5em;
+                    background-color: colours.$mischka;
+                }
+            }
+            .selectedCustDetailsContainer {
+                padding: 1rem;
+                .custProfilePicContainer {
+                    img {
+                        width: 4em;
+                        height: 4em;
+                    }
+                }
+                .custDetail {
+                    padding: 0 3em;
+                    .custDetailLbl {
+                        font-weight: bold;
+                        text-transform: capitalize;
+                        margin: 0.3em 0;
+                    }
+                    .custDetailLblNo {
+                        margin: 0.3em 0;
+                        cursor: pointer;
+                    }
+                }
+                .viewDetails {
+                    margin: 0 4em;
+                    text-transform: capitalize;
+                }
+            }
+        }
+        .jobTagContainer {
+            margin: 1rem;
+            padding: 1rem;
+            background-color: colours.$white;
+            .inputLbl {
+                margin: 0.2em 1em 1em 0;
+            }
+            svg.icon-circle-with-plus {              
+                height: 1.5em;
+                stroke: colours.$blue;
+                width: 1.5em;
+            }
+            & input[type="checkbox"], input[type="radio"] {
+                width: 1rem;
+                height: 1rem;
+            }
+            .action-sheet {
+                padding: 0;
+                -webkit-transform: translateX(-50%) translateY(110%);
+                transform: translateX(-50%) translateY(115%);
+                &:after {
+                    border-bottom: 10px solid #F4F7FB;
+                    top: -9px;
+                }
+                &:before {
+                    border-bottom: 10px solid #F4F7FB;
+                    top: -9px;
+                }
+                &.is-active {
+                    -webkit-transform: translateX(-50%) translateY(100%);
+                    transform: translateX(-50%) translateY(105%);
+                }
+            }
+            .tagContainer {
+                overflow-y: auto;
+                svg.icon-cross {
+                    stroke: colours.$white;
+                }
+            }
+        }
+        .jobFormContainer {
+            margin: 0 1rem 1rem 1rem;
+
+            .newAssetFormContainer {
+                padding-bottom: 0;
+            }
+
+            .tableContents {
+                height: calc(100vh - 26rem);
+            }
+        }   
+
+        .jobCreateMapTopbar {
+            padding-left: 1rem;
+
+            .contentHeader {
+                margin: 0 0 0.5rem;
+            }
+        }
+
+        .mapViewModeContainer {
+            height: calc(100vh - 33.5rem);
+            
+            #map {
+                height: 100%;
+            }
+        }
+    }
+    .redborder{
+        border : 0.1rem solid colours.$red;
+    }
+}
+
+.noteCollapsible {
+    padding: 0 1rem 1rem; 
+    position: relative;
+    text-align: right;
+    z-index: 1;
+
+    .linkText {
+        span {
+            display: inline-block;
+            vertical-align: middle;
+        }
+
+        .icon {
+            width: 1.8rem;
+            @extend .easeInOut;
+        }
+
+        .icon.collapsibleUp {
+            @extend .rotate180;
+        }
+    }
+
+    .noteCollapsibleContainer {
+        background-color: colours.$white;
+        box-shadow: 0 0 0.3rem colours.$grey;
+        justify-content: space-between;
+        padding: 1.5rem 1rem 1rem;
+        position: absolute;
+        right: 1rem;
+        top: 2.5rem;
+        width: 32rem;
+    }
+
+    .noteListContainer {
+        margin-bottom: 1rem;
+        max-height: calc(100vh - 42rem);
+        overflow: auto;
+    }
+
+    .noteContainer {
+        border-bottom: 0.1rem dashed colours.$powder;
+        flex-shrink: 0;
+        margin-bottom: 0.5rem;
+        padding-bottom: 0.5rem;
+        text-align: left;
+
+        .notesText {
+            line-height: 1.2rem;
+            margin-bottom: 0.5rem;
+            max-width: 100%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .disabled {
+            font-style: italic;
+        }
+
+        .noteDetail {
+            padding-right: 0.75rem;
+            width: calc(100% - 5rem);
+        }
+
+        .icon {
+            fill: colours.$darkGray;
+            margin-left: 0.5rem;
+            width: 1.5rem;
+
+            @extend .easeInOut;
+        }
+
+        .icon-trash,
+        .icon-circle-with-cross {
+            &:hover {
+                fill: colours.$red;
+            }
+        }
+
+        .icon-edit:hover {
+            fill: colours.$blue;
+        }
+
+        .icon-circle-with-tick:hover {
+            fill: colours.$green;
+        }
+    }
+
+    .noNoteMessage {
+        margin-bottom: 1rem;
+        padding-right: 1rem;
+
+        &::first-letter {
+            text-transform: capitalize;
+        }
+    }
+
+    .addNotesToJobs {
+        align-items: flex-end;
+
+        textarea {
+            margin: 0.5rem 0 0; 
+        }
+
+        .newNotesForm {
+            width: 20rem;
+
+            .addNewNotesLbl {
+                font-size: 1rem;
+                text-transform: uppercase;
+            }
+        }
+    }
+}
+
+.mapViewContainerMap {
+    margin: 0 1rem;
+}

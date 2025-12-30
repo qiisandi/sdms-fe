@@ -1,0 +1,524 @@
+@use "../../globals/animations";
+@use "../../globals/colours";
+@use "../../globals/icons";
+@use "../../globals/niceScroll";
+@use "../../globals/typography";
+
+.assign-job-modal {
+    aside{
+        padding: 0;
+        max-width: 76em;
+        max-height: 90%;
+        overflow: auto;
+    }
+}
+.assignJobDialogContainer {
+    .assignJobDialogHeaderContainer {
+        font-size: 2em;
+        padding: 1rem;
+        justify-content: space-between;
+        border-bottom: 0.1em solid colours.$mystic;
+        svg.assignJobDialogCloseIcon {
+            cursor: pointer;
+            height: 0.7em;
+            margin: 0.15em 0;
+            min-height: 0.7em;
+            min-width: 0.7em;
+            stroke: #333333;
+            width: 0.7em;
+        }
+    }
+    .assignJobDialogBodyContainer {
+        .assignJobDialogLeftBodyContainer {
+            padding: 1rem;
+            background-color: colours.$mystic;
+            width: 45%;
+            .assignJobDialogJobDetailsHeader {
+                justify-content: space-between;
+                margin-bottom: 0.1rem;
+                padding: 1rem;
+                background-color: colours.$white;
+                .jobId {
+                    font-size: 1.5em;
+                    color: colours.$paleSky;
+                    text-transform: capitalize;
+                }
+                .jobType {
+                    align-items: center;
+                    background-color: colours.$orange;
+                    border-radius: 1em;
+                    display: flex;
+                    padding: 0.2em 1.8em;
+                    span {
+                        vertical-align: -webkit-baseline-middle;
+                        color: colours.$white;
+                    }
+                }
+                .lastUpdate {
+                    font-style: italic;
+                    color: colours.$grayChateau;
+                    text-align: right;
+                    .jobLastUpdatedAtLbl {
+                        padding-bottom: 0.3em;
+                        &::first-letter {
+                            text-transform: capitalize;
+                        }
+                    }
+                }
+            }
+            .assignJobDialogCustomerDetailsContainer {
+                padding: 1rem;
+                background-color: colours.$white;
+                margin-bottom: 0.1rem;
+                .customerDetailsHeaderContainer {
+                    font-weight: bold;
+                    font-size: 1.1em;
+                    padding-bottom: 1em;
+                }
+                .customerDetailsFieldContainer {
+                    padding: 0.15em 0;
+                    margin: 0.2em;
+                    width: 100%;
+                    .customerDetailsAttribute {
+                        font-weight: bold;
+                        font-family: Arial;
+                        text-transform: capitalize;
+                        width: 35%
+                    }
+                    .customerDetailsValue {
+                        width: 65%
+                    }
+                }
+            }
+            .assignJobDialogJobTagsContainer {
+                background-color: colours.$white;
+                padding: 1rem;
+                width: 100%;
+                .jobTagContainer.tagContainer {
+                    .tagItem {
+                        background-color: colours.$blue;
+                        white-space: nowrap;
+                    }
+                }
+            }
+            .assignJobDialogTasksDetailsBodyContainer {
+                margin: 1em 0;
+                width: 100%;
+                .taskDetailsContainer {
+                    width: 100%;
+                    &:not(:last-of-type) {
+                        margin-bottom: 1em;
+                    }
+                    .taskIconContainer {
+                        padding: 1rem 0;
+                        background-color: colours.$powder;
+                        text-align: center;
+                        width: 18%;
+                        svg {
+                            margin: 0 auto;
+                            width: 1.8em;
+                            height: 1.8em;
+                        }
+                        &.pickup {
+                            color: colours.$sky;
+                            svg {
+                                fill: colours.$sky;
+                                stroke: none;
+                            }
+                        }
+                        &.dropoff {
+                            color: colours.$green;
+                            svg {
+                                fill: colours.$green;
+                                stroke: none;
+                            }
+                        }
+                        span {
+                            font-size: 0.8em;
+                        }
+                        .sequenceCounter {
+                            color: colours.$white;
+                            border-radius: 50%;
+                            height: 1.2em;
+                            margin: 0.3em auto;
+                            width: 1.2em;
+                            &.pickupSequenceCounter {
+                                background-color: colours.$sky;
+                            }
+                            &.dropoffSequenceCounter {
+                                background-color: colours.$green;
+                            }
+                        }
+                    }
+                    .taskFieldsContainer {
+                        padding: 1rem;
+                        background-color: colours.$white;
+                        border-left: 0.1em solid colours.$mystic;
+                        border-right: 0.1em solid colours.$mystic;
+                        width: 64%;
+                        .taskFieldContainer {
+                            padding: 0.3em 0;
+                            .iconContainer {
+                                height: 1em;
+                                width: 1.3em;
+                            }
+                            .taskFieldIcon {
+                                fill: none;
+                                height: 1em;
+                                margin-right: 0.5em;
+                                stroke: colours.$grayChateau;
+                                stroke-width: 0.2em;
+                                width: 1em;
+                            }
+                            &:first-of-type {
+                                span.taskFieldValue {
+                                    line-height: 1.2em;
+                                }
+                            }
+                            &:last-of-type {
+                                span.taskFieldValue {
+                                    color: colours.$grayChateau;
+                                    font-style: italic;
+                                }
+                            }
+                        }
+                    }
+                    .taskRemainingTimeContainer {
+                        background-color: colours.$white;
+                        font-weight: normal;
+                        justify-content: center;
+                        padding: 1rem 0.5rem;
+                        text-align: center;
+                        width: 18%;
+                        svg {
+                            margin: 0.5em auto;
+                            width: 1.5em;
+                        }
+                        &.pickup {
+                            color: colours.$sky;
+                            svg {
+                                stroke: colours.$sky;
+                                stroke-width: 0.2em;
+                            }
+                        }
+                        &.dropoff {
+                            color: colours.$green;
+                            svg {
+                                stroke: colours.$green;
+                                stroke-width: 0.2em;
+                            }
+                        }
+                        span {
+                            font-weight: bold;
+                            font-size: 0.9em;
+                        }
+                    }
+                    &.completedJob {
+                        background-color: #f6f7fb;
+                        color: #a0a1a5;
+                        cursor: default;
+                        opacity: 0.7;
+                        overflow: hidden;
+                        position: relative;
+                        &::after, &::before {
+                            content: " ";
+                            display: inline-block;
+                            position: absolute;
+                            border-style: solid;
+                        }
+                        &::after {
+                            border-color: #fff;
+                            border-width: 0 1px 1px 0;
+                            bottom: 3px;
+                            height: 10px;
+                            right: 4px;
+                            transform: rotate(30deg);
+                            width: 5px;
+                        }
+                        &::before {
+                            background-color: colours.$red;
+                            border-color: colours.$red transparent transparent;
+                            border-width: 14px;
+                            bottom: -14px;
+                            height: 0;
+                            right: -14px;
+                            transform: rotate(-45deg);
+                            width: 0;
+                        }
+                    }
+                }
+            }
+        }
+        .assignJobDialogRightBodyContainer {
+            padding: 1rem;
+            width: 55%;
+            .radioBtnBoxContainer {
+                width: 100%;
+                .radioBtnBox {
+                    width: 100%;
+                    text-align: center;
+                    padding: 1em;
+                    background-color: colours.$gray;
+                    border: 1px solid colours.$grayChateau;
+                    text-transform: capitalize;
+
+                    &:first-child {
+                        border-right: none;
+                    }
+                }
+                .selectedRadioBtnBox {
+                    background-color: colours.$pale;
+                }
+            }
+            .jobAssignDetailsFieldContainer {
+                padding: 0.15em 0;
+                margin: 0.2em;
+                width: 100%;
+                .jobAssignDetailsAttribute{
+                    font-weight: bold;
+                    font-family: Arial;
+                    text-transform: capitalize;
+                }
+                .jobAssignDetailsTimeFieldsContainer {
+                    margin-left: 0.5em;
+                    .jobAssignDetailsSpecial {
+                        font-weight: bold;
+                        margin-top: 0.5em;
+                        padding: 0.2em;
+                    }
+                }
+            }
+            .teamsPoolsSelectContainer {
+                border: 0.1em solid colours.$grayChateau;
+                position: relative;
+                .tagsSelectionHeaderContainer {
+                    justify-content: space-between;
+                    padding: 1rem;
+                    background-color: colours.$powder;
+                    cursor: pointer;
+                    svg.icon-arrow {
+                        fill: colours.$black;
+                    }
+                }
+                .selectedTagsContainer {
+                    background-color: colours.$powder;
+                    flex-wrap: wrap;
+                    padding: 0 1rem 1rem;
+                    .selectedTagContainer {
+                        cursor: pointer;
+                        &.allTag {
+                            background-color: colours.$blue;
+                        }
+                        svg.icon-cross {
+                            height: 0.8em;
+                            margin-left: 0.5em;
+                            min-height: 0.8em;
+                            min-width: 0.8em;
+                            stroke-width: 0.3em;
+                            vertical-align: middle;
+                            width: 0.8em;
+                        }
+                    }
+                }
+                .tagsListContainer {
+                    background-color: colours.$dim;
+                    border-color: colours.$grayChateau;
+                    border-style: solid;
+                    border-width: 0 0.1em 0.1em;
+                    margin: 0 -1px;
+                    padding: 1rem;
+                    position: absolute;
+                    top: 100%;
+                    left: 0;
+                    width: calc(100% + 2px);
+                    z-index: 1;
+                    .tagsListHeader {
+                        font-weight: bold;
+                    }
+                    .tagContainer {
+                        .tagItem {
+                            opacity: 0.9;
+                            white-space: nowrap;
+                        }
+                    }
+                    .teamTagsListContainer,
+                    .poolTagsListContainer {
+                        flex-wrap: wrap;
+                        padding-top: 1em;
+                    }
+                    .shortHorizontalLine {
+                        margin: 1em;
+                        border-bottom-width: 2px;
+                    }
+                }
+                .teamTagContainer.tagItem {
+                    background-color: colours.$green;
+                    cursor: pointer;
+                    white-space: nowrap;
+                }
+                .poolTagContainer.tagItem {
+                    background-color: colours.$violet;
+                    cursor: pointer;
+                    white-space: nowrap;
+                }                        
+            }
+            .pairsDropdownContainer {
+                margin: 0.76em 0;
+                border: 0.1em solid colours.$grayChateau;
+            }
+            .fieldOperatorDetailsContainer {
+                span.fieldOperatorName {
+                        font-size: 2em;
+                        color: colours.$sky;
+                        padding: 0.5em 0;
+                }
+                .fieldOperatorProfileDetailsContainer {
+                    border-bottom: 0.1em dotted colours.$mischka;
+                    justify-content: space-between;
+                    .fieldOperatorProfilePicContainer, .mevProfilePicContainer {
+                        margin-bottom: 1em;
+                        width: 15%;
+                        svg.fieldOperatorProfilePicPlaceholder {
+                            fill: colours.$mischka;
+                            background-color: colours.$dim;
+                            width: 5em;
+                            height: 5em;
+                            border: 0.1em solid colours.$mischka;
+                        }
+                        img.fieldOperatorProfilePic {
+                            width: 5em;
+                            height: 5em;
+                        }
+                    }
+                    .fieldOperatorContactDetailsContainer, .mevContactDetailsContainer {
+                        width: 22.5%;
+                        margin-right: 5em;
+                        .fieldOperatorContactPlaceholder {
+                            height: 1em;
+                            margin: 0.7em 0;
+                            background-color: colours.$mischka;
+                        }
+                        .fieldOperatorEmail {
+                            padding-bottom: 0.2em;
+                            margin: 0.5em 2em 0 0;
+                            border-bottom: 1px dotted black;
+                            display: table;
+                        }
+                        .fieldOperatorContactNumber {
+                            margin: 0 2em 0.5em 0;
+                            padding-top: 0.5em;
+                        }
+                    }
+                }
+                .fieldOperatorTeamDetailsContainer {
+                    padding: 1rem 0;
+                    border-bottom: 0.1em dotted colours.$mischka;
+                    .fieldOperatorTeamHeaderContainer {
+                        font-weight: bold;
+                        padding-bottom: 1em;
+                    }
+                    .fieldOperatorTeamTagContainer {
+                        flex-flow: row wrap;
+                        .fieldOperatorTeamTagPlaceholder {
+                            background-color: colours.$mischka;
+                            height: 2em;
+                            width: 15%;
+                        }
+                        .fieldOperatorTeamTag {
+                            background-color: colours.$green;
+                            opacity: 0.9;
+                        }
+                    }
+                }
+                .mevPairsDetailsContainer {
+                    padding: 1rem 0;
+                    border-bottom: 0.1em dotted colours.$mischka;
+                    .mevPairsHeaderContainer {
+                        font-weight: bold;
+                        padding-bottom: 1em;
+                    }
+                    .mevPairsContainer {
+                        flex-flow: row wrap;
+                        .mevPairPlaceholder {
+                            background-color: colours.$mischka;
+                            height: 2em;
+                            width: 15%;
+                        }
+                        .vehicelPair {
+                            background-color: colours.$violet;
+                            opacity: 0.9;
+                        }
+                    }
+                }
+                .fieldOperatorNotesContainer {
+                    padding: 1rem 0;
+                    .fieldOperatorNotesHeader {
+                        padding-bottom: 1em;
+                        font-weight: bold;
+                    }
+                    .fieldOperatorNoteContainer {
+                        background-color: colours.$dim;
+                        padding: 1rem;
+                        margin: 0.3rem 0;
+                        .fieldOperatorNotePlaceholder {
+                            background-color: colours.$mischka;
+                            width: 50%;
+                            height: 0.5em;
+                            &:not(:last-of-type) {
+                                margin-bottom: 1em;
+                            }
+                        }
+                        .fieldOperatorNoteContent {
+                            padding-bottom: 0.5em;
+                        }
+                        .fieldOperatorNotePostDetails {
+                            font-style: italic;
+                            color: colours.$grayChateau;
+                            font-size: 0.9em;
+                        }
+                    }
+                }
+            }
+            .assignJobDialogActionBtnsContainer {
+                margin: 2rem auto;
+                justify-content: space-around;
+                .assignJobDialogCancelBtn {
+                    padding: 1em;
+                    margin: 0 1em;
+                    background-color: colours.$paleSky;
+                    color: colours.$white;
+                    cursor: pointer;
+                    &.disabled {
+                        background-color: colours.$mischka;
+                        color: colours.$grayChateau;
+                        cursor: not-allowed;
+                        svg {
+                            fill: none;
+                            stroke: colours.$grayChateau;
+                        }
+                    }
+                }
+                .assignJobDialogAssignBtn {
+                    padding: 1em;
+                    margin: 0 1em;
+                    background-color: colours.$blue;
+                    color: colours.$white;
+                    cursor: pointer;
+                    svg {
+                        fill: colours.$white;
+                        stroke: none;
+                    }
+                    &.disabled {
+                        background-color: colours.$mischka;
+                        color: colours.$grayChateau;
+                        cursor: not-allowed;
+                        svg {
+                            fill: colours.$grayChateau;
+                            stroke: none;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

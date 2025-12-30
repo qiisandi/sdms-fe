@@ -1,0 +1,67 @@
+<div class="noteCollapsible">
+    <strong class="linkText" ng-click="showNotes()">
+        <span>{{::'JOB_FORM.BUTTONS.NOTES' | translate | uppercase}}</span>
+        <svg class="icon icon-arrow-with-box" ng-class="{'collapsibleUp':isNoteSectionOpen}">
+            <use xlink:href="{{::$root.iconPath('icon-arrow-with-box', false)}}"></use>
+        </svg>
+    </strong>
+
+    <div class="noteCollapsibleContainer" ng-if="isNoteSectionOpen">
+        <div class="flexDown noteListContainer scrollbar-inner" ng-nicescroll>
+            <div class="flexAcross noteContainer" ng-repeat="item in misc.notesList | orderBy: '-createdAt' track by item.id">
+                <!--Note in view only mode-->
+                <div class="flexDown noteDetail" ng-if="!item.isEditMode">
+                    <span class="notesText">{{item.message}}</span>
+                    <span class="disabled">{{item.createdBy}} - {{item.createdAt | date: 'dd MMM yyyy HH:mm'}}</span>
+                </div>
+                <div class="flexAcross" ng-if="isEditAllowed && !item.isEditMode">
+                    <div class="removeNotesBtn clickable" ng-click="removeNotes(item.id)" title="{{'MISC.REMOVE' | translate}}">
+                        <svg class="icon icon-trash closeLbl clickable">
+                            <use xlink:href="{{::$root.iconPath('icon-trash', false)}}"></use>
+                        </svg>
+                    </div>
+                    <span class="editNotesBtn clickable" ng-click="editNote(item.id)" title="{{::'MISC.EDIT' | translate}}">
+                        <svg class="icon icon-edit clickable">
+                            <use xlink:href="{{::$root.iconPath('icon-edit', false)}}"></use>
+                        </svg>
+                    </span>
+                </div>
+                <!--Note in edit mode-->
+                <div class="noteDetail flexDown withMaxChar" ng-if="item.isEditMode">
+                    <textarea class="newNoteField" autofocus type="text" name="note" ng-model="item.message" required maxlength="500"></textarea>
+                    <div class="maxCharContainer">( Maximum character limit {{500 - item.message.length}} )</div>
+                </div>
+                <div class="flexAcross" ng-if="item.isEditMode">
+                    <div class="editNotesBtn clickable" ng-click="cancelEditNote(item.id)" title="{{::'MISC.CANCEL' | translate}}">
+                        <svg class="icon icon-circle-with-cross closeLbl clickable">
+                            <use xlink:href="{{::$root.iconPath('icon-circle-with-cross', false)}}"></use>
+                        </svg>
+                    </div>
+                    <div class="updateNotesBtn clickable" ng-click="updateNote(item.id)" title="{{::'MISC.UPDATE' | translate}}">
+                        <svg class="icon icon-circle-with-tick clickable">
+                            <use xlink:href="{{::$root.iconPath('icon-circle-with-tick', false)}}"></use>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+            <div class="flexAcross noteContainer" ng-if="misc.notesList.length==0">
+                <div class="disabled noNoteMessage">{{::'JOB_FORM.NO_NOTES_MESSAGE' | translate}}</div>
+            </div>
+        </div>
+
+        <form class="flexAcross flexStretch addNotesToJobs" ng-if="isEditAllowed">
+            <div class="newNotesForm" name="newNotesForm" novalidate>
+                <div class="flexAcross flexStretch withMaxChar">
+                    <div class="addNewNotesLbl">{{::'ASSETS.MISC.NEW_NOTES_LABEL' | translate}}</div>
+                    <div class="maxCharContainer">( <span>{{::'JOB_FORM.MAX_CHAR_LIMIT' | translate}} {{500 - misc.noteObj.notes.length}}</span> )</div>
+                </div>
+                <textarea class="newNoteField" type="text" name="note" ng-model="misc.noteObj.notes" maxlength="500"></textarea>
+            </div>
+
+            <button class="btn btnPrimary" ng-click="addNotes()">
+                <svg class="icon icon-circle-with-plus"> <use xlink:href="{{::$root.iconPath('icon-circle-with-plus', false)}}"></use> </svg>
+                 {{::'ASSETS.MISC.ADD_NOTE_LABEL' | translate}}
+            </button>
+        </form>
+    </div>
+</div>

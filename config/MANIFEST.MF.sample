@@ -1,0 +1,4 @@
+Manifest-Version: 1.0
+Weblogic-Application-Version: <WEBLOGIC_APPLICATION_VERSION>
+Created-By: Warbler 2.0.5
+Main-Class: WarMain

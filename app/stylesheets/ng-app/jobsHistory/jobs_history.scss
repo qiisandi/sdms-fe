@@ -1,0 +1,129 @@
+@use "../../globals/animations";
+@use "../../globals/colours";
+@use "../../globals/icons";
+@use "../../globals/niceScroll";
+@use "../../globals/typography";
+
+.historyContentHeader {
+	margin-top: 1rem;
+}
+
+.jobsHistoryFilterInputMainContainer {
+	background-color: colours.$white;
+	margin-bottom: 1.5rem;
+	padding: 1rem 1rem 0;
+
+	.flexAcross {
+		justify-content: space-between;
+	}
+
+	.jobsHistoryColumnContainer {
+		width: calc(33% - 1rem);
+
+		&:first-child {
+			.txtContainer {
+
+				&:first-child {
+					margin-bottom: 1rem;
+				}
+			}
+
+			input[type=text] {
+				margin-bottom: 0;
+			}
+
+			p.formErrorMessage {
+				bottom: 0;
+			}
+		}
+	}
+
+	.btnGroup {
+		padding: 0 0 1rem;
+    	text-align: right;
+
+    	.btn {
+    		margin-right: 0;
+    	}
+	}
+    
+    svg.icon.icon-alert.requiredAlert {
+        bottom: 0.3rem;
+    }
+
+    p {
+        line-height: 0.1;
+    }
+}
+
+.jobHistoryContainer {
+	.historyDetailsContainer {
+		height: 11rem;
+	}
+
+	.jobHistorySummaryHeader {
+		padding: 0.5rem 1rem 0;
+	}
+
+	.enforcementPeriod {
+		margin-left: 0.5rem;
+
+		&::after {
+			content: ",";
+		}
+
+		&:last-child {
+			&::after {
+				content: "";
+			}			
+		}
+	}
+
+	#map.trackingHistoryMap {
+		height: calc(100vh - 32rem);
+		position: relative;
+        
+        .ol-overlay-container {
+            margin: 0.5rem;
+        }
+	}
+}
+
+.listViewJobsMainContainer.jobsHistoryJobListWrapper {
+	height: calc(100vh - 34rem);
+	overflow: auto;
+}
+
+.jobsHistoryJobListContainer {
+	.jobStatus {
+		width: 8rem;
+	}
+
+	.jobPriority {
+		width: 8rem;
+	}
+
+	.jobId {
+		width: 8rem;
+	}
+
+	.jobName {
+		width: calc((100% - 64rem) / 2);
+	}
+
+	.jobLocation {
+		width: calc((100% - 64rem) / 2);
+	}
+
+	.jobEnforcementPeriod {
+		width: 15rem;
+	}
+
+	.jobScheduledTime {
+		width: 15rem;
+	}
+
+	.assignedPair {
+		width: 10rem;
+	}
+}

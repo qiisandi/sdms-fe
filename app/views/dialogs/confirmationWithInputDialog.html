@@ -1,0 +1,53 @@
+<div class="dialogContainer confirmationDialogContainer">
+    <div class="iconContainerCrossIcon" title="{{'MISC.CLOSE' | translate}}">
+      <svg class="icon icon-cross" ng-click="close()">
+        <use xlink:href="{{::iconPath('icon-cross', false)}}"></use>
+    </svg>
+    </div>
+
+    <section class="innerContainer">
+        <div class="alighCenter">
+          <svg ng-class="{{obj.icon}}" class="icon big {{obj.iconClass}} confirmationDialogIcon">
+              <use xlink:href="" ng-attr-xlink:href="{{::iconPath(obj.icon, false)}}"></use>
+          </svg>
+        </div>
+
+        <div class="confirmationDialogMsgContainer">
+            <div class="confirmationDialogMsgHeader">
+              <p class="uppercase">{{obj.msgHeader}}</p>
+            </div>
+            <div class="flexDown confirmationDialogMsgBody">
+                <span ng-repeat="msg in obj.msgList" ng-bind-html="msg"></span>
+                <div ng-show="{{obj.showCheckbox}}" class="confirmationCheckBox">
+                  <input type="checkbox" ng-model="obj.checkboxValue" id="cnfrmChkBx" /><label for="cnfrmChkBx">{{obj.checkboxMsg}}</label>
+                </div>
+            </div>
+    
+            <div class="txtContainer required" ng-show="obj.checkboxValue" bottom="1.5rem">
+                <hr class="shortHorizontalLine">
+                <input type="text" ng-model="obj.textInput.value" name="eepcode" ng-class="{'requiredField':obj.eepCodeValidation(obj.textInput.value)}"" placeholder="{{obj.textInput.placeholder}}" maxlength="{{obj.textInput.maxlen}}" class="eepcode"/>
+                <svg class="icon icon-alert requiredAlert">
+                    <use xlink:href="{{::$root.iconPath('icon-alert', false)}}"/>
+                </svg>
+                <p class="formErrorMessage">{{obj.error_message}}</p>
+            </div>
+            <div class="flexDown collapsibleMsg" ng-show="obj.collapsibleMsg">
+                <span class="collapsibleMsgHeader">{{obj.collapsibleMsg.header}}</span>
+                <p class="collapsibleMsgList">
+                    <span ng-repeat="msg in obj.collapsibleMsg.list" ng-bind-html="msg"></span>
+                </p>
+            </div>
+
+            <hr class="shortHorizontalLine">
+          
+            <div class="flexAcross alighCenter  modalBtnGroup middle confirmationDialogBtnListContainer">
+                <div ng-repeat="btn in obj.btnList" ng-class="btn.class" ng-click="btn.fn()" tabindex="40" focus-on="1" tabindex-action>
+                    <svg class="icon {{btn.icon}}" ng-if="!!btn.icon">
+                        <use xlink:href="" ng-attr-xlink:href="{{::iconPath(btn.icon, false)}}"></use>
+                    </svg>
+                    {{btn.label}}
+                </div>
+            </div>
+        </div>
+    </section>
+</div>

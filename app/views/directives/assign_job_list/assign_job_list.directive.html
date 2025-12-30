@@ -1,0 +1,79 @@
+<div class="modalTitleBar">
+    <div class="flexAcross alignMiddle">
+        <h2 class="modalHeader">{{'ASSIGN_JOB_FORM.ASSIGN_JOB_LABEL' | translate | uppercase}}</h2>
+        <button class="btn btnPrimary unassignedJobsAddNew" ng-click="createJob()">
+            <svg class="icon icon-circle-with-plus">
+                <use xlink:href="{{::$root.$root.iconPath('icon-circle-with-plus', false)}}"></use>
+            </svg>
+            <span class="btnText">{{'JOB_FORM.CREATE_JOB' | translate}}</span>
+        </button>
+    </div>
+    <svg class="icon icon-cross" ng-click="close()" title="{{'MISC.CLOSE' | translate}}">
+        <use xlink:href="{{::$root.$root.iconPath('icon-cross', false)}}"></use>
+    </svg>
+</div>
+
+<section class="listViewJobsContainer unassignedJobsList">
+    <div class="flexAcross flexStretch alignMiddle listViewJobsHeaderContainer">
+        <div class="listViewJobHeader assignJob"></div>
+        <!--JOB_ID-->
+        <div class="listViewJobHeader jobNumber" ng-class="{'searchOpen':searchCol.jobId.isSearchOpen}">
+            <span>{{'STATUS_CODES.JOB.HEADERS.JOB_NO' | translate}}</span>
+        </div>
+        <!--JOB_NAME-->
+        <div class="listViewJobHeader jobName" ng-class="{'searchOpen':searchCol.jobName.isSearchOpen}">
+            <span>{{'STATUS_CODES.JOB.HEADERS.JOB_NAME' | translate}}</span>
+        </div>
+        <!--JOB TYPE-->
+        <div class="listViewJobHeader jobType">
+            <span>{{'STATUS_CODES.JOB.HEADERS.JOB_TYPE' | translate}}</span>
+        </div>
+        <!--LOCATION-->
+        <div class="listViewJobHeader jobLocation" ng-class="{'searchOpen':searchCol.locationLbl.isSearchOpen}">
+            <span>{{'STATUS_CODES.JOB.HEADERS.LOCATION' | translate}}</span>
+        </div>
+        <!--PRIORITY-->
+        <div class="listViewJobHeader jobPriority">
+            <span>{{'STATUS_CODES.JOB.HEADERS.PRIORITY' | translate}}</span>
+        </div>
+        <!--ENFORCEMENT_PERIOD-->
+        <div class="listViewJobHeader enforcementPeriod" ng-class="{'searchOpen':searchCol.enforcementDate.isSearchOpen}">
+            <span>{{'STATUS_CODES.JOB.HEADERS.ENFORCEMENT_PERIOD' | translate}}</span>
+        </div>
+        <!--DURATION-->
+        <div class="listViewJobHeader jobDuration" ng-class="{'searchOpen':searchCol.duration.isSearchOpen}">
+            <span>{{'STATUS_CODES.JOB.HEADERS.DURATION' | translate}}</span>
+        </div>
+    </div>
+
+    <div class="flexStretch listViewJobsMainContainer scrollbar-inner" ng-nicescroll>
+        <div class="flexAcross flexStretch jobRowContainer" ng-repeat="jObj in jobList track by jObj.id" ng-class="{'highlight': $odd}" ng-click="selectJob(jObj)">
+            <span class="listViewJobCell alignMiddle assignJob"><input  type="radio" name="jobAssign" ng-checked="job.id==jObj.id" ></span>
+            <span class="listViewJobCell jobNumber">{{jObj.id}}</span>
+            <span class="listViewJobCell jobName">{{jObj.name}}</span>
+            <span class="listViewJobCell jobType">{{jObj.job_type.name}}</span>
+            <span class="listViewJobCell jobLocation">{{jObj.location.name}}</span>
+            <span class="listViewJobCell jobPriority">{{jObj.job_priority.name}}</span>
+            <span class="listViewJobCell enforcementPeriod">{{jObj.active_time_start1}}-{{jObj.active_time_end1}}
+                {{jObj.active_time_start2? (' , '+jObj.active_time_start2 +'-'+ jObj.active_time_end2):''}}
+                {{jObj.active_time_start3? (' , '+jObj.active_time_start3 +'-'+ jObj.active_time_end3):''}}
+            </span>
+            <span class="listViewJobCell jobDuration">{{jObj.duration}}</span>
+        </div>
+    </div>
+</section>
+
+<div class="flexAcross modalBtnGroup right">
+    <button class="btn btnSecondary" ng-click="close()">
+        <svg class="icon icon-circle-with-cross">
+            <use xlink:href="{{::$root.$root.iconPath('icon-circle-with-cross', false)}}"></use>
+        </svg>
+         {{::'ASSIGN_JOB_FORM.CANCEL_BTN_TEXT' | translate}}
+    </button>
+    <button class="btn btnPrimary" ng-click="assign()" ng-disabled="!job.id" ng-class="{'btnDisabled':!job.id}">
+        <svg class="icon icon-circle-with-tick">
+            <use xlink:href="{{::$root.$root.iconPath('icon-circle-with-tick', false)}}"></use>
+        </svg>
+         {{::'MISC.OK' | translate}}
+    </button>
+</div>

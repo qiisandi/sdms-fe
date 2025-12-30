@@ -1,0 +1,282 @@
+<div class="modalTitleBar">
+    <h2 class="modalHeader">{{'ASSIGN_JOB_FORM.ASSIGN_JOB_LABEL' | translate | uppercase}}</h2>
+    <svg class="icon icon-cross" ng-click="close()" title="{{'MISC.CLOSE' | translate}}">
+        <use xlink:href="{{::$root.iconPath('icon-cross', false)}}"></use>
+    </svg>
+</div>
+
+<div class="flexAcross assignToPair">
+    <section class="assignToPairJobDetail">
+        <div class="flexAcross flexStretch jobDetailTitleBar">
+            <div class="contentHeader">{{::'ADD_BUTTON.SUB_MENU.JOB' | translate}} <span>#{{job.jobId}}</span></div>
+
+            <div class="flexDown lastUpdatedContainer">
+                <span class="lastUpdatedLbl">{{::'MISC.LAST_UPDATE' | translate}} : </span>
+                <span class="lastUpdatedVal">{{job.lastUpdatedAtString}}</span>
+            </div>
+        </div>
+
+        <div class="flexDown assignToPairJobSummary">
+            <div class="flexAcross assignToPairJobSummaryItem">
+                <strong class="jobStatusLbl">{{::'ASSIGN_JOB_FORM.STATUS_LABEL' | translate}}</strong>
+                <span class="jobStatusValue">{{job.jobStatus.name}}</span>
+            </div>
+
+            <div class="flexAcross assignToPairJobSummaryItem">
+                <strong class="jobStatusLbl">{{::'ASSIGN_JOB_FORM.LOCATION_LABEL' | translate}}</strong>
+                <span class="jobStatusValue">{{job.location.name}}</span>
+            </div>
+            
+            <div class="flexAcross assignToPairJobSummaryItem">
+                <strong class="jobStatusLbl">{{::'JOB_DETAILS.ZONE_LABEL' | translate}}</strong>
+                <span class="jobStatusValue textEllipsis" title="{{job.zonesNameLabel}}">{{job.zonesNameLabel}}</span>
+            </div>
+
+            <div class="flexAcross assignToPairJobSummaryItem">
+                <strong class="jobStatusLbl">{{::'ASSIGN_JOB_FORM.JOB_PRIORITY_LABEL' | translate}}</strong>
+                <span class="jobStatusValue">{{job.priority.name}}</span>
+            </div>
+
+            <div class="flexAcross assignToPairJobSummaryItem">
+                <strong class="jobStatusLbl">{{::'ASSIGN_JOB_FORM.DURATION_LABEL' | translate}}</strong>
+                <span class="jobStatusValue">{{job.duration}}</span>
+            </div>
+
+            <div class="flexAcross assignToPairJobSummaryItem">
+                <strong class="jobStatusLbl">{{::'ASSIGN_JOB_FORM.ENFORCEMENT_DATE_LABEL' | translate}}</strong>
+                <span class="jobStatusValue">{{job.enforcementDate}}</span>
+            </div>
+
+            <div class="flexAcross assignToPairJobSummaryItem">
+                <strong class="jobStatusLbl">{{::'ASSIGN_JOB_FORM.TIME_WINDOW_LABEL' | translate}}</strong>
+                <span class="flexDown jobStatusValue">
+                <span ng-if="job.enforcementStartTime && job.enforcementEndTime">{{job.enforcementStartTime}}-{{job.enforcementEndTime}}</span>
+                <span ng-if="job.enforcementStartTime1 && job.enforcementEndTime1">{{job.enforcementStartTime1}}-{{job.enforcementEndTime1}}</span>
+                <span ng-if="job.enforcementStartTime2 && job.enforcementEndTime2">{{job.enforcementStartTime2}}-{{job.enforcementEndTime2}}</span>
+                </span>
+            </div>
+        </div>
+
+        <div class="flexDown assignToPairJobComments">
+            <h3 class="sectionHeader">{{::'ASSIGN_JOB_FORM.NOTES_LABEL' | translate}}</h3>
+            <div class="assignToPairJobCommentsGroup">
+                <div class="assignToPairJobComment" ng-repeat="note in job.notes">
+                    <div>{{note.message}}</div>
+                    <div class="assignToPairJobCommentTimeStamp">
+                        <i>{{note.createdBy}}</i>
+                        <i>{{note.createdAt|date: 'dd MMM yyyy HH:mm'}}</i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="assignToPairSetting">
+        <!-- Assignment Method Options -->
+        <div class="flexAcross assignToPairSettingItem assignToPairMethod" ng-show="!isNearestAssetOptnSelected">
+            <strong class="assignToPairSettingLabel">{{::'ASSIGN_JOB_FORM.ASSIGNMENT_METHOD_LABEL' | translate}}</strong>
+            <label><input type="radio" name="mode" ng-model="assignmentMethod" value="Manual"> {{'ASSIGN_JOB_FORM.TEXT.MANUAL_LABEL'| translate}}</label>
+            <label ng-show="isAutoscheduleOptnVisible && permission.isAdhocAutoscheduleAllowed"><input type="radio" name="mode" ng-model="assignmentMethod" value="Auto-schedule"> {{'ASSIGN_JOB_FORM.TEXT.AUTO_SCHEDULE_LABEL'| translate}}</label>
+        </div>
+
+        <!--Manual Assign View-->
+        <div class="assignToPairSettingTimeAndPair" ng-show="assignmentMethod == 'Manual'">
+            <div class="flexAcross assignToPairSettingItem assignToPairTimeSchedule required">
+                <strong class="assignToPairSettingLabel inputLbl">{{::'ASSIGN_JOB_FORM.TEXT.SCHEDULED_TIME_LABEL' | translate}}</strong>
+                <div class="flexDown timePicker required">
+                    <div class="flexAcross timeFieldsContainer" ng-class="{'requiredField':(isInvalidTime(schedule.timeHr,schedule.timeMin) || isLessThanCurrentTime(schedule.timeHr,schedule.timeMin) || isOutsideOfEnforcementTime(schedule.timeHr,schedule.timeMin))}">
+                        <input type="text" placeholder="HH" restrict-input="^[0-9]*$" ng-model="schedule.timeHr" ng-model-options="{ debounce: 500 }" auto-next maxlength="2"/>
+                        <div class="special">:</div>
+                        <input type="text" placeholder="MM" restrict-input="^[0-9]*$" ng-model="schedule.timeMin" ng-model-options="{ debounce: 500 }" maxlength="2"/>
+                    </div>
+                    <p class="formErrorMessage" ng-if="isLessThanCurrentTime(schedule.timeHr,schedule.timeMin)">{{'NOTIFICATIONS.TIME_CANNOT_BE_LESS_THAN_CURRENT_TIME' | translate}}</p>
+                    <p class="errorMessage" ng-if="isInvalidTime(schedule.timeHr,schedule.timeMin)">{{'NOTIFICATIONS.INVALID_TIME_FORMAT' | translate}}</p>
+                    <p class="errorMessage" ng-if="isOutsideOfEnforcementTime(schedule.timeHr,schedule.timeMin)">{{'NOTIFICATIONS.OUTSIDE_OF_ENFORCEMENT_TIME_WINDOW' | translate}}</p>
+                </div>
+            </div>
+
+            <div class="flexAcross assignToPairSettingItem required">
+                <strong class="assignToPairSettingLabel inputLbl">{{'ASSIGN_JOB_FORM.TEXT.SELECT_PAIR_LABEL'| translate}}</strong>
+                <select ng-model="selectedPair" class="selectPair">
+                    <option class="optionLbl" value=''>{{'ASSIGN_JOB_FORM.TEXT.SELECT_PAIR_LABEL'| translate}}</option>
+                    <option class="optionLbl" ng-repeat="item in pairList| orderBy:'mev.name'" value="{{item.id}}">
+                        {{item.mev.name}} ({{item.mev.plateNumber}}) - {{item.fieldOperator.name}} {{!!item.mev.zoneId ? '(Within Zone)' : ''}}
+                    </option>
+                </select>
+            </div>
+
+            <div class="flexAcross assignToPairSettingItem selectedPairDetailsSection">
+                <strong class="assignToPairSettingLabel inputLbl">{{'ASSIGN_JOB_FORM.TEXT.AVAILABLE_PAIR_LABEL'| translate}}</strong>
+                <div class="flexAcross assignedPairAssetInfoRow">
+                    <div class="flexAcross assignedPairAssetInfo">
+                        <div class="assignedPairAssetInfoImage">
+                            <svg class="icon icon-truck2" ng-if="!selectedPairDetails.mev.imgUrl">
+                                <use xlink:href="{{::$root.iconPath('icon-truck2', false)}}"></use>
+                            </svg>
+                            <img ng-if="selectedPairDetails.mev.imgUrl" ng-src="{{selectedPairDetails.mev.imgUrl}}" />
+                        </div>
+
+                        <div class="flexDown">
+                            <span ng-class="{'textPlaceholder' : !selectedPairDetails.mev}">{{selectedPairDetails.mev.name}}</span>
+                            <span ng-class="{'textPlaceholder' : !selectedPairDetails.mev}">{{selectedPairDetails.mev.plateNumber}}</span>
+                        </div>
+                    </div>
+
+                    <div class="flexAcross assignedPairAssetInfo">
+                        <div class="assignedPairAssetInfoImage">
+                            <svg class="icon icon-user" ng-if="!selectedPairDetails.fieldOperator.imgUrl">
+                                <use xlink:href="{{::$root.iconPath('icon-user', false)}}"></use>
+                            </svg>
+                            <img ng-if="selectedPairDetails.fieldOperator.imgUrl" ng-src="{{selectedPairDetails.fieldOperator.imgUrl}}" />
+                        </div>
+
+                        <div class="flexDown">
+                            <span ng-class="{'textPlaceholder' : !selectedPairDetails.fieldOperator }">{{selectedPairDetails.fieldOperator.name}}</span>
+                            <span ng-class="{'textPlaceholder' : !selectedPairDetails.fieldOperator}">{{selectedPairDetails.fieldOperator.licenseNumber}}</span>
+                            <span ng-repeat="foWorkingHr in selectedPairDetails.fieldOperator.workingHours">
+                                <span ng-class="{'textPlaceholder' : !selectedPairDetails.fieldOperator}">{{foWorkingHr.workStartTime}} - {{foWorkingHr.workEndTime}}</span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!--Autoschedule Assign View-->
+        <div class="assignToPairSettingTimeAndPair autoScheduleMode" ng-show="assignmentMethod == 'Auto-schedule' && permission.isAdhocAutoscheduleAllowed && !isNearestAssetOptnSelected">
+            <div class="assignToPairSettingItem" ng-show="!isPairsAvailable">
+                <strong class="assignToPairSettingLabel inputLbl autoScheduleModePreference noPairsErrorMsg">{{::'ASSIGN_JOB_FORM.NO_AVAILABLE_PAIRS' | translate}}</strong>
+            </div>
+            
+            <div class="flexDown assignToPairSettingItem" ng-show="isPairsAvailable">
+                <strong class="assignToPairSettingLabel inputLbl autoScheduleModePreference">{{::'ASSIGN_JOB_FORM.AUTOSCHEDULE_MODE_PREF_LABEL' | translate}}</strong>
+                <div class="flexDown">
+                    <label><input type="radio" name="autoschedule" ng-model="autoscheduleMode" value="Reschedule"> {{'ASSIGN_JOB_FORM.TEXT.RESCHEDULE_LABEL'| translate}}</label>
+                    <label><input type="radio" name="autoschedule" ng-model="autoscheduleMode" value="Fit_in_existing"> {{'ASSIGN_JOB_FORM.TEXT.FIT_IN_EXISTING_LABEL'| translate}}</label>
+                    <label><input type="radio" name="autoschedule" ng-model="autoscheduleMode" value="Fit_in_assets"> {{'ASSIGN_JOB_FORM.TEXT.FIT_IN_ASSETS_LABEL'| translate}}</label>
+                </div>
+            </div>
+
+            <div class="flexDown assignToPairSettingItem" ng-show="isPairsAvailable">
+                <select ng-model="selectedPair" class="selectPair" ng-disabled="autoscheduleMode!='Fit_in_assets'" ng-class="{'disabled':autoscheduleMode!='Fit_in_assets'}">
+                    <option class="optionLbl" value=''>{{'ASSIGN_JOB_FORM.TEXT.SELECT_PAIR_LABEL'| translate}}</option>
+                    <option class="optionLbl" ng-repeat="item in pairList| orderBy:'mev.name'" value="{{item.id}}">
+                        {{item.mev.name}} ({{item.mev.plateNumber}}) - {{item.fieldOperator.name}} {{!!item.mev.zoneId ? '(Within Zone)' : ''}}
+                    </option>
+                </select>
+                <label ng-show="isUrgentJob"><input type="radio" name="autoschedule" ng-model="autoscheduleMode" value="Find_nearest_assets"> {{'ASSIGN_JOB_FORM.TEXT.FIND_NEAREST_ASSETS_LABEL'| translate}}</label>
+            </div>
+        </div>
+        <!-- Nearest Asset Option Section -->
+        <div class="assignNearestAsset autoScheduleMode" ng-show="isNearestAssetOptnSelected">
+            <div class="flexDown assignToPairSettingItem" ng-show="isFindNearestAssetRequestCompleted && !scheduleTime">
+                <!--when no suitable asset is found-->
+                <h3 class="sectionHeader inputLbl autoscheduleResultTitle">{{::'ASSIGN_JOB_FORM.NO_NEAREST_ASSET_RESULTS_LABEL' | translate}}</h3>
+
+                <div class="linkText" ng-click="goBackToAssignment()">
+                    <span>{{::'ASSIGN_JOB_FORM.NO_NEAREST_ASSET_RESULTS_BTN_LABEL' | translate}}</span>
+                </div>
+            </div>
+
+            <div class="flexDown assignToPairSettingItem" ng-show="!!pairInfo && !!scheduleTime">
+                <h3 class="sectionHeader inputLbl autoscheduleResultTitle">{{::'ASSIGN_JOB_FORM.AUTOSCHEDULE_RESULTS_LABEL' | translate}}</h3>
+
+                <div class="flexAcross">
+                    <strong class="assignToPairTimeLabel inputLbl">{{::'ASSIGN_JOB_FORM.TEXT.SCHEDULED_TIME_LABEL' | translate}}</strong>
+                    <div class="flexDown timePicker ">
+                        <div class="flexAcross timeFieldsContainer">
+                            <input type="text" placeholder="HH:MM" restrict-input="^[0-9]*$" ng-model="scheduleTime" ng-disabled="true" />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flexAcross selectedPairDetailsSection">
+                    <strong class="assignToPairSettingLabel inputLbl">{{'ASSIGN_JOB_FORM.TEXT.AVAILABLE_PAIR_LABEL'| translate}}</strong>
+                    <div class="flexAcross assignedPairAssetInfoRow">
+                        <div class="flexAcross assignedPairAssetInfo">
+                            <div class="assignedPairAssetInfoImage">
+                                <svg class="icon icon-user" ng-if="!pairInfo.fieldOperator.imgUrl">
+                                    <use xlink:href="{{::$root.iconPath('icon-user', false)}}"></use>
+                                </svg>
+                                <img ng-if="pairInfo.fieldOperator.imgUrl" ng-src="{{pairInfo.fieldOperator.imgUrl}}" />
+                            </div>
+
+                            <div class="flexDown">
+                                <span ng-class="{'textPlaceholder' : !pairInfo.fieldOperator }">{{pairInfo.fieldOperator.name}}</span>
+                            </div>
+                        </div>
+
+                        <div class="flexAcross assignedPairAssetInfo">
+                            <div class="assignedPairAssetInfoImage">
+                                <svg class="icon icon-truck2" ng-if="!pairInfo.mev.imgUrl">
+                                <use xlink:href="{{::$root.iconPath('icon-truck2', false)}}"></use>
+                            </svg>
+                                <img ng-if="pairInfo.mev.imgUrl" ng-src="{{pairInfo.mev.imgUrl}}" />
+                            </div>
+
+                            <div class="flexDown">
+                                <span ng-class="{'textPlaceholder' : !pairInfo.mev}">{{pairInfo.mev.name}}</span>
+                                <span ng-class="{'textPlaceholder' : !pairInfo.mev.plateNumber}">{{pairInfo.mev.plateNumber}}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="conflictedJobsList" ng-show="pairJobs.length>0">
+                <div class="flexAcross flexStretch">
+                    <h3 class="sectionHeader inputLbl">{{::'ASSIGN_JOB_FORM.AUTOSCHEDULE_CONFLICT_LABEL' | translate}} : {{pairJobs.length}}</h3>
+                    <div class="actionBtn conflictedJobAction" ng-show="pairJobs.length>0 && isConflictedJobsSelected">
+                        <span title="cancel">
+                           <svg class="cancel-job icon icon-circle-with-cross" ng-click="confirmActionOnJob('cancel', selectedJobs)" >
+                                <use xlink:href="{{::$root.iconPath('icon-circle-with-cross', false)}}"></use>
+                           </svg>
+                        </span>
+                        <span title="unassign">
+                            <svg class="assign-job icon icon-unassign" ng-click="confirmActionOnJob('unassign', selectedJobs)" title="unassign">
+                                <use xlink:href="{{::$root.iconPath('icon-unassign', false)}}"></use>
+                            </svg>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="conflictedJobsListContainer">
+                    <div class="flexAcross conflictedJobsListHeader">
+                        <span class="conflictedJobCheck"></span>
+                        <strong class="conflictedJobId">{{::'ASSIGN_JOB_FORM.ID_NAME' | translate}}</strong>
+                        <strong class="conflictedJobName">{{::'ASSIGN_JOB_FORM.JOB_NAME' | translate}}</strong>
+                    </div>
+                    <div class="conflictedJobsListItemContainer">
+                        <div class="flexAcross conflictedJobsListItem" ng-repeat="job in pairJobs">
+                            <span class="conflictedJobCheck"><input type="checkbox" ng-model="selectedJobs[job.id]" ng-change="toggleJobSelection()" /></span>
+                            <strong class="conflictedJobId">{{job.id}}</strong>
+                            <span class="conflictedJobName">{{job.name}}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<div class="flexAcross modalBtnGroup right">
+    <button class="btn btnSecondary" ng-click="close()">
+        <svg class="icon icon-circle-with-cross">
+            <use xlink:href="{{::$root.iconPath('icon-circle-with-cross', false)}}"></use>
+        </svg>
+         {{::'ASSIGN_JOB_FORM.CANCEL_BTN_TEXT' | translate}}
+    </button>
+    <button class="btn btnPrimary" ng-click="assign()" ng-disabled="assignBtnDisable()" ng-class="{btnDisabled:assignBtnDisable()}" ng-if="assignmentMethod == 'Manual'">
+        <svg class="icon icon-assign">
+            <use xlink:href="{{::$root.iconPath('icon-assign', false)}}"></use>
+        </svg>
+         {{::'ASSIGN_JOB_FORM.ASSIGN_BTN_TEXT' | translate}}
+    </button>
+    <button class="btn btnPrimary" ng-click="assign()" ng-disabled="assignBtnDisable()" ng-class="{btnDisabled:assignBtnDisable()}" ng-if="assignmentMethod == 'Auto-schedule'">
+        <svg class="icon icon-box-outgoing">
+            <use xlink:href="{{::$root.iconPath('icon-box-outgoing', false)}}"></use>
+        </svg>
+        <span ng-show="!isNearestAssetOptnSelected"> {{::'ASSIGN_JOB_FORM.AUTOSCHEDULE_BTN_TEXT' | translate}} </span>
+        <span ng-show="isNearestAssetOptnSelected"> {{::'ASSIGN_JOB_FORM.ASSIGN_BTN_TEXT' | translate}} </span>
+    </button>
+</div>

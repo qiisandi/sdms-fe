@@ -1,0 +1,185 @@
+<article class="flexDown jobDetailContainer">
+    <div class="flexAcross jobDetailTopContainer">
+        <section class="jobDetailSummaryContainer">
+            <div class="flexAcross flexStretch jobDetailTitleBar">
+                <h1 class="pageHeader">
+                    <span>{{::'JOB_DETAILS.JOB_LABEL' | translate}}</span>
+                    <span class="jobDetailsId">#{{vm.jobDetails.jobId}}</span>
+                </h1>
+                <span class="linkText clickable detailInfoEdit" ng-if="vm.jobDetails.isEditAllowed && vm.permission.isEditAllowed" ng-click="vm.goToPage('edit_job',vm.jobDetails.jobId)">
+                    <svg class="icon icon-edit">
+                        <use xlink:href="{{::iconPath('icon-edit', false)}}"></use>
+                    </svg>
+                     {{'MISC.EDIT' | translate}}
+                </span>
+            </div>
+
+            <div class="flexAcross jobDetailSummary">
+                <div class="jobDetailSummaryLeft">
+                    <div class="flexAcross">
+                        <strong class="itemLbl">{{::'JOB_DETAILS.JOB_STATUS_LABEL' | translate}}:</strong>
+                        <span class="jobStatus">{{vm.jobDetails.jobStatus.name}}</span>
+                    </div>
+
+                    <div class="flexAcross">
+                        <strong class="itemLbl">{{::'JOB_DETAILS.JOB_PRIORITY_LABEL' | translate}}:</strong>
+                        <span class="jobPriority">{{vm.jobDetails.priority.name}}</span>
+                    </div>
+
+                    <div class="flexAcross">
+                        <strong class="itemLbl">{{::'JOB_DETAILS.JOB_TYPE_LABEL' | translate}}:</strong>
+                        <span class="jobPriority">{{vm.jobDetails.jobType.name}}</span>
+                    </div>
+
+                </div>
+
+                <div class="jobDetailSummaryRight">
+                    <div class="flexDown lastUpdatedContainer">
+                        <span class="lastUpdatedLbl disabled">{{::'MISC.LAST_UPDATE' | translate}} : </span>
+                        <span class="lastUpdatedVal disabled">{{vm.jobDetails.lastUpdatedAtString}}</span>
+                    </div>
+
+                    <div><span class="linkText" ng-click="vm.openEventLogsModal()">{{::'MISC.VIEW_EVENT_LOG' | translate}}</span></div>
+                </div>
+            </div>
+
+            <div class="flexAcross jobDetailContainerButtonGroup" ng-if="!vm.jobDetails.isDone">
+                <div class="btn btnSecondary" ng-click="vm.openCancelJobModal()" ng-if="vm.jobDetails.isCancelAllowed && vm.permission.isCancellationAllowed">
+                    <svg class="icon icon-circle-with-cross">
+                        <use xlink:href="{{::iconPath('icon-circle-with-cross', false)}}"></use>
+                    </svg>
+                    <span>{{::'MISC.CANCEL_JOB' | translate}}</span>
+                </div>
+
+                <div class="btn btnPrimary" ng-click="vm.openAssignJobModal()" ng-if="vm.jobDetails.isAssignAllowed && vm.permission.isAssignedAllowed">
+                    <svg class="icon icon-assign">
+                        <use xlink:href="{{::iconPath('icon-assign', false)}}"></use>
+                    </svg>
+                    <span>{{::'MISC.ASSIGN_JOB' | translate }}</span>
+                </div>
+
+                <div class="btn btnPrimary" ng-click="vm.openUnAssignJobModal()" ng-if="vm.jobDetails.isUnassignAllowed && vm.permission.isAssignedAllowed">
+                    <svg class="icon icon-unassign">
+                        <use xlink:href="{{::iconPath('icon-unassign', false)}}"></use>
+                    </svg>
+                    <span>{{::'MISC.UNASSIGN_JOB' | translate }}</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="jobDetailCustFieldOperatorMevDetailContainer enforcementDetails">
+            <h3 class="sectionHeader">{{::'JOB_DETAILS.ENFORCEMENT_DETAILS_LABEL' | translate}}</h3>
+
+            <div class="flexDown enforcementDetailsContainer">
+                <div class="flexAcross enforcementDetailsItems">
+                    <div class="importantLbl">{{::'JOB_DETAILS.LOCATION_LABEL' | translate}}</div>
+                    <div class="textEllipsis enforcementDetailsItemsInfo" title="{{vm.jobDetails.location.name}}">{{vm.jobDetails.location.name | uppercase}}</div>
+                </div>
+
+                <div class="flexAcross enforcementDetailsItems">
+                    <div class="importantLbl">{{::'JOB_DETAILS.ENFORCEMENT_DATE_LABEL' | translate}}</div>
+                    <div class="textEllipsis enforcementDetailsItemsInfo">{{vm.jobDetails.enforcementDate}}</div>
+                </div>
+
+                <div class="flexAcross enforcementDetailsItems">
+                    <div class="importantLbl">{{::'JOB_DETAILS.ENFORCEMENT_TIME_PERIOD_LABEL' | translate}}</div>
+                    <div class="enforcementDetailsItemsInfo">
+                        <span class="enforcementTimePeriod" ng-if='vm.jobDetails.activeTimeStart1'>
+                            {{vm.jobDetails.activeTimeStart1 | date}} - {{vm.jobDetails.activeTimeEnd1 | date}}
+                        </span>
+                        <span class="enforcementTimePeriod" ng-if='vm.jobDetails.activeTimeStart2'>
+                            {{vm.jobDetails.activeTimeStart2 | date}} - {{vm.jobDetails.activeTimeEnd2 | date}}
+                        </span>
+                        <span class="enforcementTimePeriod" ng-if='vm.jobDetails.activeTimeStart3'>
+                            {{vm.jobDetails.activeTimeStart3 | date}} - {{vm.jobDetails.activeTimeEnd3 | date}}
+                        </span>
+                        <span ng-if='!vm.jobDetails.activeTimeStart1'>--</span>
+                    </div>
+                </div>
+
+                <div class="flexAcross enforcementDetailsItems">
+                    <div class="importantLbl">{{::'JOB_DETAILS.DURATION_LABEL' | translate}}</div>
+                    <div class="textEllipsis enforcementDetailsItemsInfo" title="{{vm.jobDetails.duration}} mins">{{vm.jobDetails.duration}} mins</div>
+                </div>
+                
+                <div class="flexAcross enforcementDetailsItems">
+                    <div class="importantLbl">{{::'JOB_DETAILS.ZONE_LABEL' | translate}}</div>
+                    <div class="enforcementDetailsItemsInfo">
+                        <p class="textEllipsis" title="{{vm.jobDetails.zonesNameLabel}}">{{vm.jobDetails.zonesNameLabel | uppercase}}</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="jobDetailCustFieldOperatorMevDetailContainer">
+            <h3 class="sectionHeader">{{::'JOB_DETAILS.ASSET_DETAILS_LABEL' | translate}}</h3>
+
+            <div class="flexDown enforcementDetailsContainer">
+                <div class="flexAcross enforcementDetailsItems">
+                    <div class="importantLbl">{{::'ASSETS.MEV.MEV_LABEL' | translate| uppercase}}</div>
+
+                    <span class="highlight clickable" ng-click="vm.goToPage('mev_detail', vm.jobDetails.mev.id)" ng-if="!(vm.jobDetails.mev === undefined || vm.jobDetails.mev === null || vm.jobDetails.mev == '--')">{{vm.jobDetails.mev.name | uppercase}}</span>
+                    <span ng-if="vm.jobDetails.mev == '--'">{{vm.jobDetails.mev}}</span>
+                </div>
+
+                <div class="flexAcross enforcementDetailsItems">
+                    <div class="importantLbl">{{::'ASSETS.FIELD_OPERATOR.FIELD_OPERATOR_LABEL' | translate}}</div>
+
+                    <span class="highlight clickable" ng-click="vm.goToPage('fieldOperator_detail', vm.jobDetails.fieldOperator.id)" ng-if="!(vm.jobDetails.fieldOperator === undefined || vm.jobDetails.fieldOperator === null || vm.jobDetails.fieldOperator == '--')">{{vm.jobDetails.fieldOperator.name | uppercase}}</span>
+                    <span ng-if="vm.jobDetails.fieldOperator == '--'">{{vm.jobDetails.fieldOperator}}</span>
+                </div>
+
+                <div class="flexAcross enforcementDetailsItems">
+                    <div class="importantLbl">{{::'ASSETS.EHT.EHT_LABEL' | translate| uppercase}}</div>
+
+                    <span class="highlight clickable" ng-click="vm.goToPage('eht_detail', vm.jobDetails.eht.id)" ng-if="!(vm.jobDetails.eht === undefined || vm.jobDetails.eht === null || vm.jobDetails.eht == '--')">{{vm.jobDetails.eht.name | uppercase}}</span>
+                    <span ng-if="vm.jobDetails.eht == '--'">{{vm.jobDetails.eht}}</span>
+                </div>
+
+                <div class="flexAcross enforcementDetailsItems">
+                    <span class="importantLbl">{{::'JOB_DETAILS.SCHEDULED_TIME_LABEL' | translate}}</span>
+                    <div>{{vm.jobDetails.scheduledDateTime | date:'HH:mm'}}</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="jobDetailCustFieldOperatorMevDetailContainer">
+            <h3 class="sectionHeader">{{::'JOB_DETAILS.OPERATION_DETAILS_LABEL' | translate}}</h3>
+            <div class="flexDown enforcementDetailsContainer">
+
+                <div class="flexAcross enforcementDetailsItems">
+                    <strong class="textEllipsis importantLbl" title="{{::'JOB_DETAILS.START_DRIVE_TIME_LABEL' | translate}}">{{::'JOB_DETAILS.START_DRIVE_TIME_LABEL' | translate}}</strong>
+                    <span class="enforcementStarted">{{(vm.jobDetails.realDriveStart ? vm.jobDetails.realDriveStart : '--')| date:'HH:mm'}}</span>
+                </div>
+
+                <div class="flexAcross enforcementDetailsItems">
+                    <strong class="textEllipsis importantLbl" title="{{::'JOB_DETAILS.ARRIVED_AT_LABEL' | translate}}">{{::'JOB_DETAILS.ARRIVED_AT_LABEL' | translate}}</strong>
+                    <span class="enforcementStarted">{{(vm.jobDetails.driverArrivedAt ? vm.jobDetails.driverArrivedAt : '--')| date:'HH:mm'}}</span>
+                </div>
+
+                <div class="flexAcross enforcementDetailsItems">
+                    <strong class="textEllipsis importantLbl" title="{{::'JOB_DETAILS.REAL_ENFORCEMENT_START_LABEL' | translate}}">{{::'JOB_DETAILS.REAL_ENFORCEMENT_START_LABEL' | translate}}</strong>
+                    <span class="enforcementStarted">{{vm.jobDetails.realEnforcementStartTime || '--'}}</span>
+                </div>
+
+                <div class="flexAcross enforcementDetailsItems">
+                    <strong class="textEllipsis importantLbl" title="{{::'JOB_DETAILS.REAL_ENFORCEMENT_END_LABEL' | translate}}">{{::'JOB_DETAILS.REAL_ENFORCEMENT_END_LABEL' | translate}}</strong>
+                    <span class="enforcementEnded">{{vm.jobDetails.realEnforcementEndTime || '--'}}</span>
+                </div>
+
+                <div class="flexAcross enforcementDetailsItems">
+                    <strong class="textEllipsis importantLbl" title="{{::'JOB_DETAILS.ACTUAL_DURATION_LABEL' | translate}}">{{::'JOB_DETAILS.ACTUAL_DURATION_LABEL' | translate}}</strong>
+                    <span class="enforcementStarted">{{(vm.jobDetails.actualDuration ? vm.jobDetails.actualDuration + ' mins' : '--')}}</span>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <section ng-hide="vm.taskForm.isVisible" class="jobDetailBottomContainer">
+        <div class="flexAcross maplViewTopBar">
+            <h2 class="contentHeader">Map View</h2>
+            <ts-job-notes job-id="{{vm.formObj.dataId}}" edit="false" job-data="vm.jobDetails"></ts-job-notes>
+        </div>
+        <ts-map mode="job" map-data="vm.mapData"></ts-map>
+    </section>
+</article>

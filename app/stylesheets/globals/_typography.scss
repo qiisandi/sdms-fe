@@ -1,0 +1,67 @@
+/**
+ * Font family used in this project:
+ * 	- font-family: 'Roboto', 'Helvetica', 'Trebuchet MS'
+ * This is applied to body.
+ * This file is to be used for custom fonts only
+ */
+
+.primaryFontColour {
+	color: #1A1A1A;
+}
+
+.secondaryFontColour {
+	color: #717A85;
+}
+
+.tertiaryFontColour {
+	color: #0067D0;
+}
+
+.textCapitalized {
+	text-transform: capitalize;
+}
+
+// ====================================== New Style Guide ====================================
+
+// (1)
+@mixin generalTxt {
+	font-size: 1rem;
+	font-weight: 400;
+}
+
+// (2)
+@mixin headerTxt {
+	font-size: 1rem;
+	font-weight: 700;
+}
+
+// (3)
+@mixin noteTxt {
+	font-size: 1rem;
+	font-weight: 400;
+	font-style: italic;
+}
+
+// (4)
+@mixin oneDownTxt {
+	font-size: 0.92rem;
+	font-weight: 400;
+}
+
+// (5)
+@mixin twoDownTxt {
+	font-size: 0.85rem;
+	font-weight: 400;
+}
+
+// (6)
+@mixin oneUpTxt {
+	font-size: 1.08rem;
+	font-weight: 400;
+}
+
+// (7)
+@mixin oneUpStrongTxt {
+	font-size: 1.08rem;
+	font-weight: 700;
+}
